@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.brief-ricerca.md
+clienti/
+*.tmp
+~$*
+.DS_Store

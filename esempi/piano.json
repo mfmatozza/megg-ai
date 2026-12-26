@@ -1,0 +1,302 @@
+{
+ "azienda": {
+  "denominazione": "Officina Esempio S.r.l. (azienda inventata)",
+  "ateco": "25.62",
+  "forma": "SRL"
+ },
+ "finalita": "richiesta mutuo per centro di lavoro CNC",
+ "anno_base": "2025",
+ "orizzonte": 5,
+ "storico": "storico.json",
+ "ipotesi": {
+  "ricavi": [
+   {
+    "nome": "Lavorazioni conto terzi",
+    "base": 1000000,
+    "crescita": [
+     0.03,
+     0.04,
+     0.04,
+     0.03,
+     0.03
+    ],
+    "tipo": "stimato",
+    "fonte": "Crescita 2024-2025 pari al 6,4%, ridotta per prudenza"
+   },
+   {
+    "nome": "Lavorazioni 5 assi (nuovo centro CNC)",
+    "base": 240000,
+    "crescita": [
+     0.05,
+     0.2,
+     0.1,
+     0.05,
+     0.03
+    ],
+    "tipo": "ipotesi",
+    "fonte": "Due clienti interessati, nessun ordine firmato: da validare"
+   }
+  ],
+  "altri_ricavi": {
+   "v": 8000,
+   "tipo": "stimato",
+   "fonte": "Media prudente 2024-2025, Bilancio 2025"
+  },
+  "materie_pct": {
+   "v": [
+    0.345,
+    0.345,
+    0.342,
+    0.34,
+    0.34
+   ],
+   "tipo": "calcolato",
+   "fonte": "Consumo 2025 = 34,5% dei ricavi, Bilancio 2025"
+  },
+  "servizi_var_pct": {
+   "v": [
+    0.13,
+    0.125,
+    0.12,
+    0.12,
+    0.12
+   ],
+   "tipo": "stimato",
+   "fonte": "Lavorazioni esterne e trasporti; quota internalizzata col nuovo CNC"
+  },
+  "servizi_fissi": {
+   "base": 125000,
+   "crescita": 0.02,
+   "tipo": "stimato",
+   "fonte": "Quota fissa B7 da mastrini 2025, adeguata all'inflazione"
+  },
+  "godimento": {
+   "v": 48000,
+   "tipo": "dato",
+   "fonte": "Contratto di locazione capannone, scadenza 2031"
+  },
+  "oneri_diversi": {
+   "v": 15000,
+   "tipo": "stimato",
+   "fonte": "B14 2025 arrotondato per eccesso"
+  },
+  "dso": {
+   "v": [
+    94,
+    92,
+    90,
+    90,
+    90
+   ],
+   "tipo": "calcolato",
+   "fonte": "2025: 94 giorni, Bilancio 2025"
+  },
+  "dio": {
+   "v": 82,
+   "tipo": "calcolato",
+   "fonte": "2025: 82 giorni sul consumo, Bilancio 2025"
+  },
+  "dpo": {
+   "v": 67,
+   "tipo": "calcolato",
+   "fonte": "2025: 67 giorni, Bilancio 2025"
+  },
+  "ammortamenti_esistenti": {
+   "v": [
+    44000,
+    42000,
+    38000,
+    30000,
+    26000
+   ],
+   "tipo": "dato",
+   "fonte": "Libro cespiti al 31/12/2025"
+  },
+  "ires": {
+   "v": 0.24,
+   "tipo": "dato",
+   "fonte": "Aliquota ordinaria, art. 77 TUIR"
+  },
+  "irap": {
+   "v": 0.0482,
+   "tipo": "dato",
+   "fonte": "Aliquota Lazio da verificare in parametri.md"
+  },
+  "irap_indeducibili": {
+   "v": 60000,
+   "tipo": "stimato",
+   "fonte": "Compenso amministratore e contributi, prospetto IRAP"
+  },
+  "variazioni_ires": {
+   "v": 6000,
+   "tipo": "stimato",
+   "fonte": "Auto, telefoni, IMU: dichiarazione precedente"
+  },
+  "limite_perdite": {
+   "v": 0.8,
+   "tipo": "dato",
+   "fonte": "Art. 84 TUIR"
+  },
+  "tfr_pct": {
+   "v": 0.055,
+   "tipo": "stimato",
+   "fonte": "TFR 2025 / costo del personale"
+  },
+  "tfr_uscite": {
+   "v": [
+    0,
+    18000,
+    0,
+    0,
+    0
+   ],
+   "tipo": "dato",
+   "fonte": "Un pensionamento previsto nel 2027"
+  },
+  "payout": {
+   "v": [
+    0,
+    0,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "tipo": "ipotesi",
+   "fonte": "Intenzione dei soci: nessun dividendo nei primi due anni"
+  },
+  "aumenti_capitale": {
+   "v": 0,
+   "tipo": "dato",
+   "fonte": "Non previsti"
+  },
+  "soci_versamenti": {
+   "v": 0,
+   "tipo": "dato",
+   "fonte": "Non previsti"
+  },
+  "soci_rimborsi": {
+   "v": 0,
+   "tipo": "ipotesi",
+   "fonte": "Finanziamento soci postergato fino a fine piano"
+  },
+  "fidi": {
+   "v": [
+    40000,
+    40000,
+    30000,
+    20000,
+    20000
+   ],
+   "tipo": "ipotesi",
+   "fonte": "Rientro graduale dell'anticipo fatture"
+  },
+  "tasso_fidi": {
+   "v": 0.065,
+   "tipo": "dato",
+   "fonte": "Conto scalare IV trimestre 2025"
+  },
+  "perdite_pregresse": {
+   "v": 0,
+   "tipo": "dato",
+   "fonte": "Quadro RS, nessuna perdita"
+  },
+  "personale": [
+   {
+    "ruolo": "Operai",
+    "fte": [
+     6,
+     7,
+     7,
+     7,
+     7
+    ],
+    "costo": 38000,
+    "crescita": 0.02,
+    "tipo": "calcolato",
+    "fonte": "Costo medio da riepilogo paghe 2025"
+   },
+   {
+    "ruolo": "Impiegati",
+    "fte": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "costo": 42000,
+    "crescita": 0.02,
+    "tipo": "calcolato",
+    "fonte": "Riepilogo paghe 2025"
+   }
+  ],
+  "investimenti": [
+   {
+    "nome": "Centro di lavoro CNC 5 assi",
+    "v": [
+     260000,
+     0,
+     0,
+     0,
+     0
+    ],
+    "vita": 8,
+    "tipo": "dato",
+    "fonte": "Preventivo fornitore n. 118/2026"
+   }
+  ],
+  "contributi": [
+   {
+    "nome": "Contributo Nuova Sabatini",
+    "importo": 20000,
+    "anno": 2,
+    "vita": 8,
+    "tipo": "stimato",
+    "fonte": "Da confermare con decreto di concessione"
+   }
+  ],
+  "finanziamenti": [
+   {
+    "nome": "Mutuo chirografario esistente",
+    "residuo": 190000,
+    "quote": [
+     48000,
+     48000,
+     47000,
+     47000,
+     0
+    ],
+    "tasso": 0.045,
+    "tasso_fisso": true,
+    "tipo": "dato",
+    "fonte": "Piano di ammortamento della banca"
+   },
+   {
+    "nome": "Nuovo mutuo CNC",
+    "importo": 220000,
+    "anno": 1,
+    "durata": 6,
+    "preammortamento": 0,
+    "metodo": "francese",
+    "tasso": 0.052,
+    "tipo": "ipotesi",
+    "fonte": "Offerta indicativa della banca, da confermare"
+   }
+  ]
+ },
+ "scenari": {
+  "Avverso": {
+   "ricavi": -0.08,
+   "materie": 0.01,
+   "dso": 10,
+   "tassi": 0.01
+  },
+  "Severo": {
+   "ricavi": -0.15,
+   "materie": 0.02,
+   "costi_fissi": 0.05,
+   "dso": 25,
+   "tassi": 0.02
+  }
+ }
+}

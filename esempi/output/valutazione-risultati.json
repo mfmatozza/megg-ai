@@ -1,0 +1,39 @@
+{
+ "valori": {
+  "wacc": {
+   "v": 0.1180024
+  },
+  "ke": {
+   "v": 0.151792
+  },
+  "ev": {
+   "v": 1159063.5113458033
+  },
+  "equity_dcf": {
+   "v": 970063.5113458033
+  },
+  "pn_rettificato": {
+   "v": 283000
+  },
+  "misto": {
+   "v": 436224.8923965851
+  },
+  "peso_vt": {
+   "v": 0.6611015922032739
+  }
+ },
+ "formati": {
+  "wacc": "pct",
+  "ke": "pct",
+  "peso_vt": "pct"
+ },
+ "tabelle": {
+  "valutazione": "| Metodo | Minimo, € | Massimo, € |\n|---|---:|---:|\n| DCF (griglia di sensibilità) | 833.011 | 1.151.303 |\n| Misto patrimoniale-reddituale | 283.000 | 436.225 |\n| Multiplo EBITDA storico | 467.000 | 713.000 |\n| DCF (griglia di sensibilità), dopo sconto | 666.408 | 921.042 |\n| Misto patrimoniale-reddituale, dopo sconto | 226.400 | 348.980 |\n| Multiplo EBITDA storico, dopo sconto | 373.600 | 570.400 |",
+  "parametri": "| Parametro | Valore | Natura | Fonte |\n|---|---|---|---|\n| Tasso privo di rischio (BTP 10 anni) | 3,5% | stimato | valore dimostrativo |\n| Premio per il rischio di mercato | 7,0% | stimato | valore dimostrativo |\n| Beta senza debito del settore | 0,95 | stimato | valore dimostrativo |\n| Premio dimensionale / specifico | 3,0% | ipotesi | valore dimostrativo |\n| Costo del debito lordo | 5,5% | stimato | valore dimostrativo |\n| Debito / (debito + equity) obiettivo | 30,0% | ipotesi | valore dimostrativo |\n| Aliquota fiscale sul reddito operativo | 28,8% | stimato | IRES + IRAP Lazio, dimostrativo |\n| Crescita perpetua | 1,5% | ipotesi | valore dimostrativo |\n| Anni di sovrareddito riconosciuti | 5 | ipotesi | prassi 3-8 anni |\n| Multiplo EBITDA minimo | 4,00 | ipotesi | valore dimostrativo |\n| Multiplo EBITDA massimo | 5,50 | ipotesi | valore dimostrativo |\n| Sconto per scarsa liquidità | 20,0% | ipotesi | valore dimostrativo |",
+  "sensibilita_dcf": "| WACC | g 1,0% | g 1,5% | g 2,0% |\n|---|---:|---:|---:|\n| 10,8% | 1.066.085 | 1.106.403 | 1.151.303 |\n| 11,8% | 938.900 | 970.064 | 1.004.407 |\n| 12,8% | 833.011 | 857.543 | 884.347 |"
+ },
+ "allarmi": [
+  "Metodi molto distanti (283.000 - 1.151.303 €): spiegare perché e scegliere il metodo principale, non fare la media.",
+  "Almeno un anno con flusso operativo negativo: verificare che sia legato a investimenti di sviluppo."
+ ]
+}

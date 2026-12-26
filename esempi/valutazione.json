@@ -1,0 +1,75 @@
+{
+ "azienda": "Officina Esempio S.r.l. (azienda inventata)",
+ "data_riferimento": "2025-12-31",
+ "scopo": "dimostrazione",
+ "parametri": {
+  "tasso_privo_rischio": {
+   "v": 0.035,
+   "tipo": "stimato",
+   "fonte": "valore dimostrativo"
+  },
+  "premio_mercato": {
+   "v": 0.07,
+   "tipo": "stimato",
+   "fonte": "valore dimostrativo"
+  },
+  "beta_unlevered": {
+   "v": 0.95,
+   "tipo": "stimato",
+   "fonte": "valore dimostrativo"
+  },
+  "premio_dimensione": {
+   "v": 0.03,
+   "tipo": "ipotesi",
+   "fonte": "valore dimostrativo"
+  },
+  "costo_debito": {
+   "v": 0.055,
+   "tipo": "stimato",
+   "fonte": "valore dimostrativo"
+  },
+  "peso_debito": {
+   "v": 0.3,
+   "tipo": "ipotesi",
+   "fonte": "valore dimostrativo"
+  },
+  "aliquota": {
+   "v": 0.288,
+   "tipo": "stimato",
+   "fonte": "IRES + IRAP Lazio, dimostrativo"
+  },
+  "g": {
+   "v": 0.015,
+   "tipo": "ipotesi",
+   "fonte": "valore dimostrativo"
+  },
+  "anni_avviamento": {
+   "v": 5,
+   "tipo": "ipotesi",
+   "fonte": "prassi 3-8 anni"
+  },
+  "multiplo_ebitda_min": {
+   "v": 4,
+   "tipo": "ipotesi",
+   "fonte": "valore dimostrativo"
+  },
+  "multiplo_ebitda_max": {
+   "v": 5.5,
+   "tipo": "ipotesi",
+   "fonte": "valore dimostrativo"
+  },
+  "sconto_liquidita": {
+   "v": 0.2,
+   "tipo": "ipotesi",
+   "fonte": "valore dimostrativo"
+  }
+ },
+ "rettifiche_patrimoniali": [
+  {
+   "nome": "Maggior valore macchinari, netto imposte latenti",
+   "v": 35000,
+   "tipo": "stimato",
+   "fonte": "valore dimostrativo"
+  }
+ ]
+}

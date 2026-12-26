@@ -1,0 +1,188 @@
+{
+ "azienda": "Officina Esempio S.r.l. (azienda inventata)",
+ "mese_inizio": "2026-01",
+ "cassa_iniziale": 61000,
+ "fido_accordato": 60000,
+ "voci": [
+  {
+   "nome": "Incassi da clienti: scadenzario",
+   "gruppo": "entrata",
+   "valori": [
+    138000,
+    121000,
+    59000,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "dato",
+   "fonte": "Scadenzario clienti 31/12/2025"
+  },
+  {
+   "nome": "Incassi da nuove vendite",
+   "gruppo": "entrata",
+   "valori": [
+    0,
+    18000,
+    72000,
+    128000,
+    131000,
+    134000,
+    136000,
+    130000,
+    70000,
+    132000,
+    138000,
+    136000
+   ],
+   "tipo": "stimato",
+   "fonte": "Vendite di piano con incasso medio a 94 giorni"
+  },
+  {
+   "nome": "Fornitori",
+   "gruppo": "uscita",
+   "valori": [
+    82000,
+    79000,
+    80000,
+    81000,
+    80000,
+    82000,
+    83000,
+    60000,
+    70000,
+    82000,
+    84000,
+    84000
+   ],
+   "tipo": "stimato",
+   "fonte": "Scadenzario e acquisti di piano"
+  },
+  {
+   "nome": "Personale e F24",
+   "gruppo": "uscita",
+   "valori": [
+    27000,
+    27000,
+    27000,
+    27000,
+    27000,
+    27000,
+    40000,
+    27000,
+    27000,
+    27000,
+    27000,
+    42000
+   ],
+   "tipo": "calcolato",
+   "fonte": "Riepilogo paghe 2025"
+  },
+  {
+   "nome": "IVA",
+   "gruppo": "uscita",
+   "valori": [
+    0,
+    0,
+    9000,
+    0,
+    11000,
+    0,
+    0,
+    10000,
+    0,
+    0,
+    11000,
+    0
+   ],
+   "tipo": "stimato",
+   "fonte": "Liquidazioni 2025"
+  },
+  {
+   "nome": "Imposte",
+   "gruppo": "uscita",
+   "valori": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    13000,
+    0,
+    0,
+    0,
+    0,
+    19000,
+    0
+   ],
+   "tipo": "calcolato",
+   "fonte": "Metodo storico"
+  },
+  {
+   "nome": "Affitto e utenze",
+   "gruppo": "uscita",
+   "valori": [
+    6500,
+    6500,
+    6500,
+    6500,
+    6500,
+    6500,
+    6500,
+    6500,
+    6500,
+    6500,
+    6500,
+    6500
+   ],
+   "tipo": "dato",
+   "fonte": "Contratto di locazione"
+  },
+  {
+   "nome": "Interessi bancari",
+   "gruppo": "uscita",
+   "valori": [
+    900,
+    900,
+    900,
+    900,
+    900,
+    900,
+    900,
+    900,
+    900,
+    900,
+    900,
+    900
+   ],
+   "tipo": "calcolato",
+   "fonte": "Piano di ammortamento e conto scalare"
+  },
+  {
+   "nome": "Mutuo esistente: quote capitale",
+   "gruppo": "debito",
+   "valori": [
+    4000,
+    4000,
+    4000,
+    4000,
+    4000,
+    4000,
+    4000,
+    4000,
+    4000,
+    4000,
+    4000,
+    4000
+   ],
+   "tipo": "dato",
+   "fonte": "Piano di ammortamento"
+  }
+ ]
+}

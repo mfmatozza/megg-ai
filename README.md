@@ -1,0 +1,79 @@
+# MEGG, l'assistente di studio dentro Claude
+
+Trasforma il tuo account Claude in un collaboratore per lo studio: business plan, analisi di bilancio, adeguati assetti, pareri con fonti ufficiali, ricorsi, bandi, perizie, terzo settore. Nessun abbonamento oltre a quello di Claude.
+
+## Installazione (una volta sola, 2 minuti)
+
+1. Apri [claude.ai/customize/plugins](https://claude.ai/customize/plugins).
+2. **Add** → **Add marketplace** → incolla il link di questa pagina → installa **megg**.
+3. In Impostazioni → Capabilities attiva la creazione di file ed esecuzione di codice.
+
+Da quel momento è disponibile in chat, in Cowork e in Claude Code. Per ricevere gli aggiornamenti attiva **Sync automatically** sul marketplace.
+
+**Alternativa senza installare**, solo in Claude Code: scrivi `Usa questa repo: <link>` seguito dalla richiesta.
+
+Con cartelle di documenti e pratiche lunghe usa **Cowork** o **Claude Code**: leggono i file direttamente dal computer.
+
+> **Prima di caricare documenti di clienti**: in Claude → Impostazioni → Privacy disattiva l'uso delle chat per migliorare i modelli, e leggi [regole su dati e deontologia](skills/megg/references/deontologia-dati.md).
+
+## Cosa scrivere
+
+Allega i documenti e chiedi con parole tue. Se manca qualcosa, Claude lo dice e chiede una volta sola.
+
+**Business plan e finanza**
+- *Dal bilancio allegato fai un business plan a 5 anni per chiedere un mutuo di 220.000 € in 6 anni. Se mancano dati fai ipotesi prudenti e segnale.*
+- *Business plan per una start-up di ristorazione ad Albano, 60 coperti. Non ho dati: dimmi cosa ti serve e parti con stime di settore.*
+- *Prepara la tesoreria a 12 mesi e il DSCR da questi scadenzari.*
+- *La banca chiede perché il DSCR 2027 è basso: proponi tre soluzioni e ricalcola.*
+
+**Bilancio e crisi**
+- *Analizza questi tre bilanci e dimmi i cinque problemi più seri.*
+- *Relazione sugli adeguati assetti di questa società, con ciò che non si può dire dal solo bilancio.*
+
+**Fisco e contenzioso**
+- *Un agente italiano fattura provvigioni a una società croata: IVA e ritenute? Con fonti.*
+- *Analizza questo avviso di accertamento notificato il 3 dicembre 2026: vizi, termini, strategia.*
+- *Scrivi la bozza di ricorso sulla tesi principale e su quella subordinata.*
+
+**Bandi, perizie, revisione, terzo settore**
+- *Da visura e bilancio, quali agevolazioni aperte oggi sono compatibili? Per ognuna: ammissibile, da verificare o escluso.*
+- *Controlla questa perizia di stima: calcoli, metodo, riferimenti mancanti.*
+- *Prepara le carte di lavoro per la verifica trimestrale del collegio sindacale.*
+- *L'associazione può restare in regime 398 o deve cambiare?*
+
+**Tutti i giorni**
+- *Registra questa fattura secondo il piano dei conti allegato.*
+- *Verbale di assemblea per distribuire 40.000 € di utili. Lo statuto è allegato.*
+- *Scrivi al cliente, senza termini tecnici, cosa cambia da gennaio.*
+
+## Cosa ricevi
+
+| Lavoro | File |
+|---|---|
+| Business plan | Excel con formule vive e scenari da cambiare con una cella, più relazione Word su carta intestata |
+| Bilancio | Excel con riclassificato e indici, commento Word |
+| Pareri, ricorsi, lettere | Word con fonti numerate, link e data di verifica |
+
+Un esempio completo, con un'azienda inventata, è in [`esempi/output`](esempi/output).
+
+## Perché fidarsi dei numeri
+
+- **I conti li fa un programma, non l'intelligenza artificiale.** Conto economico, stato patrimoniale e rendiconto sono collegati: se non quadrano il file non esce.
+- **Ogni ipotesi ha un'etichetta** (dato, calcolato, stimato, ipotesi) e una fonte. Senza, il motore si ferma e dice cosa manca.
+- **La cassa negativa si vede.** Compare come fabbisogno non coperto, non viene nascosta.
+- **Quanto può andare male**: il piano dice di quanto possono calare i ricavi prima di non pagare più le rate.
+- **Le norme si aprono e si leggono al momento**, dalle fonti ufficiali. Quello che non si riesce a verificare viene marcato.
+
+## Limiti, da sapere
+
+- È un collaboratore, non un professionista: **ogni documento va riletto e firmato da chi ne risponde**.
+- Le banche dati a pagamento (dottrina, riviste, massimari) non ci sono. Prassi e norme sì, giurisprudenza solo quella pubblica.
+- I riferimenti riportano la data di verifica. Dopo 60 giorni, o a cambio d'anno, Claude deve ricontrollarli.
+- Non invia, non deposita e non trasmette nulla.
+
+## Personalizzarlo
+
+- **Carta intestata**: `skills/megg/assets/studio.json` e `logo.png`.
+- **Modelli dello studio**: allega un tuo Word e scrivi *usa questo come modello*.
+
+Sviluppato da Michele F. Matozza per M.E.G.G. Advisory.

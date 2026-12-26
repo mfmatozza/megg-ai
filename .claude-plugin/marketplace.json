@@ -1,0 +1,7 @@
+{
+  "name": "megg-advisory",
+  "owner": { "name": "Michele F. Matozza" },
+  "plugins": [
+    { "name": "megg", "source": "./", "description": "Assistente di studio per commercialisti e revisori italiani" }
+  ]
+}
