@@ -6,7 +6,7 @@
 
 ## 1. Sintesi per chi decide
 
-L'azienda chiede 220.000 € su sei anni per un centro di lavoro CNC a 5 assi da 260.000 €. Il piano regge il nuovo debito: il DSCR più basso è {{v:dscr:2027}}, nel 2027, primo anno di rimborso pieno, e la liquidità resta positiva in tutti gli anni.
+L'azienda chiede 220.000 € su sei anni per un centro di lavoro CNC a 5 assi da 260.000 €. Il piano regge il nuovo debito: il DSCR più basso è {{v:dscr:2027}}, nel 2027, primo anno di rimborso pieno, e la liquidità resta positiva a fine di ogni anno. Vanno anticipati {{v:iva_inv:2026}} € di IVA sul macchinario: il picco cade nei mesi dell'acquisto e si vede nella tesoreria mensile.
 
 Il punto debole è commerciale. Le nuove lavorazioni a 5 assi si appoggiano a due clienti interessati ma senza ordini firmati. Prima di presentare la domanda serve almeno una lettera d'intenti.
 
@@ -33,6 +33,10 @@ Nel 2025 i ricavi sono {{v:ricavi:2025}} € e l'EBITDA {{v:ebitda:2025}} €, p
 ## 6. Indici e sostenibilità del debito
 
 {{tabella:indici}}
+
+### Rate e residui di ogni finanziamento
+
+{{tabella:debito}}
 
 ## 7. Cosa succede se va peggio
 

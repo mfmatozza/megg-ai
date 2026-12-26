@@ -74,9 +74,9 @@ Le grandezze non hanno una definizione unica di legge: **scrivere la formula usa
 | **EBITDA / MOL** | A − B del CE (art. 2425 c.c.) + ammortamenti e svalutazioni (B10) + accantonamenti (B12, B13). Poi **normalizzare**: via i proventi e costi non ricorrenti, compenso amministratore a valore di mercato, canoni a soci |
 | **PFN** | Debiti finanziari (banche, leasing, altri finanziatori, finanziamenti soci non postergati) − disponibilità liquide − attività finanziarie prontamente liquidabili. Indicare **a parte** i debiti fiscali/contributivi scaduti o rateizzati e i fornitori scaduti: la banca li somma |
 | **CCN operativo** | Crediti commerciali + rimanenze − debiti commerciali ± altre poste operative |
-| **DSO / DPO** | Crediti (esclusi quelli in sofferenza) ÷ fatturato IVA inclusa × 365; debiti fornitori ÷ acquisti IVA inclusa × 365 ([decreto 23/4/2026, Sez. II](https://www.fiscoetasse.com/files/21971/decreto-23042026-composizione-negoziata.pdf)) |
+| **DSO / DPO** | Gli script usano importi **al netto** IVA (60 giorni contrattuali con IVA 22% = circa 73). Per la lista di controllo della composizione negoziata: crediti (esclusi quelli in sofferenza) ÷ fatturato IVA inclusa × 365; debiti fornitori ÷ acquisti IVA inclusa × 365 ([decreto 23/4/2026, Sez. II](https://www.fiscoetasse.com/files/21971/decreto-23042026-composizione-negoziata.pdf)) |
 | **Flusso operativo (FCFO)** | EBITDA − imposte pagate ± ΔCCN operativo − utilizzi fondi/TFR − investimenti |
-| **DSCR annuo bancario** | FCFO ÷ (quote capitale + interessi dell'anno). L'EBA usa invece **EBITDA ÷ servizio totale del debito**: calcolarli entrambi, perché il secondo ignora imposte, CCN e investimenti |
+| **DSCR annuo bancario** | FCFO ÷ (quote capitale + interessi dell'anno). `piano.py` calcola tre versioni: **DSCR** senza investimenti (quelli nuovi sono coperti dal prestito), **DSCR dopo gli investimenti di mantenimento** (quello che guarda la banca: marcare `mantenimento: true`), **EBITDA/servizio** (EBA). Commentare la seconda se è la più bassa. L'EBA usa invece **EBITDA ÷ servizio totale del debito**: calcolarli entrambi, perché il secondo ignora imposte, CCN e investimenti |
 | **ICR** | EBITDA ÷ oneri finanziari (indicare se si usa EBIT) |
 | **Break-even ricavi** | Costi fissi ÷ (1 − costi variabili ÷ ricavi) |
 | **Break-even di cassa** | (Costi fissi monetari + rate capitale + interessi + imposte + investimenti di mantenimento) ÷ margine di contribuzione % |
@@ -179,13 +179,13 @@ Ogni riga: limiti tra Alto | Medio alto | Medio | Medio basso | **Basso**. "Peso
 | Investimenti di mantenimento | Media storica 3–5 anni; confronto con ammortamenti | Bilanci dell'impresa |
 - Vietato: percentuali "di settore" senza fonte; ricerche di mercato non consultate; citare un report letto solo in un riassunto; TAM/SAM/SOM senza calcolo dal basso (clienti × frequenza × prezzo).
 ### 7.4 Fermarsi e chiedere
-Non si stima **mai**:
+Non si stima **mai** in un documento destinato a terzi. In una bozza interna chiesta in autonomia si può mettere un'ipotesi prudente, con la domanda in prima pagina:
 - debiti fiscali, contributivi, verso AdER e dipendenti; rate scadute; garanzie prestate; saldi bancari, residui dei finanziamenti, sconfinamenti;
 - contratti, ordini, licenze, autorizzazioni, preventivi; mezzi propri disponibili e impegni dei soci;
 - titolarità, compagine, pregiudizievoli, contenzioso, requisiti soggettivi di un bando;
 - qualunque dato che finisce in una **autodichiarazione** o in un modulo firmato dal cliente.
 - Fermarsi anche se: i conti non riconciliano; il patrimonio netto è negativo o il capitale è sotto il minimo; emergono segnali dell'[art. 3 CCII](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2019-01-12;14~art3); il cliente chiede di aggiustare un dato storico. Negli ultimi tre casi passare ad `adeguati-assetti.md` e al professionista.
-- **Bozza con dati mancanti:** ammessa, con dicitura "BOZZA – dati da confermare" in ogni pagina e lista delle domande in prima pagina. Non si invia a banca o ente.
+- **Bozza con dati mancanti:** ammessa, con dicitura "BOZZA – dati da confermare" in ogni pagina (`documento.py` la mette da solo quando il motore segnala stime o blocchi) e lista delle domande in prima pagina. Non si invia a banca o ente.
 
 ## 8. Stress test
 L'EBA (§131) chiede alla banca di considerare tra l'altro calo di ricavi/flussi, rialzo dei tassi, peggioramento del mercato e cambio. Nessuna fonte ufficiale fissa le ampiezze: quelle sotto sono **punti di partenza dello studio**, da tarare sulla volatilità storica.

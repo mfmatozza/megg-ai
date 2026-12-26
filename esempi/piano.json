@@ -115,12 +115,12 @@
   "ires": {
    "v": 0.24,
    "tipo": "dato",
-   "fonte": "Aliquota ordinaria, art. 77 TUIR"
+   "fonte": "Aliquota ordinaria, art. 77 TUIR (dal 2027 art. 86 D.Lgs. 117/2026)"
   },
   "irap": {
    "v": 0.0482,
    "tipo": "dato",
-   "fonte": "Aliquota Lazio da verificare in parametri.md"
+   "fonte": "Aliquota ordinaria Lazio 4,82%, vedi references/parametri.md"
   },
   "irap_indeducibili": {
    "v": 60000,
@@ -135,7 +135,7 @@
   "limite_perdite": {
    "v": 0.8,
    "tipo": "dato",
-   "fonte": "Art. 84 TUIR"
+   "fonte": "80% del reddito, art. 84 TUIR (dal 2027 art. 93 D.Lgs. 117/2026)"
   },
   "tfr_pct": {
    "v": 0.055,
@@ -242,7 +242,8 @@
     ],
     "vita": 8,
     "tipo": "dato",
-    "fonte": "Preventivo fornitore n. 118/2026"
+    "fonte": "Preventivo fornitore n. 118/2026",
+    "iva": 0.22
    }
   ],
   "contributi": [
@@ -280,9 +281,20 @@
     "metodo": "francese",
     "tasso": 0.052,
     "tipo": "ipotesi",
-    "fonte": "Offerta indicativa della banca, da confermare"
+    "fonte": "Offerta indicativa della banca, da confermare",
+    "rata_nell_anno": false
    }
-  ]
+  ],
+  "altri_oneri_fin": {
+   "v": 0,
+   "tipo": "dato",
+   "fonte": "Nessuna commissione oltre gli interessi, estratti conto 2025"
+  },
+  "iva_recupero": {
+   "v": 0.75,
+   "tipo": "ipotesi",
+   "fonte": "Consegna entro aprile, credito compensato con le liquidazioni dell'anno: confermare con la tesoreria"
+  }
  },
  "scenari": {
   "Avverso": {

@@ -82,6 +82,42 @@ def test_startup():
     assert max(abs(x) for x in v["sbilancio"]) < 0.01 and v["ricavi"][1] == 200_000
 
 
+def test_iva_investimenti_fuori_dal_dscr():
+    d = carica(); con = piano.valori(d)
+    d["ipotesi"]["investimenti"][0]["iva"] = 0
+    senza = piano.valori(d)
+    assert abs(senza["cassa"][1] - con["cassa"][1] - 260_000 * .22 * .25) < 0.01  # 75% recuperato nell'anno
+    assert con["cassa"][2] == senza["cassa"][2] or abs(con["cassa"][2] - senza["cassa"][2]) < 0.01
+    assert con["dscr"] == senza["dscr"] and max(abs(x) for x in con["sbilancio"]) < 0.01
+
+
+def test_allarme_capitale_minimo():
+    """PN positivo ma sotto 10.000 per perdite: e' gia' 2482-ter, non 2482-bis."""
+    d = carica(); v = piano.valori(d); et = [str(i) for i in range(6)]
+    v["capitale"], v["pn"] = [50_000] * 6, [60_000, 2_539, 20_000, 40_000, 60_000, -5]
+    d["azienda"]["forma"] = "S.r.l."
+    a = {x[1][0]: x for x in piano.allarmi(d, v, et) if "patrimonio" in x[1] or "perdite" in x[1]}
+    assert a["1"][0] == "BLOCCANTE" and "2482-ter" in a["1"][1] and a["2"][0] == "ATTENZIONE" and "3" not in a and "4" not in a
+    d["azienda"]["forma"] = "SNC"
+    assert not any("c.c." in x[1] for x in piano.allarmi(d, v, et))
+
+
+def test_resistenza_separa_cassa_e_dscr():
+    d = carica()
+    c, s = (piano.limite(d, "ricavi", -.6, f) for f in (piano.cassa_ok, piano.dscr_ok))
+    assert c < s < 0  # la cassa tiene piu' a lungo del DSCR
+    d["ipotesi"]["finanziamenti"][1]["durata"] = 2  # rate pesanti: DSCR sotto 1 gia' nel caso base
+    d["ipotesi"]["aumenti_capitale"]["v"] = [200_000, 0, 0, 0, 0]
+    assert piano.limite(d, "ricavi", -.6, piano.dscr_ok) is None and piano.limite(d, "ricavi", -.6, piano.cassa_ok) is not None
+
+
+def test_segnaposto_e_confronto():
+    from documento import risolvi
+    p = lambda x: {"tabelle": {}, "valori": {"cassa": {"2027": x}}, "formati": {}, "voci": {"cassa": "Cassa"}}
+    t, e = risolvi("{{v:cassa:2027}} {{senza/v:cassa:2027}} {{confronto:cassa}} {{v:boh:2027}}", {"": p(10), "senza": p(-5)}, {})
+    assert t.startswith("10 -5 | Cassa | 2027 |") and "| Piano proposto | 10 |" in t and "| senza | -5 |" in t and len(e) == 1
+
+
 def test_rifiuta_ipotesi_senza_fonte():
     d = carica()
     d["ipotesi"]["dso"]["fonte"] = ""

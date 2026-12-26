@@ -1,11 +1,16 @@
 """Da markdown a Word su carta intestata dello studio.
 
-  python documento.py relazione.md -o relazione.docx [--dati risultati.json] [--modello modello-studio.docx] [--senza-intestazione]
+  python documento.py relazione.md -o relazione.docx [--dati risultati.json [senza=altra/risultati.json ...]]
+                      [--modello modello-studio.docx] [--senza-intestazione] [--definitivo]
 
 I numeri non si riscrivono a mano: si richiamano dal motore.
   {{tabella:conto_economico}}      tabella intera (chiavi in risultati.json -> tabelle)
   {{v:ebitda:2027}}                valore formattato       {{v:dscr:2027}} -> 1,46x
   {{grafico-sintesi.png}}          immagine nella cartella dei dati
+Con piu' file di dati: il primo e' quello di base, gli altri si chiamano per nome.
+  {{senza/v:ebitda:2027}}  {{senza/tabella:indici}}  {{senza/grafico-sintesi.png}}
+  {{confronto:cassa}}              una riga per ogni piano, stessa grandezza
+Se il motore segnala un piano bloccante o basato su stime, ogni pagina porta BOZZA; --definitivo la toglie.
 Prima di scrivere controlla fonti, segnaposto e affermazioni non verificate, e stampa cosa resta da sistemare.
 """
 import argparse
@@ -21,20 +26,28 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-from foglio import console_utf8, it, leggi_json
+from foglio import console_utf8, it, leggi_json, tabella_md
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 
-def risolvi(md, dati):
+def risolvi(md, piani, cartelle):
     err = []
 
     def f(m):
-        tipo, *resto = m.group(1).strip().split(":")
-        if tipo.endswith(".png"):
-            return f"![]({tipo})"
-        if dati is None:
+        nome, _, chiave = m.group(1).strip().rpartition("/")
+        tipo, *resto = chiave.split(":")
+        if tipo.endswith(".png") and nome in cartelle:
+            return f"![]({(cartelle[nome] / tipo).resolve()})"
+        if not piani:
             err.append(f"{m.group(0)}: manca --dati"); return m.group(0)
+        if nome not in piani:
+            err.append(f"{m.group(0)}: piano '{nome}' non passato in --dati"); return m.group(0)
+        dati = piani[nome]
+        if tipo == "confronto" and resto and resto[0] in dati["valori"]:
+            k = resto[0]
+            anni = [a for a in dati["valori"][k] if any(p["valori"].get(k, {}).get(a) is not None for p in piani.values())]
+            return tabella_md([dati.get("voci", {}).get(k, k)] + anni, [(n or "Piano proposto", [p["valori"].get(k, {}).get(a) for a in anni], dati["formati"].get(k, "eur")) for n, p in piani.items()])
         if tipo == "tabella" and resto and resto[0] in dati["tabelle"]:
             return dati["tabelle"][resto[0]]
         if tipo == "v" and len(resto) == 2 and resto[1] in dati["valori"].get(resto[0], {}):
@@ -117,7 +130,7 @@ def tabella(doc, righe, colore):
     if any(allin):  # tabella numerica: prima colonna larga
         prima = int(larg * (0.62 if nc == 2 else 0.5 if nc == 3 else 0.32)); w = [prima] + [int((larg - prima) / (nc - 1))] * (nc - 1)
     else:           # tabella di testo: larghezze in proporzione al contenuto
-        peso = [min(max(max(len(r[i]) if i < len(r) else 0 for r in dati), 20), 60) for i in range(nc)]
+        peso = [min(max(max(len(r[i]) if i < len(r) else 0 for r in dati), 20), 110) for i in range(nc)]
         w = [int(larg * p / sum(peso)) for p in peso]
     t.autofit = False
     for i, r in enumerate(dati):
@@ -149,7 +162,7 @@ def tabella(doc, righe, colore):
     doc.add_paragraph().paragraph_format.space_after = Pt(4)
 
 
-def crea(md, out, cartella_img, modello=None, intestazione=True):
+def crea(md, out, cartella_img, modello=None, intestazione=True, bozza=False):
     st = leggi_json(ASSETS / "studio.json")
     navy = RGBColor.from_string(st["colore"])
     doc = Document(str(modello)) if modello else Document()
@@ -183,6 +196,9 @@ def crea(md, out, cartella_img, modello=None, intestazione=True):
             f = s.footer.paragraphs[0]; f.alignment = WD_ALIGN_PARAGRAPH.CENTER
             f.add_run(st["piede"] + " · pag. ").font.size = Pt(8)
             campo(f, "PAGE")
+    if bozza:
+        r = doc.sections[0].header.add_paragraph().add_run("BOZZA – dati da confermare")
+        r.bold = True; r.font.size = Pt(9); r.font.color.rgb = RGBColor(0xB0, 0x2A, 0x1E)
     righe, i, primo_h1 = md.splitlines(), 0, True
     while i < len(righe):
         r = righe[i].rstrip()
@@ -227,14 +243,18 @@ def crea(md, out, cartella_img, modello=None, intestazione=True):
 def main():
     console_utf8()
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("md"); p.add_argument("-o", required=True); p.add_argument("--dati"); p.add_argument("--modello")
-    p.add_argument("--senza-intestazione", action="store_true")
+    p.add_argument("md"); p.add_argument("-o", required=True); p.add_argument("--dati", nargs="+", default=[]); p.add_argument("--modello")
+    p.add_argument("--senza-intestazione", action="store_true"); p.add_argument("--definitivo", action="store_true")
     x = p.parse_args()
-    md, err = risolvi(Path(x.md).read_text(encoding="utf-8-sig"), leggi_json(x.dati) if x.dati else None)
+    percorsi = {("" if i == 0 else nome or f"piano{i + 1}"): Path(f) for i, (nome, _, f) in enumerate(d.rpartition("=") for d in x.dati)}
+    piani = {k: leggi_json(f) for k, f in percorsi.items()}
+    cartelle = {k: f.parent for k, f in percorsi.items()} or {"": Path(x.md).parent}
+    bozza = not x.definitivo and any(a[0] in ("BLOCCANTE", "QUALITÀ DATI") for a in piani.get("", {}).get("allarmi", []))
+    md, err = risolvi(Path(x.md).read_text(encoding="utf-8-sig"), piani, cartelle)
     if err:
         sys.exit("Segnaposto non risolti, documento non scritto:\n  " + "\n  ".join(err))
-    crea(md, x.o, Path(x.dati).parent if x.dati else Path(x.md).parent, x.modello, not x.senza_intestazione)
-    print("Scritto", x.o)
+    crea(md, x.o, Path(x.md).parent, x.modello, not x.senza_intestazione, bozza)
+    print("Scritto", x.o, "con dicitura BOZZA in ogni pagina (toglierla con --definitivo dopo la validazione)" if bozza else "")
     a = verifica(md)
     print("DA SISTEMARE PRIMA DELLA CONSEGNA:\n  - " + "\n  - ".join(a) if a else "Fonti: formato completo.")
 

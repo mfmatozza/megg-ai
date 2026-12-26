@@ -1,20 +1,26 @@
 # MEGG, l'assistente di studio dentro Claude
 
-Trasforma il tuo account Claude in un collaboratore per lo studio: business plan, analisi di bilancio, adeguati assetti, pareri con fonti ufficiali, ricorsi, bandi, perizie, terzo settore. Nessun abbonamento oltre a quello di Claude.
+Trasforma il tuo account Claude in un collaboratore per lo studio: business plan, analisi di bilancio, adeguati assetti, pareri con fonti ufficiali, ricorsi, bandi, perizie, terzo settore. Lo strumento è gratuito: si paga solo l'account Claude.
+
+## Quale account Claude serve
+
+**Per lavorare sui clienti serve Claude Team o Enterprise, non un account personale.** Nell'Unione Europea i termini dei piani Free, Pro e Max li riservano a uso non professionale ([Consumer Terms, §11](https://www.anthropic.com/legal/consumer-terms)) e non offrono il contratto sul trattamento dei dati (GDPR, art. 28).
+
+Claude Team parte da 2 utenti, 20 $ al mese a testa con pagamento annuale o 25 $ mensile, tasse escluse ([prezzi](https://claude.com/pricing), letti il 26/12/2026). Include il contratto sui dati e di base non usa i contenuti per addestrare i modelli.
+
+L'uso dell'AI va comunicato al cliente (L. 132/2025, art. 13). Testi pronti e regole su cosa non caricare: [dati e deontologia](skills/megg/references/deontologia-dati.md).
 
 ## Installazione (una volta sola, 2 minuti)
 
 1. Apri [claude.ai/customize/plugins](https://claude.ai/customize/plugins).
 2. **Add** → **Add marketplace** → incolla il link di questa pagina → installa **megg**.
-3. In Impostazioni → Capabilities attiva la creazione di file ed esecuzione di codice.
+3. Verifica che creazione di file ed esecuzione di codice siano attive. Su Team le abilita il titolare: Organization settings → Plugins & skills → Policy.
 
 Da quel momento è disponibile in chat, in Cowork e in Claude Code. Per ricevere gli aggiornamenti attiva **Sync automatically** sul marketplace.
 
 **Alternativa senza installare**, solo in Claude Code: scrivi `Usa questa repo: <link>` seguito dalla richiesta.
 
 Con cartelle di documenti e pratiche lunghe usa **Cowork** o **Claude Code**: leggono i file direttamente dal computer.
-
-> **Prima di caricare documenti di clienti**: in Claude → Impostazioni → Privacy disattiva l'uso delle chat per migliorare i modelli, e leggi [regole su dati e deontologia](skills/megg/references/deontologia-dati.md).
 
 ## Cosa scrivere
 
@@ -41,6 +47,10 @@ Allega i documenti e chiedi con parole tue. Se manca qualcosa, Claude lo dice e 
 - *Prepara le carte di lavoro per la verifica trimestrale del collegio sindacale.*
 - *L'associazione può restare in regime 398 o deve cambiare?*
 
+**I tuoi Excel**
+- *Controlla questo foglio: formule rotte, numeri scritti a mano, totali che non tornano.*
+- *Aggiungi a questo budget il 2027 e uno scenario con ricavi a -15%, senza toccare il resto.*
+
 **Tutti i giorni**
 - *Registra questa fattura secondo il piano dei conti allegato.*
 - *Verbale di assemblea per distribuire 40.000 € di utili. Lo statuto è allegato.*
@@ -55,6 +65,10 @@ Allega i documenti e chiedi con parole tue. Se manca qualcosa, Claude lo dice e 
 | Pareri, ricorsi, lettere | Word con fonti numerate, link e data di verifica |
 
 Un esempio completo, con un'azienda inventata, è in [`esempi/output`](esempi/output).
+
+## Dentro Excel
+
+Il file del business plan resta vivo: cambi una cella gialla e si ricalcola. Per farti aiutare mentre lo hai aperto c'è il pannello ufficiale [Claude per Excel](https://claude.com/docs/office-agents/excel), incluso in Claude Team, che modifica le celle mantenendo le formule. Richiede Microsoft 365 e non gestisce le macro. I programmi di calcolo di MEGG girano in chat, Cowork e Claude Code; nel pannello di Excel non è garantito.
 
 ## Perché fidarsi dei numeri
 

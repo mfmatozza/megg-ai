@@ -184,6 +184,22 @@
    "2029": 0.065,
    "2030": 0.065
   },
+  "ip_altri_oneri_fin": {
+   "2025": null,
+   "2026": 0,
+   "2027": 0,
+   "2028": 0,
+   "2029": 0,
+   "2030": 0
+  },
+  "ip_iva_recupero": {
+   "2025": null,
+   "2026": 0.75,
+   "2027": 0.75,
+   "2028": 0.75,
+   "2029": 0.75,
+   "2030": 0.75
+  },
   "ip_altri_crediti": {
    "2025": null,
    "2026": 34000,
@@ -207,6 +223,78 @@
    "2028": 0,
    "2029": 0,
    "2030": 0
+  },
+  "iva_inv": {
+   "2025": null,
+   "2026": 57200.0,
+   "2027": 0.0,
+   "2028": 0.0,
+   "2029": 0.0,
+   "2030": 0.0
+  },
+  "mutuo1_erogato": {
+   "2025": 0,
+   "2026": 0,
+   "2027": 0,
+   "2028": 0,
+   "2029": 0,
+   "2030": 0
+  },
+  "mutuo1_quota": {
+   "2025": 0,
+   "2026": 48000,
+   "2027": 48000,
+   "2028": 47000,
+   "2029": 47000,
+   "2030": 0
+  },
+  "mutuo1_interessi": {
+   "2025": null,
+   "2026": 7470.0,
+   "2027": 5310.0,
+   "2028": 3172.5,
+   "2029": 1057.5,
+   "2030": 0.0
+  },
+  "mutuo1_residuo": {
+   "2025": 190000,
+   "2026": 142000,
+   "2027": 94000,
+   "2028": 47000,
+   "2029": 0,
+   "2030": 0
+  },
+  "mutuo2_erogato": {
+   "2025": 0,
+   "2026": 220000,
+   "2027": 0,
+   "2028": 0,
+   "2029": 0,
+   "2030": 0
+  },
+  "mutuo2_quota": {
+   "2025": 0,
+   "2026": 0,
+   "2027": 32181.464279534528,
+   "2028": 33854.90042207033,
+   "2029": 35615.355244017985,
+   "2030": 37467.35371670692
+  },
+  "mutuo2_interessi": {
+   "2025": null,
+   "2026": 11440.0,
+   "2027": 10603.281928732102,
+   "2028": 8886.336446490377,
+   "2029": 7080.109799172081,
+   "2030": 5179.959366193232
+  },
+  "mutuo2_residuo": {
+   "2025": 0,
+   "2026": 220000,
+   "2027": 187818.53572046547,
+   "2028": 153963.63529839515,
+   "2029": 118348.28005437716,
+   "2030": 80880.92633767024
   },
   "rimborsi": {
    "2025": 0,
@@ -496,13 +584,21 @@
    "2029": 0,
    "2030": 0
   },
+  "rf_iva": {
+   "2025": null,
+   "2026": -14300.0,
+   "2027": 14300.0,
+   "2028": 0.0,
+   "2029": 0.0,
+   "2030": 0.0
+  },
   "fci": {
    "2025": null,
-   "2026": -260000,
-   "2027": 20000,
-   "2028": 0,
-   "2029": 0,
-   "2030": 0
+   "2026": -274300.0,
+   "2027": 34300.0,
+   "2028": 0.0,
+   "2029": 0.0,
+   "2030": 0.0
   },
   "rf_erog": {
    "2025": null,
@@ -562,15 +658,15 @@
   },
   "variazione": {
    "2025": null,
-   "2026": 35392.907712516375,
-   "2027": 65303.5868343304,
+   "2026": 21092.907712516375,
+   "2027": 79603.5868343304,
    "2028": 72524.87565098693,
    "2029": 61302.908808408916,
    "2030": 124486.52745228127
   },
   "cassa": {
    "2025": 61000,
-   "2026": 96392.90771251637,
+   "2026": 82092.90771251637,
    "2027": 161696.49454684678,
    "2028": 234221.3701978337,
    "2029": 295524.27900624264,
@@ -624,9 +720,17 @@
    "2029": 0,
    "2030": 0
   },
+  "sp_iva": {
+   "2025": 0,
+   "2026": 14300.0,
+   "2027": 0.0,
+   "2028": 0.0,
+   "2029": 0.0,
+   "2030": 0.0
+  },
   "liquidita": {
    "2025": 61000,
-   "2026": 96392.90771251637,
+   "2026": 82092.90771251637,
    "2027": 161696.49454684678,
    "2028": 234221.3701978337,
    "2029": 295524.27900624264,
@@ -794,7 +898,7 @@
   },
   "pfn": {
    "2025": 189000,
-   "2026": 325607.0922874836,
+   "2026": 339907.0922874836,
    "2027": 180122.0411736187,
    "2028": 16742.26510056146,
    "2029": -137175.99895186548,
@@ -802,7 +906,7 @@
   },
   "pfn_ebitda": {
    "2025": 1.1524390243902438,
-   "2026": 1.8896587098107112,
+   "2026": 1.9726486697666046,
    "2027": 0.9934040810819593,
    "2028": 0.07550255757847636,
    "2029": -0.5678164673374276,
@@ -810,7 +914,7 @@
   },
   "pfn_pn": {
    "2025": 0.7620967741935484,
-   "2026": 1.1018182938563876,
+   "2026": 1.1502079081349217,
    "2027": 0.5100455726874981,
    "2028": 0.03901224535647691,
    "2029": -0.2645464560441717,
@@ -833,6 +937,14 @@
    "2030": 43947.31308290015
   },
   "dscr": {
+   "2025": null,
+   "2026": 2.084633976586338,
+   "2027": 1.459027340105119,
+   "2028": 2.0395105762970265,
+   "2029": 2.057021132099178,
+   "2030": 4.583087476556823
+  },
+  "dscr_mant": {
    "2025": null,
    "2026": 2.084633976586338,
    "2027": 1.459027340105119,
@@ -885,7 +997,7 @@
   "ip_dpo": "gg",
   "ip_ammortamenti_esistenti": "eur",
   "ip_ires": "pct",
-  "ip_irap": "pct",
+  "ip_irap": "pct2",
   "ip_irap_indeducibili": "eur",
   "ip_variazioni_ires": "eur",
   "ip_limite_perdite": "pct",
@@ -896,10 +1008,21 @@
   "ip_soci_versamenti": "eur",
   "ip_soci_rimborsi": "eur",
   "ip_fidi": "eur",
-  "ip_tasso_fidi": "pct",
+  "ip_tasso_fidi": "pct2",
+  "ip_altri_oneri_fin": "eur",
+  "ip_iva_recupero": "pct",
   "ip_altri_crediti": "eur",
   "ip_altri_debiti": "eur",
   "capex": "eur",
+  "iva_inv": "eur",
+  "mutuo1_erogato": "eur",
+  "mutuo1_quota": "eur",
+  "mutuo1_interessi": "eur",
+  "mutuo1_residuo": "eur",
+  "mutuo2_erogato": "eur",
+  "mutuo2_quota": "eur",
+  "mutuo2_interessi": "eur",
+  "mutuo2_residuo": "eur",
   "rimborsi": "eur",
   "ricavi": "eur",
   "altri": "eur",
@@ -936,6 +1059,7 @@
   "fco": "eur",
   "rf_capex": "eur",
   "rf_cinc": "eur",
+  "rf_iva": "eur",
   "fci": "eur",
   "rf_erog": "eur",
   "rf_quote": "eur",
@@ -952,6 +1076,7 @@
   "sp_cred": "eur",
   "sp_altri": "eur",
   "sp_cimp": "eur",
+  "sp_iva": "eur",
   "liquidita": "eur",
   "attivo": "eur",
   "sp_pn": "eur",
@@ -979,28 +1104,128 @@
   "icr": "x",
   "servizio": "eur",
   "dscr": "x",
+  "dscr_mant": "x",
   "dscr_eba": "x",
   "current": "x",
   "bep": "eur",
   "margine_sicurezza": "pct"
  },
- "tabelle": {
-  "sintesi": "| € | 2025 | 2026P | 2027P | 2028P | 2029P | 2030P |\n|---|---:|---:|---:|---:|---:|---:|\n| Ricavi | 1.240.000 | 1.282.000 | 1.373.600 | 1.446.688 | 1.496.741 | 1.541.644 |\n| EBITDA | 164.000 | 172.310 | 181.318 | 221.744 | 241.585 | 255.549 |\n| EBITDA margin | 13,2% | 13,4% | 13,2% | 15,3% | 16,1% | 16,6% |\n| Utile (perdita) | 67.000 | 47.518 | 57.631 | 92.430 | 115.721 | 131.003 |\n| Liquidità finale | 61.000 | 96.393 | 161.696 | 234.221 | 295.524 | 420.011 |\n| PFN (positiva = debito) | 189.000 | 325.607 | 180.122 | 16.742 | -137.176 | -299.130 |\n| Patrimonio netto | 248.000 | 295.518 | 353.149 | 429.154 | 518.533 | 616.555 |\n| DSCR | n.d. | 2,08x | 1,46x | 2,04x | 2,06x | 4,58x |",
-  "conto_economico": "| € | 2025 | 2026P | 2027P | 2028P | 2029P | 2030P |\n|---|---:|---:|---:|---:|---:|---:|\n| Ricavi | 1.240.000 | 1.282.000 | 1.373.600 | 1.446.688 | 1.496.741 | 1.541.644 |\n| Altri ricavi e contributi | 12.000 | 8.000 | 10.500 | 10.500 | 10.500 | 10.500 |\n| Consumo di materie | 428.000 | 442.290 | 473.892 | 494.767 | 508.892 | 524.159 |\n| Servizi | 286.000 | 294.160 | 301.750 | 306.254 | 314.913 | 323.007 |\n| Godimento beni di terzi | 48.000 | 48.000 | 48.000 | 48.000 | 48.000 | 48.000 |\n| Oneri diversi | 14.000 | 15.000 | 15.000 | 15.000 | 15.000 | 15.000 |\n| **Valore aggiunto** | 476.000 | 490.550 | 545.458 | 593.167 | 620.436 | 641.977 |\n| Personale | 312.000 | 318.240 | 364.140 | 371.423 | 378.851 | 386.428 |\n| **EBITDA** | 164.000 | 172.310 | 181.318 | 221.744 | 241.585 | 255.549 |\n| Ammortamenti | 46.000 | 76.500 | 74.500 | 70.500 | 62.500 | 58.500 |\n| **EBIT** | 118.000 | 95.810 | 106.818 | 151.244 | 179.085 | 197.049 |\n| Oneri finanziari netti | 19.000 | 21.510 | 18.513 | 14.334 | 9.763 | 6.480 |\n| Risultato ante imposte | 99.000 | 74.300 | 88.305 | 136.911 | 169.322 | 190.569 |\n| Imposte | 32.000 | 26.782 | 30.674 | 44.480 | 53.601 | 59.566 |\n| **Utile (perdita)** | 67.000 | 47.518 | 57.631 | 92.430 | 115.721 | 131.003 |",
-  "stato_patrimoniale": "| € | 2025 | 2026P | 2027P | 2028P | 2029P | 2030P |\n|---|---:|---:|---:|---:|---:|---:|\n| Immobilizzazioni | 280.000 | 463.500 | 389.000 | 318.500 | 256.000 | 197.500 |\n| Immobilizzazioni finanziarie | 5.000 | 5.000 | 5.000 | 5.000 | 5.000 | 5.000 |\n| Rimanenze | 96.000 | 99.364 | 106.463 | 111.153 | 114.326 | 117.756 |\n| Crediti verso clienti | 318.000 | 330.159 | 346.222 | 356.718 | 369.060 | 380.131 |\n| Altri crediti e ratei | 40.000 | 40.000 | 40.000 | 40.000 | 40.000 | 40.000 |\n| Crediti per imposte | 0 | 5.218 | 0 | 0 | 0 | 0 |\n| Liquidità | 61.000 | 96.393 | 161.696 | 234.221 | 295.524 | 420.011 |\n| **Totale attivo** | 800.000 | 1.039.634 | 1.048.382 | 1.065.592 | 1.079.910 | 1.160.398 |\n| Patrimonio netto | 248.000 | 295.518 | 353.149 | 429.154 | 518.533 | 616.555 |\n| Fondi rischi | 0 | 0 | 0 | 0 | 0 | 0 |\n| TFR | 92.000 | 109.503 | 111.531 | 131.959 | 152.796 | 174.050 |\n| Finanziamenti oltre 12 mesi | 142.000 | 281.819 | 200.964 | 118.348 | 80.881 | 41.465 |\n| Finanziamenti entro 12 mesi | 48.000 | 80.181 | 80.855 | 82.615 | 37.467 | 39.416 |\n| Fidi a breve | 40.000 | 40.000 | 40.000 | 30.000 | 20.000 | 20.000 |\n| Finanziamenti soci | 20.000 | 20.000 | 20.000 | 20.000 | 20.000 | 20.000 |\n| Fabbisogno non coperto | 0 | 0 | 0 | 0 | 0 | 0 |\n| Fornitori | 142.000 | 144.612 | 152.492 | 156.709 | 160.612 | 164.948 |\n| Altri debiti e ratei | 68.000 | 68.000 | 68.000 | 68.000 | 68.000 | 68.000 |\n| Debiti per imposte | 0 | 0 | 3.892 | 13.807 | 9.121 | 5.965 |\n| Risconti su contributi | 0 | 0 | 17.500 | 15.000 | 12.500 | 10.000 |\n| **Totale passivo** | 800.000 | 1.039.634 | 1.048.382 | 1.065.592 | 1.079.910 | 1.160.398 |",
-  "rendiconto": "| € | 2026P | 2027P | 2028P | 2029P | 2030P |\n|---|---:|---:|---:|---:|---:|\n| Utile (perdita) | 47.518 | 57.631 | 92.430 | 115.721 | 131.003 |\n| Ammortamenti | 76.500 | 74.500 | 70.500 | 62.500 | 58.500 |\n| Variazione TFR | 17.503 | 2.028 | 20.428 | 20.837 | 21.254 |\n| Contributi non monetari | 0 | -2.500 | -2.500 | -2.500 | -2.500 |\n| Variazione circolante | -12.910 | -15.283 | -10.969 | -11.611 | -10.166 |\n| Variazione debiti imposte | -5.218 | 9.110 | 9.915 | -4.686 | -3.156 |\n| **A. Gestione operativa** | 123.393 | 125.485 | 179.805 | 180.261 | 194.934 |\n| Investimenti | -260.000 | 0 | 0 | 0 | 0 |\n| Contributi incassati | 0 | 20.000 | 0 | 0 | 0 |\n| **B. Investimento** | -260.000 | 20.000 | 0 | 0 | 0 |\n| Nuovi finanziamenti | 220.000 | 0 | 0 | 0 | 0 |\n| Rimborsi | -48.000 | -80.181 | -80.855 | -82.615 | -37.467 |\n| Fidi | 0 | 0 | -10.000 | -10.000 | 0 |\n| Soci | 0 | 0 | 0 | 0 | 0 |\n| Aumenti di capitale | 0 | 0 | 0 | 0 | 0 |\n| Dividendi | 0 | 0 | -16.425 | -26.343 | -32.981 |\n| **C. Finanziamento** | 172.000 | -80.181 | -107.280 | -118.958 | -70.448 |\n| Variazione liquidità | 35.393 | 65.304 | 72.525 | 61.303 | 124.487 |\n| **Liquidità finale** | 96.393 | 161.696 | 234.221 | 295.524 | 420.011 |",
-  "indici": "| Indice | 2026P | 2027P | 2028P | 2029P | 2030P |\n|---|---:|---:|---:|---:|---:|\n| Crescita ricavi | 3,4% | 7,1% | 5,3% | 3,5% | 3,0% |\n| EBITDA margin | 13,4% | 13,2% | 15,3% | 16,1% | 16,6% |\n| ROS | 7,5% | 7,8% | 10,5% | 12,0% | 12,8% |\n| ROE | 16,1% | 16,3% | 21,5% | 22,3% | 21,2% |\n| PN / attivo | 28,4% | 33,7% | 40,3% | 48,0% | 53,1% |\n| PFN / EBITDA | 1,89x | 0,99x | 0,08x | -0,57x | -1,17x |\n| PFN / PN | 1,10x | 0,51x | 0,04x | -0,26x | -0,49x |\n| EBITDA / oneri finanziari | 8,01x | 9,79x | 15,47x | 24,75x | 39,44x |\n| DSCR | 2,08x | 1,46x | 2,04x | 2,06x | 4,58x |\n| EBITDA / servizio del debito | 2,48x | 1,84x | 2,33x | 2,62x | 5,81x |\n| Current ratio | 1,72x | 1,90x | 2,11x | 2,77x | 3,21x |\n| Ricavi di pareggio (€) | 1.140.476 | 1.206.987 | 1.192.208 | 1.183.181 | 1.188.738 |\n| Margine di sicurezza | 11,0% | 12,1% | 17,6% | 20,9% | 22,9% |",
-  "scenari": "| Scenario | 2026P | 2027P | 2028P | 2029P | 2030P |\n|---|---:|---:|---:|---:|---:|\n| Base: Ricavi | 1.282.000 | 1.373.600 | 1.446.688 | 1.496.741 | 1.541.644 |\n| Base: EBITDA | 172.310 | 181.318 | 221.744 | 241.585 | 255.549 |\n| Base: Utile | 47.518 | 57.631 | 92.430 | 115.721 | 131.003 |\n| Base: Flusso operativo | 123.393 | 125.485 | 179.805 | 180.261 | 194.934 |\n| Base: Liquidità finale | 96.393 | 161.696 | 234.221 | 295.524 | 420.011 |\n| Base: DSCR | 2,08x | 1,46x | 2,04x | 2,06x | 4,58x |\n| Base: PFN / EBITDA | 1,89x | 0,99x | 0,08x | -0,57x | -1,17x |\n| Avverso: Ricavi | 1.179.440 | 1.263.712 | 1.330.953 | 1.377.002 | 1.418.312 |\n| Avverso: EBITDA | 106.672 | 110.440 | 146.169 | 163.156 | 174.767 |\n| Avverso: Utile | -1.179 | 5.326 | 37.071 | 58.670 | 72.593 |\n| Avverso: Flusso operativo | 46.803 | 91.125 | 123.693 | 123.436 | 136.364 |\n| Avverso: Liquidità finale | 19.803 | 50.747 | 82.067 | 102.322 | 184.498 |\n| Avverso: DSCR | 0,98x | 1,11x | 1,44x | 1,43x | 3,19x |\n| Avverso: PFN / EBITDA | 3,77x | 2,64x | 1,16x | 0,34x | -0,36x |\n| Severo: Ricavi | 1.089.700 | 1.167.560 | 1.229.685 | 1.272.230 | 1.310.397 |\n| Severo: EBITDA | 42.434 | 41.513 | 73.020 | 87.389 | 96.818 |\n| Severo: Utile | -62.026 | -57.680 | -18.945 | 6.952 | 23.005 |\n| Severo: Flusso operativo | -40.222 | 30.664 | 57.596 | 75.278 | 88.619 |\n| Severo: Liquidità finale | -67.222 | -96.739 | -129.998 | -147.336 | -98.165 |\n| Severo: DSCR | -0,18x | 0,52x | 0,77x | 0,92x | 2,10x |\n| Severo: PFN / EBITDA | 11,53x | 10,56x | 5,22x | 3,50x | 2,26x |",
-  "resistenza": "| Variabile (una alla volta) | Limite prima della crisi |\n|---|---:|\n| Calo dei ricavi in tutti gli anni | -13,3% |\n| Giorni di incasso in più | 21 gg |\n| Aumento dei tassi variabili | oltre 10,0% |",
-  "ipotesi": "| Ipotesi | Valore | Natura | Fonte o motivazione |\n|---|---|---|---|\n| Ricavi: Lavorazioni conto terzi | base 1.000.000, var. 3,0% · 4,0% · 4,0% · 3,0% · 3,0% | stimato | Crescita 2024-2025 pari al 6,4%, ridotta per prudenza |\n| Ricavi: Lavorazioni 5 assi (nuovo centro CNC) | base 240.000, var. 5,0% · 20,0% · 10,0% · 5,0% · 3,0% | ipotesi | Due clienti interessati, nessun ordine firmato: da validare |\n| Altri ricavi | 8.000 | stimato | Media prudente 2024-2025, Bilancio 2025 |\n| Consumo materie / ricavi | 34,5% · 34,5% · 34,2% · 34,0% · 34,0% | calcolato | Consumo 2025 = 34,5% dei ricavi, Bilancio 2025 |\n| Servizi variabili / ricavi | 13,0% · 12,5% · 12,0% · 12,0% · 12,0% | stimato | Lavorazioni esterne e trasporti; quota internalizzata col nuovo CNC |\n| Servizi fissi | base 125.000, var. 2,0% | stimato | Quota fissa B7 da mastrini 2025, adeguata all'inflazione |\n| Affitti, leasing, noleggi | 48.000 | dato | Contratto di locazione capannone, scadenza 2031 |\n| Oneri diversi di gestione | 15.000 | stimato | B14 2025 arrotondato per eccesso |\n| Giorni incasso clienti | 94 gg · 92 gg · 90 gg · 90 gg · 90 gg | calcolato | 2025: 94 giorni, Bilancio 2025 |\n| Giorni magazzino | 82 gg | calcolato | 2025: 82 giorni sul consumo, Bilancio 2025 |\n| Giorni pagamento fornitori | 67 gg | calcolato | 2025: 67 giorni, Bilancio 2025 |\n| Ammortamenti su beni già iscritti | 44.000 · 42.000 · 38.000 · 30.000 · 26.000 | dato | Libro cespiti al 31/12/2025 |\n| Aliquota IRES (o IRPEF media) | 24,0% | dato | Aliquota ordinaria, art. 77 TUIR |\n| Aliquota IRAP | 4,8% | dato | Aliquota Lazio da verificare in parametri.md |\n| Costi indeducibili IRAP | 60.000 | stimato | Compenso amministratore e contributi, prospetto IRAP |\n| Variazioni fiscali nette IRES | 6.000 | stimato | Auto, telefoni, IMU: dichiarazione precedente |\n| Limite uso perdite fiscali | 80,0% | dato | Art. 84 TUIR |\n| Accantonamento TFR / costo personale | 5,5% | stimato | TFR 2025 / costo del personale |\n| TFR liquidato | 0 · 18.000 · 0 · 0 · 0 | dato | Un pensionamento previsto nel 2027 |\n| Quota utili distribuita | 0,0% · 0,0% · 30,0% · 30,0% · 30,0% | ipotesi | Intenzione dei soci: nessun dividendo nei primi due anni |\n| Aumenti di capitale versati | 0 | dato | Non previsti |\n| Finanziamenti soci: versamenti | 0 | dato | Non previsti |\n| Finanziamenti soci: rimborsi | 0 | ipotesi | Finanziamento soci postergato fino a fine piano |\n| Utilizzo fidi a breve a fine anno | 40.000 · 40.000 · 30.000 · 20.000 · 20.000 | ipotesi | Rientro graduale dell'anticipo fatture |\n| Tasso sui fidi | 6,5% | dato | Conto scalare IV trimestre 2025 |\n| Altri crediti operativi | costante al dato base | ipotesi | assunzione automatica del modello |\n| Altri debiti operativi (Erario, INPS, dipendenti) | costante al dato base | ipotesi | assunzione automatica del modello |\n| Personale: Operai | FTE 6,00 · 7,00 · 7,00 · 7,00 · 7,00; costo 38.000 | calcolato | Costo medio da riepilogo paghe 2025 |\n| Personale: Impiegati | FTE 2,00; costo 42.000 | calcolato | Riepilogo paghe 2025 |\n| Investimento: Centro di lavoro CNC 5 assi | 260.000 · 0 · 0 · 0 · 0; vita 8 anni | dato | Preventivo fornitore n. 118/2026 |\n| Contributo: Contributo Nuova Sabatini | 20.000 nell'anno 2 | stimato | Da confermare con decreto di concessione |\n| Finanziamento: Mutuo chirografario esistente | residuo 190.000, tasso 4,5% | dato | Piano di ammortamento della banca |\n| Finanziamento: Nuovo mutuo CNC | 220.000, 6 anni, tasso 5,2% | ipotesi | Offerta indicativa della banca, da confermare |\n| Perdite fiscali pregresse | 0 | dato | Quadro RS, nessuna perdita |",
-  "sensibilita": "| Se peggiora del 10% | Liquidità finale, € | EBITDA ultimo anno, € |\n|---|---:|---:|\n| Ricavi: Lavorazioni conto terzi -10% | -147.246 | -63.822 |\n| Consumo materie / ricavi +10% | -146.521 | -52.416 |\n| Costo personale: Operai +10% | -73.176 | -29.369 |\n| Servizi variabili / ricavi +10% | -48.505 | -18.500 |\n| Ricavi: Lavorazioni 5 assi (nuovo centro CNC) -10% | -41.706 | -19.427 |\n| Giorni incasso clienti +10% | -38.013 | 0 |\n| Servizi fissi +10% | -36.700 | -13.801 |\n| Costo personale: Impiegati +10% | -23.912 | -9.274 |\n| Investimento: Centro di lavoro CNC 5 assi +10% | -19.339 | 0 |\n| Giorni pagamento fornitori -10% | -16.495 | 0 |",
-  "controlli": "- Nessun allarme."
+ "voci": {
+  "ricavi": "Ricavi",
+  "altri": "Altri ricavi e contributi",
+  "materie": "Consumo di materie e merci",
+  "servizi": "Servizi",
+  "godimento": "Godimento beni di terzi",
+  "oneri": "Oneri diversi di gestione",
+  "va": "Valore aggiunto",
+  "personale": "Costo del personale",
+  "ebitda": "EBITDA",
+  "amm": "Ammortamenti (e accantonamenti a consuntivo)",
+  "ebit": "EBIT",
+  "oneri_fin": "Oneri finanziari netti",
+  "ebt": "Risultato ante imposte",
+  "imposte": "Imposte",
+  "utile": "Utile (perdita)",
+  "crediti": "Crediti verso clienti",
+  "rimanenze": "Rimanenze",
+  "acquisti": "Acquisti di beni e servizi",
+  "fornitori": "Debiti verso fornitori",
+  "altri_cred": "Altri crediti",
+  "altri_deb": "Altri debiti",
+  "ccn": "Capitale circolante netto operativo",
+  "tfr": "Fondo TFR",
+  "rf_utile": "Utile (perdita)",
+  "rf_amm": "Ammortamenti",
+  "rf_tfr": "Variazione TFR",
+  "rf_contr": "Storno contributi di competenza (non monetari)",
+  "rf_ccn": "Variazione del circolante",
+  "rf_imp": "Variazione debiti per imposte",
+  "fco": "A. Flusso della gestione operativa",
+  "rf_capex": "Investimenti",
+  "rf_cinc": "Contributi in conto impianti incassati",
+  "rf_iva": "IVA sugli investimenti: anticipo e recupero",
+  "fci": "B. Flusso dell'attività di investimento",
+  "rf_erog": "Nuovi finanziamenti",
+  "rf_quote": "Rimborso finanziamenti",
+  "rf_fidi": "Variazione fidi a breve",
+  "rf_soci": "Finanziamenti soci netti",
+  "rf_aum": "Aumenti di capitale",
+  "rf_div": "Dividendi",
+  "fcf": "C. Flusso dell'attività di finanziamento",
+  "variazione": "Variazione della liquidità (A+B+C)",
+  "cassa": "Liquidità finale (negativa = fabbisogno non coperto)",
+  "immob": "Immobilizzazioni materiali e immateriali",
+  "immob_fin": "Immobilizzazioni finanziarie",
+  "sp_rim": "Rimanenze",
+  "sp_cred": "Crediti verso clienti",
+  "sp_altri": "Altri crediti e ratei",
+  "sp_cimp": "Crediti per imposte",
+  "sp_iva": "Credito IVA su investimenti",
+  "liquidita": "Liquidità e attività finanziarie correnti",
+  "attivo": "Totale attivo",
+  "sp_pn": "Patrimonio netto",
+  "sp_fondi": "Fondi rischi e oneri",
+  "sp_tfr": "TFR",
+  "sp_mloltre": "Finanziamenti oltre 12 mesi",
+  "sp_mlentro": "Finanziamenti entro 12 mesi",
+  "sp_fidi": "Fidi a breve",
+  "sp_soci": "Finanziamenti soci",
+  "scoperto": "FABBISOGNO NON COPERTO",
+  "sp_forn": "Debiti verso fornitori",
+  "sp_altrid": "Altri debiti e ratei",
+  "sp_dimp": "Debiti per imposte",
+  "sp_risc": "Risconti su contributi",
+  "passivo": "Totale passivo",
+  "sbilancio": "Verifica: attivo - passivo",
+  "crescita": "Crescita dei ricavi",
+  "ebitda_margin": "EBITDA margin",
+  "ros": "ROS",
+  "roe": "ROE",
+  "equity_ratio": "Autonomia finanziaria",
+  "pfn": "Posizione finanziaria netta",
+  "pfn_ebitda": "PFN / EBITDA",
+  "pfn_pn": "PFN / PN",
+  "icr": "EBITDA / oneri finanziari",
+  "servizio": "Servizio del debito (capitale + interessi)",
+  "dscr": "DSCR",
+  "dscr_mant": "DSCR dopo gli investimenti di mantenimento",
+  "dscr_eba": "EBITDA / servizio del debito (EBA)",
+  "current": "Current ratio",
+  "bep": "Ricavi di pareggio",
+  "margine_sicurezza": "Margine di sicurezza sui ricavi"
  },
- "allarmi": [],
+ "tabelle": {
+  "sintesi": "| € | 2025 | 2026P | 2027P | 2028P | 2029P | 2030P |\n|---|---:|---:|---:|---:|---:|---:|\n| Ricavi | 1.240.000 | 1.282.000 | 1.373.600 | 1.446.688 | 1.496.741 | 1.541.644 |\n| EBITDA | 164.000 | 172.310 | 181.318 | 221.744 | 241.585 | 255.549 |\n| EBITDA margin | 13,2% | 13,4% | 13,2% | 15,3% | 16,1% | 16,6% |\n| Utile (perdita) | 67.000 | 47.518 | 57.631 | 92.430 | 115.721 | 131.003 |\n| Liquidità finale | 61.000 | 82.093 | 161.696 | 234.221 | 295.524 | 420.011 |\n| PFN (positiva = debito) | 189.000 | 339.907 | 180.122 | 16.742 | -137.176 | -299.130 |\n| Patrimonio netto | 248.000 | 295.518 | 353.149 | 429.154 | 518.533 | 616.555 |\n| DSCR | n.d. | 2,08x | 1,46x | 2,04x | 2,06x | 4,58x |",
+  "conto_economico": "| € | 2025 | 2026P | 2027P | 2028P | 2029P | 2030P |\n|---|---:|---:|---:|---:|---:|---:|\n| Ricavi | 1.240.000 | 1.282.000 | 1.373.600 | 1.446.688 | 1.496.741 | 1.541.644 |\n| Altri ricavi e contributi | 12.000 | 8.000 | 10.500 | 10.500 | 10.500 | 10.500 |\n| Consumo di materie | 428.000 | 442.290 | 473.892 | 494.767 | 508.892 | 524.159 |\n| Servizi | 286.000 | 294.160 | 301.750 | 306.254 | 314.913 | 323.007 |\n| Godimento beni di terzi | 48.000 | 48.000 | 48.000 | 48.000 | 48.000 | 48.000 |\n| Oneri diversi | 14.000 | 15.000 | 15.000 | 15.000 | 15.000 | 15.000 |\n| **Valore aggiunto** | 476.000 | 490.550 | 545.458 | 593.167 | 620.436 | 641.977 |\n| Personale | 312.000 | 318.240 | 364.140 | 371.423 | 378.851 | 386.428 |\n| **EBITDA** | 164.000 | 172.310 | 181.318 | 221.744 | 241.585 | 255.549 |\n| Ammortamenti | 46.000 | 76.500 | 74.500 | 70.500 | 62.500 | 58.500 |\n| **EBIT** | 118.000 | 95.810 | 106.818 | 151.244 | 179.085 | 197.049 |\n| Oneri finanziari netti | 19.000 | 21.510 | 18.513 | 14.334 | 9.763 | 6.480 |\n| Risultato ante imposte | 99.000 | 74.300 | 88.305 | 136.911 | 169.322 | 190.569 |\n| Imposte | 32.000 | 26.782 | 30.674 | 44.480 | 53.601 | 59.566 |\n| **Utile (perdita)** | 67.000 | 47.518 | 57.631 | 92.430 | 115.721 | 131.003 |",
+  "stato_patrimoniale": "| € | 2025 | 2026P | 2027P | 2028P | 2029P | 2030P |\n|---|---:|---:|---:|---:|---:|---:|\n| Immobilizzazioni | 280.000 | 463.500 | 389.000 | 318.500 | 256.000 | 197.500 |\n| Immobilizzazioni finanziarie | 5.000 | 5.000 | 5.000 | 5.000 | 5.000 | 5.000 |\n| Rimanenze | 96.000 | 99.364 | 106.463 | 111.153 | 114.326 | 117.756 |\n| Crediti verso clienti | 318.000 | 330.159 | 346.222 | 356.718 | 369.060 | 380.131 |\n| Altri crediti e ratei | 40.000 | 40.000 | 40.000 | 40.000 | 40.000 | 40.000 |\n| Crediti per imposte | 0 | 5.218 | 0 | 0 | 0 | 0 |\n| Credito IVA su investimenti | 0 | 14.300 | 0 | 0 | 0 | 0 |\n| Liquidità | 61.000 | 82.093 | 161.696 | 234.221 | 295.524 | 420.011 |\n| **Totale attivo** | 800.000 | 1.039.634 | 1.048.382 | 1.065.592 | 1.079.910 | 1.160.398 |\n| Patrimonio netto | 248.000 | 295.518 | 353.149 | 429.154 | 518.533 | 616.555 |\n| Fondi rischi | 0 | 0 | 0 | 0 | 0 | 0 |\n| TFR | 92.000 | 109.503 | 111.531 | 131.959 | 152.796 | 174.050 |\n| Finanziamenti oltre 12 mesi | 142.000 | 281.819 | 200.964 | 118.348 | 80.881 | 41.465 |\n| Finanziamenti entro 12 mesi | 48.000 | 80.181 | 80.855 | 82.615 | 37.467 | 39.416 |\n| Fidi a breve | 40.000 | 40.000 | 40.000 | 30.000 | 20.000 | 20.000 |\n| Finanziamenti soci | 20.000 | 20.000 | 20.000 | 20.000 | 20.000 | 20.000 |\n| Fabbisogno non coperto | 0 | 0 | 0 | 0 | 0 | 0 |\n| Fornitori | 142.000 | 144.612 | 152.492 | 156.709 | 160.612 | 164.948 |\n| Altri debiti e ratei | 68.000 | 68.000 | 68.000 | 68.000 | 68.000 | 68.000 |\n| Debiti per imposte | 0 | 0 | 3.892 | 13.807 | 9.121 | 5.965 |\n| Risconti su contributi | 0 | 0 | 17.500 | 15.000 | 12.500 | 10.000 |\n| **Totale passivo** | 800.000 | 1.039.634 | 1.048.382 | 1.065.592 | 1.079.910 | 1.160.398 |",
+  "rendiconto": "| € | 2026P | 2027P | 2028P | 2029P | 2030P |\n|---|---:|---:|---:|---:|---:|\n| Utile (perdita) | 47.518 | 57.631 | 92.430 | 115.721 | 131.003 |\n| Ammortamenti | 76.500 | 74.500 | 70.500 | 62.500 | 58.500 |\n| Variazione TFR | 17.503 | 2.028 | 20.428 | 20.837 | 21.254 |\n| Contributi non monetari | 0 | -2.500 | -2.500 | -2.500 | -2.500 |\n| Variazione circolante | -12.910 | -15.283 | -10.969 | -11.611 | -10.166 |\n| Variazione debiti imposte | -5.218 | 9.110 | 9.915 | -4.686 | -3.156 |\n| **A. Gestione operativa** | 123.393 | 125.485 | 179.805 | 180.261 | 194.934 |\n| Investimenti | -260.000 | 0 | 0 | 0 | 0 |\n| Contributi incassati | 0 | 20.000 | 0 | 0 | 0 |\n| IVA su investimenti | -14.300 | 14.300 | 0 | 0 | 0 |\n| **B. Investimento** | -274.300 | 34.300 | 0 | 0 | 0 |\n| Nuovi finanziamenti | 220.000 | 0 | 0 | 0 | 0 |\n| Rimborsi | -48.000 | -80.181 | -80.855 | -82.615 | -37.467 |\n| Fidi | 0 | 0 | -10.000 | -10.000 | 0 |\n| Soci | 0 | 0 | 0 | 0 | 0 |\n| Aumenti di capitale | 0 | 0 | 0 | 0 | 0 |\n| Dividendi | 0 | 0 | -16.425 | -26.343 | -32.981 |\n| **C. Finanziamento** | 172.000 | -80.181 | -107.280 | -118.958 | -70.448 |\n| Variazione liquidità | 21.093 | 79.604 | 72.525 | 61.303 | 124.487 |\n| **Liquidità finale** | 82.093 | 161.696 | 234.221 | 295.524 | 420.011 |",
+  "indici": "| Indice | 2026P | 2027P | 2028P | 2029P | 2030P |\n|---|---:|---:|---:|---:|---:|\n| Crescita ricavi | 3,4% | 7,1% | 5,3% | 3,5% | 3,0% |\n| EBITDA margin | 13,4% | 13,2% | 15,3% | 16,1% | 16,6% |\n| ROS | 7,5% | 7,8% | 10,5% | 12,0% | 12,8% |\n| ROE | 16,1% | 16,3% | 21,5% | 22,3% | 21,2% |\n| PN / attivo | 28,4% | 33,7% | 40,3% | 48,0% | 53,1% |\n| PFN / EBITDA | 1,97x | 0,99x | 0,08x | -0,57x | -1,17x |\n| PFN / PN | 1,15x | 0,51x | 0,04x | -0,26x | -0,49x |\n| EBITDA / oneri finanziari | 8,01x | 9,79x | 15,47x | 24,75x | 39,44x |\n| DSCR | 2,08x | 1,46x | 2,04x | 2,06x | 4,58x |\n| DSCR dopo investimenti di mantenimento | 2,08x | 1,46x | 2,04x | 2,06x | 4,58x |\n| EBITDA / servizio del debito | 2,48x | 1,84x | 2,33x | 2,62x | 5,81x |\n| Current ratio | 1,72x | 1,90x | 2,11x | 2,77x | 3,21x |\n| Ricavi di pareggio (€) | 1.140.476 | 1.206.987 | 1.192.208 | 1.183.181 | 1.188.738 |\n| Margine di sicurezza | 11,0% | 12,1% | 17,6% | 20,9% | 22,9% |",
+  "debito": "| € | 2025 | 2026P | 2027P | 2028P | 2029P | 2030P |\n|---|---:|---:|---:|---:|---:|---:|\n| Mutuo chirografario esistente: erogazione | 0 | 0 | 0 | 0 | 0 | 0 |\n| Mutuo chirografario esistente: quota capitale | 0 | 48.000 | 48.000 | 47.000 | 47.000 | 0 |\n| Mutuo chirografario esistente: interessi | n.d. | 7.470 | 5.310 | 3.172 | 1.058 | 0 |\n| Mutuo chirografario esistente: **debito residuo** | 190.000 | 142.000 | 94.000 | 47.000 | 0 | 0 |\n| Nuovo mutuo CNC: erogazione | 0 | 220.000 | 0 | 0 | 0 | 0 |\n| Nuovo mutuo CNC: quota capitale | 0 | 0 | 32.181 | 33.855 | 35.615 | 37.467 |\n| Nuovo mutuo CNC: interessi | n.d. | 11.440 | 10.603 | 8.886 | 7.080 | 5.180 |\n| Nuovo mutuo CNC: **debito residuo** | 0 | 220.000 | 187.819 | 153.964 | 118.348 | 80.881 |",
+  "scenari": "| Scenario | 2026P | 2027P | 2028P | 2029P | 2030P |\n|---|---:|---:|---:|---:|---:|\n| Base: Ricavi | 1.282.000 | 1.373.600 | 1.446.688 | 1.496.741 | 1.541.644 |\n| Base: EBITDA | 172.310 | 181.318 | 221.744 | 241.585 | 255.549 |\n| Base: Utile | 47.518 | 57.631 | 92.430 | 115.721 | 131.003 |\n| Base: Flusso operativo | 123.393 | 125.485 | 179.805 | 180.261 | 194.934 |\n| Base: Liquidità finale | 82.093 | 161.696 | 234.221 | 295.524 | 420.011 |\n| Base: DSCR | 2,08x | 1,46x | 2,04x | 2,06x | 4,58x |\n| Base: PFN / EBITDA | 1,97x | 0,99x | 0,08x | -0,57x | -1,17x |\n| Avverso: Ricavi | 1.179.440 | 1.263.712 | 1.330.953 | 1.377.002 | 1.418.312 |\n| Avverso: EBITDA | 106.672 | 110.440 | 146.169 | 163.156 | 174.767 |\n| Avverso: Utile | -1.179 | 5.326 | 37.071 | 58.670 | 72.593 |\n| Avverso: Flusso operativo | 46.803 | 91.125 | 123.693 | 123.436 | 136.364 |\n| Avverso: Liquidità finale | 5.503 | 50.747 | 82.067 | 102.322 | 184.498 |\n| Avverso: DSCR | 0,98x | 1,11x | 1,44x | 1,43x | 3,19x |\n| Avverso: PFN / EBITDA | 3,90x | 2,64x | 1,16x | 0,34x | -0,36x |\n| Severo: Ricavi | 1.089.700 | 1.167.560 | 1.229.685 | 1.272.230 | 1.310.397 |\n| Severo: EBITDA | 42.434 | 41.513 | 73.020 | 87.389 | 96.818 |\n| Severo: Utile | -62.026 | -57.680 | -18.945 | 6.952 | 23.005 |\n| Severo: Flusso operativo | -40.222 | 30.664 | 57.596 | 75.278 | 88.619 |\n| Severo: Liquidità finale | -81.522 | -96.739 | -129.998 | -147.336 | -98.165 |\n| Severo: DSCR | -0,18x | 0,52x | 0,77x | 0,92x | 2,10x |\n| Severo: PFN / EBITDA | 11,87x | 10,56x | 5,22x | 3,50x | 2,26x |",
+  "resistenza": "| Variabile (una alla volta) | Cassa sotto zero da | DSCR sotto 1 da |\n|---|---:|---:|\n| Calo dei ricavi in tutti gli anni | -18,0% | -13,3% |\n| Giorni di incasso in più | 23 gg | 21 gg |\n| Aumento dei tassi variabili | oltre 10,0% | oltre 10,0% |",
+  "ipotesi": "| Ipotesi | Valore | Natura | Fonte o motivazione |\n|---|---|---|---|\n| Ricavi: Lavorazioni conto terzi | base 1.000.000, var. 3% · 4% · 4% · 3% · 3% | stimato | Crescita 2024-2025 pari al 6,4%, ridotta per prudenza |\n| Ricavi: Lavorazioni 5 assi (nuovo centro CNC) | base 240.000, var. 5% · 20% · 10% · 5% · 3% | ipotesi | Due clienti interessati, nessun ordine firmato: da validare |\n| Altri ricavi | 8.000 | stimato | Media prudente 2024-2025, Bilancio 2025 |\n| Consumo materie / ricavi | 34,5% · 34,5% · 34,2% · 34% · 34% | calcolato | Consumo 2025 = 34,5% dei ricavi, Bilancio 2025 |\n| Servizi variabili / ricavi | 13% · 12,5% · 12% · 12% · 12% | stimato | Lavorazioni esterne e trasporti; quota internalizzata col nuovo CNC |\n| Servizi fissi | base 125.000, var. 2% | stimato | Quota fissa B7 da mastrini 2025, adeguata all'inflazione |\n| Affitti, leasing, noleggi | 48.000 | dato | Contratto di locazione capannone, scadenza 2031 |\n| Oneri diversi di gestione | 15.000 | stimato | B14 2025 arrotondato per eccesso |\n| Giorni incasso clienti | 94 gg · 92 gg · 90 gg · 90 gg · 90 gg | calcolato | 2025: 94 giorni, Bilancio 2025 |\n| Giorni magazzino | 82 gg | calcolato | 2025: 82 giorni sul consumo, Bilancio 2025 |\n| Giorni pagamento fornitori | 67 gg | calcolato | 2025: 67 giorni, Bilancio 2025 |\n| Ammortamenti su beni già iscritti | 44.000 · 42.000 · 38.000 · 30.000 · 26.000 | dato | Libro cespiti al 31/12/2025 |\n| Aliquota IRES (o IRPEF media) | 24% | dato | Aliquota ordinaria, art. 77 TUIR (dal 2027 art. 86 D.Lgs. 117/2026) |\n| Aliquota IRAP | 4,82% | dato | Aliquota ordinaria Lazio 4,82%, vedi references/parametri.md |\n| Costi indeducibili IRAP | 60.000 | stimato | Compenso amministratore e contributi, prospetto IRAP |\n| Variazioni fiscali nette IRES | 6.000 | stimato | Auto, telefoni, IMU: dichiarazione precedente |\n| Limite uso perdite fiscali | 80% | dato | 80% del reddito, art. 84 TUIR (dal 2027 art. 93 D.Lgs. 117/2026) |\n| Accantonamento TFR / costo personale | 5,5% | stimato | TFR 2025 / costo del personale |\n| TFR liquidato | 0 · 18.000 · 0 · 0 · 0 | dato | Un pensionamento previsto nel 2027 |\n| Quota utili distribuita | 0% · 0% · 30% · 30% · 30% | ipotesi | Intenzione dei soci: nessun dividendo nei primi due anni |\n| Aumenti di capitale versati | 0 | dato | Non previsti |\n| Finanziamenti soci: versamenti | 0 | dato | Non previsti |\n| Finanziamenti soci: rimborsi | 0 | ipotesi | Finanziamento soci postergato fino a fine piano |\n| Utilizzo fidi a breve a fine anno | 40.000 · 40.000 · 30.000 · 20.000 · 20.000 | ipotesi | Rientro graduale dell'anticipo fatture |\n| Tasso sui fidi | 6,5% | dato | Conto scalare IV trimestre 2025 |\n| Commissioni bancarie e altri oneri finanziari | 0 | dato | Nessuna commissione oltre gli interessi, estratti conto 2025 |\n| IVA sugli investimenti recuperata entro l'anno (quota) | 75% | ipotesi | Consegna entro aprile, credito compensato con le liquidazioni dell'anno: confermare con la tesoreria |\n| Altri crediti operativi | costante al dato base | ipotesi | assunzione automatica del modello |\n| Altri debiti operativi (Erario, INPS, dipendenti) | costante al dato base | ipotesi | assunzione automatica del modello |\n| Personale: Operai | FTE 6,00 · 7,00 · 7,00 · 7,00 · 7,00; costo 38.000 | calcolato | Costo medio da riepilogo paghe 2025 |\n| Personale: Impiegati | FTE 2,00; costo 42.000 | calcolato | Riepilogo paghe 2025 |\n| Investimento: Centro di lavoro CNC 5 assi | 260.000 · 0 · 0 · 0 · 0 + IVA 22%; vita 8 anni | dato | Preventivo fornitore n. 118/2026 |\n| Contributo: Contributo Nuova Sabatini | 20.000 nell'anno 2 | stimato | Da confermare con decreto di concessione |\n| Finanziamento: Mutuo chirografario esistente | residuo 190.000, tasso 4,5% | dato | Piano di ammortamento della banca |\n| Finanziamento: Nuovo mutuo CNC | 220.000, 6 anni, prima quota capitale nel 2027, tasso 5,2% | ipotesi | Offerta indicativa della banca, da confermare |\n| Perdite fiscali pregresse | 0 | dato | Quadro RS, nessuna perdita |",
+  "sensibilita": "| Se peggiora del 10% | Liquidità finale, € | EBITDA ultimo anno, € |\n|---|---:|---:|\n| Ricavi: Lavorazioni conto terzi -10% | -147.246 | -63.822 |\n| Consumo materie / ricavi +10% | -146.521 | -52.416 |\n| Costo personale: Operai +10% | -73.176 | -29.369 |\n| Servizi variabili / ricavi +10% | -48.505 | -18.500 |\n| Ricavi: Lavorazioni 5 assi (nuovo centro CNC) -10% | -41.706 | -19.427 |\n| Giorni incasso clienti +10% | -38.013 | 0 |\n| Servizi fissi +10% | -36.700 | -13.801 |\n| Costo personale: Impiegati +10% | -23.912 | -9.274 |\n| Investimento: Centro di lavoro CNC 5 assi +10% | -19.339 | 0 |\n| Giorni pagamento fornitori -10% | -16.495 | 0 |",
+  "controlli": "- **ATTENZIONE**: IVA sugli investimenti da anticipare: 57.200 €. Il picco dentro l'anno si vede solo nella tesoreria mensile."
+ },
+ "allarmi": [
+  [
+   "ATTENZIONE",
+   "IVA sugli investimenti da anticipare: 57.200 €. Il picco dentro l'anno si vede solo nella tesoreria mensile."
+  ]
+ ],
  "limiti": {
-  "ricavi": -0.13314285278320312,
-  "dso": 21.46453857421875,
-  "tassi": 0.1
+  "ricavi": {
+   "cassa": -0.18023529052734372,
+   "dscr": -0.13314285278320312
+  },
+  "dso": {
+   "cassa": 23.372726440429688,
+   "dscr": 21.46453857421875
+  },
+  "tassi": {
+   "cassa": 0.1,
+   "dscr": 0.1
+  }
  },
  "scenari": {
   "Base": {
@@ -1038,7 +1263,7 @@
    ],
    "cassa": [
     61000,
-    96392.90771251637,
+    82092.90771251637,
     161696.49454684678,
     234221.3701978337,
     295524.27900624264,
@@ -1054,7 +1279,7 @@
    ],
    "pfn_ebitda": [
     1.1524390243902438,
-    1.8896587098107112,
+    1.9726486697666046,
     0.9934040810819593,
     0.07550255757847636,
     -0.5678164673374276,
@@ -1096,7 +1321,7 @@
    ],
    "cassa": [
     61000,
-    19803.040561456233,
+    5503.040561456233,
     50746.525942675056,
     82066.82615932623,
     102322.17052339733,
@@ -1112,7 +1337,7 @@
    ],
    "pfn_ebitda": [
     1.1524390243902438,
-    3.7704221127136335,
+    3.9044784126097634,
     2.6355611847438074,
     1.1554870720598778,
     0.3433901357599597,
@@ -1154,7 +1379,7 @@
    ],
    "cassa": [
     61000,
-    -67221.74849315063,
+    -81521.74849315063,
     -96739.16249971779,
     -129998.21459865553,
     -147335.52961721274,
@@ -1170,7 +1395,7 @@
    ],
    "pfn_ebitda": [
     1.1524390243902438,
-    11.52913967721613,
+    11.866137568033526,
     10.564320617351687,
     5.217199207659118,
     3.4979570882013418,

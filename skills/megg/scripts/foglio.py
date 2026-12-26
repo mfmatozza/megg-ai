@@ -62,7 +62,7 @@ def scegli(idx, xs):
 
 
 FORMATI = {
-    "eur": "#,##0;[Red]-#,##0;-", "pct": "0.0%;[Red]-0.0%", "x": '0.00"x";[Red]-0.00"x"',
+    "eur": "#,##0;[Red]-#,##0;-", "pct": "0.0%;[Red]-0.0%", "pct2": "0.00%;[Red]-0.00%", "x": '0.00"x";[Red]-0.00"x"',
     "gg": '0 "gg"', "num": "#,##0.00", "int": "0", "txt": "@",
 }
 
@@ -200,6 +200,8 @@ def it(x, formato="eur"):
         return "n.d."
     if formato == "pct":
         s = f"{x * 100:,.1f}"
+    elif formato == "pct2":  # aliquote e tassi: 4,82% non diventa 4,8%
+        s = f"{x * 100:,.2f}".removesuffix("0").removesuffix(".0")
     elif formato in ("x", "num"):
         s = f"{x:,.2f}"
     else:
@@ -207,7 +209,7 @@ def it(x, formato="eur"):
     s = s.replace(",", "§").replace(".", ",").replace("§", ".")
     if s in ("-0", "-0,0", "-0,00"):
         s = s[1:]
-    return s + {"pct": "%", "x": "x", "gg": " gg"}.get(formato, "")
+    return s + {"pct": "%", "pct2": "%", "x": "x", "gg": " gg"}.get(formato, "")
 
 
 def tabella_md(intestazione, righe):

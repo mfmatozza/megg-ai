@@ -356,7 +356,7 @@ def main():
     s = p.add_subparsers(dest="cmd", required=True)
     e = s.add_parser("estrai"); e.add_argument("file", nargs="+"); e.add_argument("-o", required=True)
     m = s.add_parser("modello"); m.add_argument("-o", required=True)
-    a = s.add_parser("analizza"); a.add_argument("storico"); a.add_argument("-o", required=True); a.add_argument("--mcc", choices=list(MCC), help="settore per gli indici del Fondo di garanzia")
+    a = s.add_parser("analizza"); a.add_argument("storico"); a.add_argument("-o", required=True); a.add_argument("--mcc", choices=list(MCC), help="settore per gli indici del Fondo di garanzia: vedi references/business-plan.md")
     x = p.parse_args()
     if x.cmd == "estrai":
         d = estrai(x.file)

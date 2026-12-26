@@ -1,10 +1,8 @@
 # Contenzioso tributario: analisi atti, istanze, ricorsi
-
 Verificato il: 26/12/2026 (testi letti su Normattiva, versione vigente, salvo dove è scritto "fonte secondaria").
 Uso: 1) §0 per scegliere la numerazione; 2) §1 per termini e scadenza; 3) §2 per i vizi; 4) §3 per le alternative; 5) §4-6 per scrivere; 6) §7 prima di consegnare.
 
 ## 0. Allerta 1/1/2027: cambia la numerazione
-
 - Dal **1/1/2027** si applicano i testi unici: sanzioni [D.Lgs. 173/2024](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-11-05;173), giustizia tributaria [D.Lgs. 175/2024](https://www.normattiva.it/eli/id/2024/11/28/24G00193/CONSOLIDATED/20270101), versamenti e riscossione [D.Lgs. 33/2025](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2025-03-24;33), rinviati di un anno da [DL 200/2025 art. 4](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2025-12-31;200~art4); adempimenti e accertamento [D.Lgs. 141/2026](https://www.normattiva.it/eli/id/2026/08/06/26G00160/CONSOLIDATED/20270101) (art. 368). **Fino al 31/12/2026** valgono D.Lgs. 546/92, 472/97, 471/97, 218/97, DPR 600/73 e 602/73.
 - Lo Statuto (L. 212/2000) resta fuori dai testi unici: stessa numerazione anche dal 2027.
 - I rinvii alle norme abrogate si leggono come rinvii alle nuove (art. 130 c. 3 [TU giustizia](https://www.normattiva.it/eli/id/2024/11/28/24G00193/CONSOLIDATED/20270101)). Negli atti a cavallo citare entrambe: "art. 47 D.Lgs. 546/92, ora art. 96 D.Lgs. 175/2024".
@@ -12,7 +10,6 @@ Uso: 1) §0 per scegliere la numerazione; 2) §1 per termini e scadenza; 3) §2 
 - **Definizione liti pendenti, ddl bilancio 2027: NON ancora legge al 26/12/2026.** Nel [testo approvato dalla Camera](https://www.finanzaefisco.com/legge-di-bilancio-2027-la-nuova-definizione-delle-liti-fiscali-pendenti/) (fonte secondaria) rientrano solo liti con AdE/ADM con ricorso di primo grado **notificato entro l'entrata in vigore (1/1/2027)**. Se c'è un ricorso pronto, valutare subito la notifica. Dettagli in §3.
 
 ## 1. Atti, termini, effetti
-
 "TU acc." = D.Lgs. 141/2026; "TU risc." = D.Lgs. 33/2025; articoli TU validi dal 1/1/2027.
 
 | Atto | Termine e cosa fare | Effetti e trappole |
@@ -36,7 +33,6 @@ Uso: 1) §0 per scegliere la numerazione; 2) §1 per termini e scadenza; 3) §2 
 **Lieve inadempimento** su bonari e adesione: scarto ≤ 3% (max 10.000 €) o ritardo ≤ 7 gg sulla prima rata ([art. 15-ter](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1973-09-29;602~art15ter); TU risc. 96).
 
 ### Sospensioni
-
 | Sospensione | Periodo | Si applica a | Non si applica a |
 |---|---|---|---|
 | Feriale ([L. 742/69 art. 1](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-10-07;742~art1)) | 1-31 agosto | Ricorso, costituzione, appello, memorie | Termini non processuali: pagamento della cartella, preavvisi, osservazioni allo schema |
@@ -49,7 +45,6 @@ Uso: 1) §0 per scegliere la numerazione; 2) §1 per termini e scadenza; 3) §2 
 - L'istanza di **autotutela non sospende** il termine di ricorso, nemmeno se l'ufficio sospende l'atto ([circ. AdE 21/E/2024](https://www.finanzaefisco.com/wp-content/uploads/Cir21-24.pdf)).
 
 ### Come si calcola (esempi controllati con calendario)
-
 Regola: il giorno di notifica non conta; saltare agosto; aggiungere la sospensione da adesione; se l'ultimo giorno è sabato o festivo, spostare.
 
 1. **Accertamento notificato ven 10/7/2026, senza schema, nessuna istanza**: 21 gg a luglio + 30 a settembre + 9 a ottobre = **ven 9/10/2026**.
@@ -60,24 +55,19 @@ Regola: il giorno di notifica non conta; saltare agosto; aggiungere la sospensio
 Riportare sempre in nota: data e prova di notifica, regime scelto, scadenza calcolata, scadenza prudenziale interna (almeno 7 gg prima).
 
 ## 2. Griglia dei vizi
-
 Per ogni voce: norma, fatto, documento che lo prova, effetto (nullità, annullabilità, irregolarità), forza (alta/media/bassa).
 
-**A. Tipo di invalidità** (Statuto)
+### A. Tipo di invalidità (Statuto)
 - [7-bis](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art7bis) annullabilità: si eccepisce **nel ricorso introduttivo a pena di decadenza**, il giudice non la rileva. È la regola: competenza, procedimento, contraddittorio, motivazione.
 - [7-ter](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art7ter) nullità: solo difetto assoluto di attribuzione, violazione di giudicato, casi espressi; rilevabile sempre.
-- [7-quater](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art7quater) irregolarità: mancate indicazioni su ufficio, responsabile, termini di ricorso. Non fa annullare.
-- [7-quinquies](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art7quinquies) prove raccolte oltre i termini di verifica o in violazione di legge: inutilizzabili.
+- [7-quater](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art7quater) irregolarità: mancate indicazioni su ufficio, responsabile, termini di ricorso. Non fa annullare. [7-quinquies](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art7quinquies) prove raccolte oltre i termini di verifica o in violazione di legge: inutilizzabili.
 - [9-bis](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art9bis) un solo accertamento per tributo e periodo, salvo eccezioni; [10-ter](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art10ter) proporzionalità.
-
-**B. Notifica**
+### B. Notifica
 - Effetti in [7-sexies](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art7sexies): inesistente se manca un elemento essenziale o verso soggetto estinto o privo di collegamento; altrimenti nulla e **sanata** dall'impugnazione, purché fatta entro la decadenza dell'accertamento. Non si estende ai coobbligati.
 - PEC, [art. 60-ter DPR 600](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1973-09-29;600~art60ter) (atti emessi dal 30/4/2024; TU acc. 268). Controllare: indirizzo giusto (INI-PEC per imprese e professionisti, INAD per persone fisiche, domicilio speciale se eletto); casella satura = secondo invio dopo almeno 7 gg, poi InfoCamere e raccomandata; ricevute in originale (.eml).
 - Date: per l'ente vale l'accettazione, per il contribuente la consegna. La decadenza si misura sulla prima, il ricorso sulla seconda.
 - Atto presupposto non notificato emesso da altro ente: ricorso **contro entrambi** ([art. 14 c. 6-bis](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-12-31;546~art14)).
-
-**C. Decadenza** (31 dicembre dell'anno indicato)
-
+### C. Decadenza (31 dicembre dell'anno indicato)
 | Caso | Termine |
 |---|---|
 | Redditi, IVA, IRAP: dichiarazione presentata | 5° anno dopo la presentazione ([art. 43 DPR 600](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1973-09-29;600~art43); TU acc. 293) |
@@ -91,29 +81,26 @@ Esempio: redditi 2020, dichiarazione presentata nel 2021 → 31/12/2026; omessa 
 - **Schema d'atto**: se tra fine contraddittorio e decadenza ci sono meno di 120 gg, il termine slitta al 120° giorno dopo la fine del contraddittorio ([art. 6-bis c. 3](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art6bis)).
 - **85 gg COVID** ([art. 67 DL 18/2020](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2020-03-17;18~art67)): dal **31/12/2025** non valgono più per gli atti impositivi AdE ([D.Lgs. 81/2025 art. 22](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2025-06-12;81~art22)). Restano da discutere per atti anteriori ed enti diversi.
 - **Concordato preventivo biennale, soggetti ISA**: aderenti al primo biennio con ravvedimento speciale 2018-2021: 31/12/2027 (DL 113/2024 art. 2-quater c. 14, nota all'[art. 43](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1973-09-29;600~art43)). Rinnovo 2026-2027: annualità 2020-2023 ravvedute → **31/12/2029**; termini in scadenza al 31/12/2026 → **31/12/2027** ([D.Lgs. 148/2026 art. 29 c. 17](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-08-07;148~art29)). Chiedere sempre al cliente se ha aderito.
-- **Riduzione di 2 anni** per chi traccia i pagamenti sopra 500 € e lo ha dichiarato (TU acc. 293 c. 7).
-- **Integrativa**: riapre i termini solo per gli elementi integrati.
+- **Riduzione di 2 anni** per chi traccia i pagamenti sopra 500 € e lo ha dichiarato (TU acc. 293 c. 7). **Integrativa**: riapre i termini solo per gli elementi integrati.
 - **Costi pluriennali**: nuova decorrenza dalla prima dichiarazione che deduce la quota, ma solo per beni e servizi acquistati dal periodo in corso al 31/12/2027 ([D.Lgs. 148/2026 art. 22](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-08-07;148~art22)).
 - Paradisi fiscali: raddoppio (TU acc. 294). Recupero automatico di aiuti di Stato: 8° anno.
-
-**D. Motivazione** ([art. 7](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art7)): presupposti, **mezzi di prova** e ragioni giuridiche; atto richiamato allegato o riprodotto nell'essenziale, con le ragioni per cui è condiviso; fatti e prove non integrabili dopo, se non con nuovo atto nei termini (c. 1-bis); per la riscossione, calcolo di interessi nel primo atto (c. 1-ter). Confrontare schema, osservazioni e atto finale: manca la risposta a un'osservazione? È un motivo.
-
-**E. Contraddittorio** ([art. 6-bis](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art6bis))
+### D. Motivazione
+Norma: [art. 7](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art7). L'atto indica presupposti, **mezzi di prova** e ragioni giuridiche; atto richiamato allegato o riprodotto nell'essenziale, con le ragioni per cui è condiviso; fatti e prove non integrabili dopo, se non con nuovo atto nei termini (c. 1-bis); per la riscossione, calcolo di interessi nel primo atto (c. 1-ter). Confrontare schema, osservazioni e atto finale: manca la risposta a un'osservazione? È un motivo.
+### E. Contraddittorio ([art. 6-bis](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art6bis))
 - Esclusi dal [DM 24/4/2024](https://www.fiscoetasse.com/files/18299/decreto-24-aprile2024-atti-esclusi-contraddittorio-obbligatorio.pdf): ruoli, cartelle, atti AdER; esiti 36-bis, 54-bis, 36-ter; accertamenti parziali e recuperi crediti fondati **esclusivamente** su incrocio di dati; liquidazioni per omesso o tardivo versamento. Esclusi anche il recupero di crediti **inesistenti** e il pericolo per la riscossione, se motivato.
 - Domanda chiave: l'atto deriva davvero solo da incrocio di dati? Se c'è valutazione (inerenza, antieconomicità, abuso) lo schema serviva.
 - **Prova di resistenza**: per gli atti sotto la vecchia disciplina è richiesta sui tributi armonizzati ([Cass. SS.UU. 21271/2025](https://www.studiocerbone.com/?p=503736), letti il 26/12/2026 massima e principio di diritto su sito non ufficiale: rileggerla per intero prima di citarla; si limita espressamente alla disciplina anteriore all'art. 6-bis). Anche per gli atti nuovi indicare sempre in concreto cosa si sarebbe detto.
 - **Enti locali**: il contraddittorio vale come principio e l'ente non può dare garanzie inferiori ([art. 1 c. 3-bis e 3-ter](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art1)). Leggere il regolamento comunale.
-
-**F. Firma**: capo ufficio o funzionario della carriera direttiva da lui delegato, a pena di nullità ([art. 42](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1973-09-29;600~art42); TU acc. 262). Chiedere la delega con l'accesso agli atti; eccepire nel ricorso introduttivo, non dopo.
-
-**G. Prova**: l'amministrazione prova in giudizio le violazioni; il giudice annulla se la prova manca, è contraddittoria o insufficiente ([art. 7 c. 5-bis](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-12-31;546~art7); TU 52). Restano le presunzioni legali (es. versamenti bancari): lì serve prova analitica, voce per voce. Novità dal 12/8/2026:
+### F. Firma
+L'atto va firmato dal capo ufficio o da un funzionario della carriera direttiva da lui delegato, a pena di nullità ([art. 42](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1973-09-29;600~art42); TU acc. 262). Chiedere la delega con l'accesso agli atti; eccepire nel ricorso introduttivo, non dopo.
+### G. Prova
+L'amministrazione prova in giudizio le violazioni; il giudice annulla se la prova manca, è contraddittoria o insufficiente ([art. 7 c. 5-bis](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-12-31;546~art7); TU 52). Restano le presunzioni legali (es. movimenti bancari, [art. 32 c. 1 n. 2 DPR 600](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1973-09-29;600~art32)): lì la prova contraria tocca al contribuente, meglio se movimento per movimento. Novità dal 12/8/2026:
 - società a ristretta base: distribuzione ai soci presunta solo se ricavi non contabilizzati o costi inesistenti sono accertati con elementi certi e precisi ([D.Lgs. 148/2026 art. 23](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-08-07;148~art23));
 - antieconomicità: lo scarto prezzo/valore da solo non basta, salvo sia manifesto e rilevante ([art. 24](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-08-07;148~art24)).
-
-**H. Documenti chiesti e non esibiti**: inutilizzabili a favore del contribuente se l'ufficio lo aveva avvertito nella richiesta; si recuperano solo allegandoli al ricorso di primo grado e dichiarando la causa non imputabile ([art. 32 DPR 600](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1973-09-29;600~art32)). Verificare cosa era stato chiesto, con quale avvertimento, e cosa è stato consegnato.
+### H. Documenti chiesti e non esibiti
+Sono inutilizzabili a favore del contribuente se l'ufficio lo aveva avvertito nella richiesta; si recuperano solo allegandoli al ricorso di primo grado e dichiarando la causa non imputabile ([art. 32 DPR 600](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1973-09-29;600~art32)). Verificare cosa era stato chiesto, con quale avvertimento, e cosa è stato consegnato.
 
 ## 3. Strumenti deflattivi
-
 | Strumento | Quando | Sanzioni | Note |
 |---|---|---|---|
 | **Autotutela obbligatoria** ([10-quater](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art10quater)) | Errore manifesto: persona, calcolo, tributo, errore materiale, presupposto, pagamenti non considerati, documenti poi sanati | – | Anche su atti definitivi, ma non oltre **1 anno** dalla definitività né con giudicato favorevole al fisco. Impugnabili rifiuto espresso e silenzio dopo 90 gg |
@@ -130,9 +117,7 @@ Esempio: redditi 2020, dichiarazione presentata nel 2021 → 31/12/2026; omessa 
 - Sequenza sullo schema d'atto: giorno 0 protocollo → entro 10 gg accesso al fascicolo → entro 25 gg scelta tra adesione (30 gg), ravvedimento (§5) e osservazioni (60 gg) → osservazioni con indice e allegati numerati.
 
 ## 4. Processo
-
 ### Tabella articoli (546/92 fino al 31/12/2026 → 175/2024 dal 1/1/2027)
-
 | Tema | 546/92 | TU | Tema | 546/92 | TU |
 |---|---|---|---|---|---|
 | Giurisdizione | 2 | 46 | Fissazione, memorie | 30-32 | 78-80 |
@@ -153,7 +138,6 @@ Esempio: redditi 2020, dichiarazione presentata nel 2021 → 31/12/2026; omessa 
 | Documenti, motivi aggiunti | 24 | 70 | Condanna, ottemperanza | 69-70 | 127-128 |
 
 ### Regole operative (citate con il vecchio numero)
-
 - **Assistenza tecnica** obbligatoria oltre **3.000 €** ([art. 12](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-12-31;546~art12)). Valore = solo tributo, senza interessi e sanzioni; se si impugnano solo sanzioni, la loro somma. Si calcola per ciascun atto.
 - **Giudice monocratico** fino a **10.000 €** per ricorsi notificati dal **2/5/2026** (prima 5.000 €); escluso il valore indeterminabile ([art. 4-bis](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-12-31;546~art4bis)).
 - **Ricorso** ([art. 18](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-12-31;546~art18)), inammissibile se mancano o sono incerti: Corte adita; ricorrente e difensore; ufficio; atto e oggetto della domanda; motivi; firma. Indicare codice fiscale e PEC.
@@ -168,17 +152,9 @@ Esempio: redditi 2020, dichiarazione presentata nel 2021 → 31/12/2026; omessa 
 - **Nuove prove in appello** ([art. 58](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-12-31;546~art58)): solo se indispensabili o non prodotte prima per causa non imputabile; **mai** le notifiche dell'atto impugnato o dei presupposti. La Consulta (sent. 36/2025, come annotata da Normattiva) ha tolto il divieto assoluto per deleghe e procure e limitato la regola ai giudizi il cui I grado è iniziato dopo il D.Lgs. 220/2023. Effetto pratico: produrre tutto in primo grado.
 
 ### Contributo unificato ([DPR 115/2002 art. 13 c. 6-quater](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2002-05-30;115~art13))
-
-| Valore di ciascun atto | CU | Valore | CU |
-|---|---|---|---|
-| fino a 2.582,28 € | 30 € | oltre 25.000 fino a 75.000 € | 250 € |
-| oltre, fino a 5.000 € | 60 € | oltre 75.000 fino a 200.000 € | 500 € |
-| oltre, fino a 25.000 € e indeterminabile | 120 € | oltre 200.000 € | 1.500 € |
-
-Dichiarare il valore **nelle conclusioni**, per ciascun atto ([art. 14 c. 3-bis](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2002-05-30;115~art14)): se manca si presume lo scaglione massimo. +50% se mancano PEC del difensore o codice fiscale. Il blocco dell'iscrizione a ruolo senza versamento minimo (art. 14 c. 3.1) riguarda i soli procedimenti **civili**.
+Valore fino a 2.582,28 €: **30 €**; fino a 5.000: **60**; fino a 25.000 e indeterminabile: **120**; fino a 75.000: **250**; fino a 200.000: **500**; oltre: **1.500 €**. Dichiarare il valore **nelle conclusioni**, per ciascun atto ([art. 14 c. 3-bis](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2002-05-30;115~art14)): se manca si presume lo scaglione massimo. +50% se mancano PEC del difensore o codice fiscale. Il blocco dell'iscrizione a ruolo senza versamento minimo (art. 14 c. 3.1) riguarda i soli procedimenti **civili**.
 
 ## 5. Sanzioni e ravvedimento
-
 | Violazione | Fino al 31/8/2024 | Dal 1/9/2024 ([D.Lgs. 87/2024 art. 5](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-06-14;87~art5)) |
 |---|---|---|
 | Dichiarazione omessa ([471/97 artt. 1](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471~art1) e [5](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-18;471~art5)) | 120-240% | 120% (min 250 €); 75% se presentata oltre 90 gg ma prima di controlli |
@@ -208,33 +184,27 @@ Dichiarare il valore **nelle conclusioni**, per ciascun atto ([art. 14 c. 3-bis]
 Infedele al 70% dopo lo schema: 1/6 = **11,67%** contro 23,33% dell'adesione. Se il rilievo è fondato e l'imposta non è riducibile, il ravvedimento batte l'adesione; chiedere prima l'adesione lo preclude. Dichiarazione omessa: ravvedibile solo entro 90 gg (1/10 del minimo).
 
 ## 6. Struttura dei documenti
-
 **Scheda atto (sempre per prima)**: ente e ufficio; tipo e numero; tributo e periodo; imposta, sanzioni, interessi; notifica (data, canale, prova); atti precedenti; scadenze calcolate; valore della lite; documenti mancanti.
 
 **Istanza (autotutela, adesione, osservazioni)**: destinatario e PEC; dati e atto; fatti in ordine di data; vizi o errori, ognuno con allegato; richiesta precisa (annullare, ridurre a X €); riserva di ricorso; allegati. In autotutela indicare la lettera dell'art. 10-quater. In adesione portare già una controproposta con calcolo.
 
 **Ricorso**
-1. Corte adita, ricorrente (CF, PEC), difensore (CF, PEC, albo, procura), ufficio resistente (PEC).
-2. Atto impugnato, data di notifica, **tempestività** con il conteggio.
-3. Sintesi in 10 righe: cosa chiede l'ufficio, perché sbaglia.
-4. Fatti, con rinvio ai documenti (doc. 1, doc. 2).
-5. Motivi numerati: titolo con norma violata → regola → fatto e documento → conseguenza. Ordine: vizi che annullano tutto (decadenza, contraddittorio, firma, motivazione), merito, **subordinata** (riduzione dell'imponibile), sanzioni.
-6. Sospensiva, se serve, con prova del danno.
-7. Prove: documenti, testimonianza scritta con capitoli.
-8. Conclusioni: principale, subordinata, spese; pubblica udienza; **valore della lite e CU**.
-9. Firma digitale; indice; procura; attestazione di conformità; ricevute PEC.
+1. Corte adita; ricorrente (CF, PEC); difensore (CF, PEC, albo, procura); ufficio resistente (PEC). Atto impugnato, data di notifica, **tempestività** con il conteggio.
+2. Sintesi in 10 righe: cosa chiede l'ufficio, perché sbaglia. Poi i fatti, con rinvio ai documenti (doc. 1, doc. 2).
+3. Motivi numerati: titolo con norma violata → regola → fatto e documento → conseguenza. Ordine: vizi che annullano tutto (decadenza, contraddittorio, firma, motivazione), merito, **subordinata** (riduzione dell'imponibile), sanzioni.
+4. Sospensiva, se serve, con prova del danno. Prove: documenti, testimonianza scritta con capitoli.
+5. Conclusioni: principale, subordinata, spese; pubblica udienza; **valore della lite e CU**.
+6. Firma digitale; indice; procura; attestazione di conformità; ricevute PEC.
 
 **Memoria**: solo ciò che è controverso dopo le controdeduzioni; tabella "argomento dell'ufficio → risposta → documento"; novità normative e giurisprudenza; conclusioni confermate. Niente motivi nuovi.
 
 **Nota strategica al cliente** (max 2 pagine)
-1. Sintesi e **decisione richiesta, con data**.
-2. Cosa contesta l'ufficio e quanto costa oggi.
-3. Tesi principale e subordinata, con forza (alta/media/bassa) e punto debole.
-4. Prove: disponibili, da recuperare (chi, entro quando).
-5. Rischio: fascia di probabilità motivata, dichiarata come **stima professionale**; effetti penali, bilancio, DURC, cassa.
-6. Alternative con calcolo. 7. Raccomandazione e prossimi passi.
+1. Sintesi e **decisione richiesta, con data**; cosa contesta l'ufficio e quanto costa oggi.
+2. Tesi principale e subordinata, con forza (alta/media/bassa) e punto debole. Prove: disponibili, da recuperare (chi, entro quando).
+3. Rischio: fascia di probabilità motivata, dichiarata come **stima professionale**; effetti penali, bilancio, DURC, cassa.
+4. Alternative con calcolo; raccomandazione; prossimi passi.
 
-*Esempio*: maggiore imposta 20.000 €, infedele 2024 al 70% = 14.000 €; interessi esclusi. Ipotesi: adesione realistica con imposta ridotta a 14.000 €; onorari 3.000 €, CU 120 €, spese in caso di sconfitta 3.000 €; se si vince, spese proprie non recuperate (prudenziale).
+*Esempio*: maggiore IRES 20.000 €, dichiarazione infedele presentata a ottobre 2024, 70% = 14.000 €; interessi esclusi. Ipotesi: adesione realistica con imposta ridotta a 14.000 €; onorari 3.000 €, CU 120 €, spese in caso di sconfitta 3.000 €; se si vince, spese proprie non recuperate (prudenziale).
 
 | Alternativa | Calcolo | Costo |
 |---|---|---|
@@ -247,10 +217,9 @@ Infedele al 70% dopo lo schema: 1/6 = **11,67%** contro 23,33% dell'adesione. Se
 Pareggio: il ricorso conviene sull'acquiescenza se la probabilità di vittoria supera circa **42%**, sull'adesione se supera circa **62%**. Mostrare anche la cassa: con ricorso, 1/3 dell'imposta subito (6.667 €) salvo sospensiva. Se la definizione liti 2027 diventa legge e la lite rientra: 90% × 20.000 = 18.000 €, più i costi del ricorso.
 
 ## 7. Prudenza
-
 - **Mai citare una sentenza non aperta e letta per intero.** Massime, sintesi e risultati di ricerca servono solo a trovarla. Se il testo non si apre: "giurisprudenza da verificare", senza numero, nell'atto.
 - Formato: `Cass., sez. trib., ord. n. NNNN del gg/mm/aaaa (dep.), § X — principio in una riga — link — letta il gg/mm/aaaa`. Controllare: stesso tributo, stessa versione della norma, principio e non inciso, orientamenti contrari. Quelli contrari vanno detti al cliente.
-- Fonti: [banca dati MEF](https://www.def.finanze.it) e [Corte costituzionale](https://www.cortecostituzionale.it); i siti di studi solo come riscontro.
+- Fonti: banca dati CeRDEF del MEF (def.finanze.it) e [Corte costituzionale](https://www.cortecostituzionale.it); i siti di studi solo come riscontro.
 - Mai inventare fatti, date o documenti: segnaposto `[DA COMPLETARE: ...]`.
 - **Serve il difensore abilitato** (art. 12 c. 3, con incarico) per ricorso, appello, memorie, sospensiva e conciliazione oltre 3.000 €; Cassazione: solo avvocato iscritto all'albo speciale, con procura speciale ([art. 365 c.p.c.](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1940-10-28;1443:1~art365)). Il contribuente può firmare da sé sotto soglia, e le istanze amministrative; altri solo con procura.
 - Ogni output è una bozza: in testa "Bozza da verificare e firmare", con elenco dei punti non verificati. Scadenze ricalcolate da una persona.
@@ -258,7 +227,6 @@ Pareggio: il ricorso conviene sull'acquiescenza se la probabilità di vittoria s
 - Non caricare atti o dati del cliente su siti esterni.
 
 ## Da verificare
-
 - **Legge di bilancio 2027**: approvata dalla Camera il 22/12/2026, non ancora pubblicata. Ricontrollare in GU definizione liti, soglia di blocco delle compensazioni, rottamazione dei carichi locali.
 - **Correttivo dei testi unici**: [approvato in via definitiva il 3/12/2026](https://www.fiscal-focus.it/quotidiano/il-quotidiano/articoli-fisco/riforma-fiscale-approvato-in-via-definitiva-il-decreto-correttivo-dei-testi-unici,3,190978) (fonte secondaria); pubblicazione in GU non trovata. Può spostare o ritoccare articoli dei TU: ricontrollare su Normattiva dopo il 1/1/2027.
 - **Favor rei e art. 5 D.Lgs. 87/2024**: sentenze citate solo da sintesi, testi non letti. Non trovata una rimessione alla Consulta.

@@ -36,6 +36,7 @@ from html.parser import HTMLParser
 
 UA = "Mozilla/5.0 (compatible; fonti.py)"
 NORMATTIVA = "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto-urn"
+PORTALE = "https://www.normattiva.it/uri-res/N2Ls?"
 DEF = "https://def.finanze.it/DocTribFrontend/"
 CASS = "https://www.italgiure.giustizia.it/"
 CELLAR = "http://publications.europa.eu/resource/celex/"
@@ -179,11 +180,12 @@ ALIAS = {k: v for nomi, v in ALIAS.items() for k in nomi.split("|")}
 def leggi_atto(s):
     """'D.Lgs. n. 14/2019' -> ('decreto.legislativo', 2019, 14)."""
     n = re.sub(r"\s+", " ", s.lower().replace(".", " ").replace("’", "'").replace("à", "a")).strip()
+    n = re.sub(r"\bn (?=\d)", "", n)
     n = re.sub(r"\b((?:[a-z] )+[a-z])\b(?=[ ]|$)", lambda m: m.group(1).replace(" ", ""), n)  # "c p c" -> "cpc"
     n = re.sub(r"^d ?(?:lgs|leg vo)\b", "dlgs", n)
     if n in ALIAS:
         return ALIAS[n]
-    m = re.fullmatch(r"(.+?) (?:\d{1,2}°? [a-z]+ (?P<a1>\d{4}),? )?(?:n ?)?(?P<num>\d+)"
+    m = re.fullmatch(r"(.+?) (?:\d{1,2}°? [a-z]+ (?P<a1>\d{4}),? )?(?P<num>\d+)"
                      r"(?: ?/ ?(?P<a2>\d{4}|\d{2})| del (?P<a3>\d{4}))?", n)
     if m:
         tipo = TIPI.get(m.group(1).replace("-", " ").strip())
@@ -229,6 +231,67 @@ def data_api(v):
     return datetime.datetime.strptime(v, "%Y%m%d").date() if re.fullmatch(r"(19|20)\d{6}", v) else None
 
 
+def da_api(urn, tipo, anno, numero, art, allegato):
+    """Risposta delle API Open Data, o None se il servizio è guasto (dà a tratti HTTP 500 per molti minuti)."""
+    stato, corpo = http(NORMATTIVA, json.dumps({"urn": urn}).encode(), {"Content-Type": "application/json"})
+    if stato >= 500:
+        return None
+    try:
+        r = json.loads(corpo.decode("utf-8"))
+    except ValueError:
+        raise Errore(4, "Normattiva ha risposto HTTP %s senza dati leggibili" % stato)
+    if stato == 404:
+        if "atto non trovato" in (r.get("message") or ""):
+            raise Errore(3, "atto non trovato su Normattiva: %s" % urn)
+        raise Errore(3, "l'art. %s non esiste in %s %s/%s (%s). Se l'atto approva un testo allegato, provare "
+                        "--allegato 1 (o 2...); 0 = corpo dell'atto"
+                     % (art, tipo.replace(".", " "), numero, anno, "allegato %d" % allegato if allegato else "corpo dell'atto"))
+    if stato != 200:
+        raise Errore(4, "Normattiva ha risposto HTTP %s: %s" % (stato, r.get("message")))
+    dati = r.get("data") or {}
+    a = dati.get("atto")
+    if not a:
+        titoli = [x.get("titolo", "?") for x in dati.get("lista") or [] if isinstance(x, dict)]
+        raise Errore(5, "risposta ambigua, più atti con lo stesso numero e anno: %s. Usare il sito" % (titoli or "?"))
+    if tipo != "costituzione" and (a.get("annoProvvedimento"), a.get("numeroProvvedimento")) != (anno, numero):
+        raise Errore(5, "Normattiva ha restituito un altro atto: %s" % a.get("titolo"))
+    return a
+
+
+MESI = "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()
+
+
+def da_portale(urn, tipo, anno, numero):
+    """Stessi dati dalla pagina pubblica. Se non trova, il portale mostra l'art. 1 o un ALTRO atto con HTTP 200:
+    qui si controlla l'atto, in leggi_norma l'articolo e la data."""
+    stato, corpo = http(PORTALE + urn)
+    pagina = corpo.decode("utf-8", "replace")
+    inizio = pagina.find('<div class="bodyTesto">')
+    fine = pagina.find('<div class="d-flex justify-content-between', inizio)
+    titolo = re.search(r"<title>\s*(.*?)\s*- Normattiva", pagina, re.S)
+    if stato != 200 or not titolo or inizio < 0 or fine < 0:
+        raise Errore(4, "Normattiva non risponde (API in errore, portale HTTP %s). Riprovare o aprire %s"
+                     % (stato, PORTALE + urn))
+    titolo = " ".join(html.unescape(titolo.group(1)).split())
+    m = re.fullmatch(r"(.+?) (\d{1,2})°? ([a-z]+) (\d{4}), n\. (\d+)", titolo)
+    a = {"portale": True, "titolo": titolo, "articoloHtml": pagina[inizio:fine]}
+    if tipo == "costituzione":
+        if not titolo.upper().startswith("COSTITUZIONE"):
+            raise Errore(5, "Normattiva ha restituito un altro atto: %s" % titolo)
+    elif not m or (m.group(1).lower().replace("-", " "), int(m.group(4)), int(m.group(5))) != (
+            tipo.replace(".", " "), anno, numero):
+        raise Errore(3, "atto non trovato: chiesto %s %s/%s, il portale mostra %s"
+                     % (tipo.replace(".", " "), numero, anno, titolo))
+    else:
+        a.update(giornoProvvedimento=int(m.group(2)), meseProvvedimento=MESI.index(m.group(3)) + 1)
+    vigore = re.search(r'<div class="vigore.*?</div>', pagina, re.S)
+    vigore = testo(vigore.group(0)) if vigore else ""
+    for chiave, parola in (("articoloDataInizioVigenza", "dal"), ("articoloDataFineVigenza", "al")):
+        m = re.search(r"\b%s:\s*(\d{1,2})-(\d{1,2})-(\d{4})" % parola, vigore)
+        a[chiave] = "%s%02d%02d" % (m.group(3), int(m.group(2)), int(m.group(1))) if m else "0"
+    return a
+
+
 def leggi_norma(atto, art, vigenza=None, allegato=None):
     """Articolo di Normattiva alla data; solleva Errore se la risposta non è proprio quella chiesta."""
     tipo, anno, numero = leggi_atto(atto)
@@ -242,39 +305,18 @@ def leggi_norma(atto, art, vigenza=None, allegato=None):
         # !vig sempre presente: senza, Normattiva dà l'ULTIMA versione, anche futura
         return "urn:nir:stato:%s%s~art%s!vig=%s" % (base, ":%d" % allegato if allegato else "", art, vig)
 
-    for attesa in (3, 8, 0):  # il servizio dà a tratti 500 "riprovare più tardi"
-        stato, corpo = http(NORMATTIVA, json.dumps({"urn": urn(anno)}).encode(), {"Content-Type": "application/json"})
-        if stato != 500 or not attesa:
-            break
-        time.sleep(attesa)
-    try:
-        r = json.loads(corpo.decode("utf-8"))
-    except ValueError:
-        raise Errore(4, "Normattiva ha risposto HTTP %s senza dati leggibili" % stato)
-    if stato == 404:
-        if "atto non trovato" in (r.get("message") or ""):
-            raise Errore(3, "atto non trovato su Normattiva: %s" % urn(anno))
-        raise Errore(3, "l'art. %s non esiste in %s %s/%s (%s). Se l'atto approva un testo allegato, provare "
-                        "--allegato 1 (o 2...); 0 = corpo dell'atto"
-                     % (art, tipo.replace(".", " "), numero, anno, "allegato %d" % allegato if allegato else "corpo dell'atto"))
-    if stato != 200:
-        raise Errore(4, "Normattiva ha risposto HTTP %s: %s" % (stato, r.get("message")))
-    dati = r.get("data") or {}
-    a = dati.get("atto")
-    if not a:
-        titoli = [x.get("titolo", "?") for x in dati.get("lista") or [] if isinstance(x, dict)]
-        raise Errore(5, "risposta ambigua, più atti con lo stesso numero e anno: %s. Usare il sito" % (titoli or "?"))
-    if tipo != "costituzione" and (a.get("annoProvvedimento"), a.get("numeroProvvedimento")) != (anno, numero):
-        raise Errore(5, "Normattiva ha restituito un altro atto: %s" % a.get("titolo"))
-
+    a = da_api(urn(anno), tipo, anno, numero, art, allegato)
+    if a is None:
+        a = da_portale(urn(anno), tipo, anno, numero)
     quando = anno
     if a.get("meseProvvedimento") and a.get("giornoProvvedimento"):
         quando = "%d-%02d-%02d" % (anno, a["meseProvvedimento"], a["giornoProvvedimento"])
-    url = "https://www.normattiva.it/uri-res/N2Ls?" + urn(quando)
+    url = PORTALE + urn(quando)
     t = testo(a.get("articoloHtml") or "")
     trovato, inizio_testo = cerca_intestazione(t)
-    if trovato != art:
-        raise Errore(5, "chiesto l'art. %s ma il testo ricevuto è intestato %s: scartato. Controllare a mano: %s"
+    if (trovato or "").replace("nonies", "novies") != art.replace("nonies", "novies"):  # grafie equivalenti
+        # il portale, se l'articolo non c'è, mostra il primo dell'atto: vale come "non trovato"
+        raise Errore(3 if a.get("portale") else 5, "chiesto l'art. %s ma il testo ricevuto è intestato %s: scartato. Controllare a mano: %s"
                      % (art, "all'art. " + trovato if trovato else "senza numero di articolo", url))
     t = t[inizio_testo:]  # via le formule di promulgazione prima dell'art. 1
     da, a_ = data_api(a.get("articoloDataInizioVigenza")), data_api(a.get("articoloDataFineVigenza"))
@@ -291,6 +333,11 @@ def leggi_norma(atto, art, vigenza=None, allegato=None):
         raise Errore(3, "al %s l'articolo non è in vigore: %s%s %s"
                      % (data_it(vig), " ".join(corpo_art.split()), prima, url))
     avvisi = []
+    citata = re.search(r"\b(\d{1,2})°? (%s) \d{4}" % "|".join(MESI), atto.lower())
+    if citata and " %d %s " % (int(citata.group(1)), citata.group(2)) not in " " + a.get("titolo", "").replace("°", ""):
+        avvisi.append("la data citata (%s) NON è quella dell'atto: %s" % (citata.group(0), a.get("titolo")))
+    if vig > datetime.date.today():
+        avvisi.append("data futura: testo secondo le modifiche già pubblicate a oggi, può ancora cambiare")
     if a_:
         avvisi.append("questa versione vale fino al %s: poi il testo cambia o è abrogato. Rileggere con --vigenza %s"
                       % (data_it(a_), a_ + datetime.timedelta(1)))
@@ -305,7 +352,7 @@ def leggi_norma(atto, art, vigenza=None, allegato=None):
 
 def cmd_norma(o):
     n = leggi_norma(o.atto, o.art, o.vigenza, o.allegato)
-    print("%s - %s" % (n["titolo"], n["oggetto"]))
+    print(" - ".join(x for x in (n["titolo"], n["oggetto"]) if x))
     print("Art. %s%s | testo vigente al %s | versione dal %s %s" % (
         n["art"], " (allegato %d)" % n["allegato"] if n["allegato"] else "", data_it(n["vig"]),
         data_it(n["da"]) if n["da"] else "?", "al " + data_it(n["a"]) if n["a"] else "senza termine"))
@@ -364,7 +411,8 @@ def leggi_ue(rif, art=None, vigenza=None, originale=False):
     t = cellar(celex)
     if art:
         num = r"%s(?:\s*[- ]?\s*%s)?" % (r"\d+", "(?:" + SUFFISSI + ")")
-        titoli = list(re.finditer(r"^Articolo (%s)$" % num, t, re.M | re.I))
+        # un titolo dentro una cella ("|" sopra) è una tavola di concordanza, non un articolo
+        titoli = list(re.finditer(r"(?<!\|\n)^Articolo (%s)$" % num, t, re.M | re.I))
         voluto = re.sub(r"[\s-]", "", art.lower())
         pos = [i for i, x in enumerate(titoli) if re.sub(r"[\s-]", "", x.group(1).lower()) == voluto]
         if not pos:
@@ -372,9 +420,11 @@ def leggi_ue(rif, art=None, vigenza=None, originale=False):
         if len(pos) > 1:
             raise Errore(5, "art. %s compare %d volte in %s (atto modificativo o allegati): leggere tutto con --tutto"
                          % (art, len(pos), celex))
-        fine = titoli[pos[0] + 1].start() if pos[0] + 1 < len(titoli) else len(t)
-        t = t[titoli[pos[0]].start():fine].strip()
-    return celex, t, avvisi
+        t = t[titoli[pos[0]].start():titoli[pos[0] + 1].start() if pos[0] + 1 < len(titoli) else len(t)]
+        t = re.split(r"\n(?=ALLEGAT[OI]\b)", t)[0]
+    if "►" in t:
+        avvisi.append("►M1, ►C1... e ▼ segnano quale atto ha modificato o rettificato il passo")
+    return celex, re.sub(r"^\|\n", "", t, flags=re.M).strip(), avvisi
 
 
 def cmd_ue(o):
@@ -396,7 +446,7 @@ def def_xml(pagina, variabile):
     if not m or not m.group(1).strip():
         errore = re.search(r'class="errato"[^>]*>([^<]*)', pagina)
         raise Errore(4, "def.finanze.it: %s" % (
-            errore.group(1).strip() if errore else "documento sconosciuto, diviso in più parti o formato cambiato"))
+            errore and errore.group(1).strip() or "documento sconosciuto, diviso in più parti o formato cambiato"))
     controllo = {"n": "\n", "r": "\r", "t": "\t"}
     xml = re.sub(r"\\(u[0-9a-fA-F]{4}|.)", lambda x: chr(int(x.group(1)[1:], 16)) if len(x.group(1)) > 1
                  else controllo.get(x.group(1), x.group(1)), m.group(1), flags=re.S)
@@ -451,6 +501,8 @@ def def_leggi(ambito, guid):
         raise Errore(4, "documento di def.finanze.it non leggibile: %s" % url)
     parti = [testo(e.text) for e in p.iter()
              if e.tag in ("oggetto", "sintesi", "intitolazione", "massima", "testo") and e.text]
+    pdf = sorted(set(re.findall(r'getContent\.do\?id=\{[0-9A-F-]+\}', "".join(p.itertext()))))
+    parti += ["PDF ufficiale (il testo sopra può essere incompleto): " + DEF + x for x in pdf]
     return " ".join(estremi.split()), url, "\n\n".join(x for x in parti if x)
 
 
@@ -591,6 +643,7 @@ def cmd_test(o):
 
     assert leggi_atto("D.Lgs. n. 14/2019") == (DLGS, 2019, 14) == leggi_atto("decreto legislativo 12 gennaio 2019, n. 14")
     assert leggi_atto("DPR 633/72") == (DPR, 1972, 633) and leggi_atto("c.p.c.") == (RD, 1940, 1443)
+    assert leggi_atto("D.P.R. n. 445/2000") == (DPR, 2000, 445) == leggi_atto("dpr 28 dicembre 2000 n. 445")
     assert leggi_atto("d.l. 78/2010") == ("decreto.legge", 2010, 78) and leggi_atto("L. 212/2000")[0] == "legge"
     assert [leggi_art(x) for x in ("2482-bis", "19-bis1", "25 novies", "25-octies.1")] == [
         "2482bis", "19bis.1", "25novies", "25octies.1"]
@@ -608,6 +661,11 @@ def cmd_test(o):
         ("231/2001 25-novies nel 2005: non esisteva", rifiuta,
          (3, leggi_norma, "d.lgs. 231/2001", "25-novies", G(2005, 1, 1))),
         ("DPR 633/72 art. 9999: inesistente", rifiuta, (3, leggi_norma, "dpr 633/1972", "9999", G(2026, 12, 26))),
+        ("portale: TUIR 109 al 30/6/2025", lambda: _contiene(da_portale(
+            "urn:nir:stato:%s:1986;917~art109!vig=2025-06-30" % DPR, DPR, 1986, 917)["articoloHtml"], "competenza"), ()),
+        ("portale: d.lgs. 14/2024 (non esiste) non diventa la l. 14/2024", rifiuta,
+         (3, da_portale, "urn:nir:stato:%s:2024;14~art1!vig=2026-12-26" % DLGS, DLGS, 2024, 14)),
+        ("dir. 2013/34 art. 3", lambda: _contiene(leggi_ue("32013L0034", "3", G(2022, 12, 31))[1], "350 000"), ()),
         ("GDPR 33", lambda: _contiene(leggi_ue("32016R0679", "33")[1], "72 ore"), ()),
         ("Cass. civ. 18501/2025", lambda: _contiene(primo(cassazione(18501, 2025)[0]["datdep"]), "20250707"), ()),
         ("prassi AdE circ. 9/2026", lambda: _contiene(def_leggi("P", "{40EC7DA1-0000-CE17-8E7C-49247236BB79}")[0],
