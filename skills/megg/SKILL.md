@@ -26,11 +26,12 @@ Leggi solo i file della riga che serve, prima di iniziare. Per spendere poco e b
 - **`parametri.md` e `fonti.md` si consultano, non si leggono**: Grep sull'argomento, poi la sola sezione.
 - **Il codice in `scripts/` non si legge**: bastano `--help`, i moduli creati da `modello` (ogni voce ha nome e unità) e i messaggi degli script, che elencano ciò che manca e i segnaposto disponibili. Aprilo solo se uno script dà un errore che non si spiega.
 - **Output lunghi**: se un comando viene troncato chiedi la parte mancante, non rilanciarlo da capo.
-- **Lavoro completo** (piano, ricorso, perizia, relazione): il riferimento principale della riga va letto intero, una volta.
+- **Lavoro completo** (piano, ricorso, perizia, relazione): il riferimento principale della riga va letto una volta. Di `business-plan.md` salta §3.1-3.3 e §6.1-6.2 se non ci sono risanamento, Invitalia o Fondo di garanzia.
+- **Ricerca sul web e atti lunghi**: solo per i punti che cambiano l'esito. Scarica in un file, cerca la parola chiave, leggi il passaggio (non più di 5.000 caratteri per volta); mai stampare un atto intero.
 
 | Richiesta | Riferimenti | Script |
 |---|---|---|
-| Business plan, budget, PEF, richiesta a banca o investitore | `business-plan.md`; di `parametri.md` solo aliquote, IVA e regione; `benchmark.md` se mancano dati | `bilancio.py`, `piano.py`, `documento.py`, `benchmark.py <ATECO 2007>` |
+| Business plan, budget, PEF, richiesta a banca o investitore | `business-plan.md` (le aliquote sono in §5.1); di `benchmark.md` solo il settore, se mancano dati | `bilancio.py`, `piano.py`, `documento.py`, `benchmark.py <ATECO 2007>` |
 | Analisi di bilancio, indici, rating | `business-plan.md` (indici e soglie) | `bilancio.py` |
 | Adeguati assetti, crisi, continuità, DSCR | `adeguati-assetti.md` | `bilancio.py`, `tesoreria.py` |
 | Bandi, contributi, progetto tecnico | `bandi.md`, `business-plan.md` | `piano.py` (chiave `contributi`) |

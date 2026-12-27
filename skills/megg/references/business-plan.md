@@ -101,6 +101,18 @@ Le grandezze non hanno una definizione unica di legge: **scrivere la formula usa
 - **Continuità (OIC 11).** Capacità di operare per **almeno 12 mesi dalla data di riferimento del bilancio**; le incertezze significative vanno in nota integrativa. Il piano non può raccontare una continuità che la nota integrativa mette in dubbio, o viceversa.
 - **Ordine di costruzione delle proiezioni** (lista di controllo 2026): ricavi → costi variabili → costi fissi → investimenti → effetto delle iniziative → controllo di coerenza → operazioni straordinarie → imposte → flussi → stato patrimoniale. Prima il caso "a gestione invariata", poi le iniziative **una per una**.
 
+### 5.1 Parametri 2027 già pronti per il modulo
+Estratto da `parametri.md` (verificato il 26-27/12/2026): per un piano ordinario basta questa tabella, `parametri.md` non va aperto. Citare la fonte della riga.
+| Voce del modulo | Valore | Fonte |
+|---|---|---|
+| `ires` | 0.24 | art. 86 [D.Lgs. 117/2026](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117) |
+| `limite_perdite` | 0.80; 1 per le perdite dei primi 3 periodi di una nuova attività | art. 93 D.Lgs. 117/2026 |
+| `irap` | 0.0482 Lazio, 0.039 aliquota ordinaria; altre regioni: verificare. La deduzione di 8.000 € (13.000 società di persone) la applica il motore | [DEFR Lazio 2027-2029](https://www.regione.lazio.it/sites/default/files/2026-11/BIL-DEFR-2027-2029.pdf); art. 11 c. 4-bis [D.Lgs. 446/1997](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-12-15;446~art11) |
+| `tfr_pct` | retribuzione ÷ 13,5; sul costo azienda circa 0.054 (7,41 ÷ 137) | [art. 2120 c.c.](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2120), calcolo |
+| Costo dipendente | lordo × 1,37 circa: contributi 29-30% più TFR; INAIL e IRAP a parte. Etichetta: stimato | [ISTAT, costo del lavoro](https://www.istat.it/it/files/2022/12/Struttura-del-costo-del-lavoro-in-italia-2020-1.pdf) |
+| Amministratori e collaboratori | Gestione separata 33,72% di norma, 2/3 a carico della società; 24% se già assicurati | [INPS, circ. 8/2026](https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.gestione-separata-le-aliquote-contributive-per-il-2026.html) |
+| Interessi passivi | deducibili fino al 30% del ROL fiscale | art. 105 D.Lgs. 117/2026 |
+
 ## 6. Soglie: cosa è norma e cosa è prassi
 | Indicatore | Valore | Natura |
 |---|---|---|

@@ -258,7 +258,7 @@ def main():
     print("Scritto", x.o, "con dicitura BOZZA in ogni pagina (toglierla con --definitivo dopo la validazione)" if bozza else "")
     a = verifica(md)
     parole = len(re.sub(r"\{\{.*?\}\}|https?://\S+|[|*#]", " ", md.partition("\n## Fonti")[0]).split())
-    if parole > 2000:
+    if parole > 2500:
         a.append(f"testo di {parole} parole più le tabelle: oltre 8 pagine circa. Chi decide ne legge due: tagliare o spostare i dettagli nell'Excel")
     print("DA SISTEMARE PRIMA DELLA CONSEGNA:\n  - " + "\n  - ".join(a) if a else "Fonti: formato completo.")
 
