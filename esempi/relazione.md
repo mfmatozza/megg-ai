@@ -46,7 +46,7 @@ Nel 2025 i ricavi sono {{v:ricavi:2025}} € e l'EBITDA {{v:ebitda:2025}} €, p
 
 {{tabella:resistenza}}
 
-Nello scenario Severo la liquidità va sotto zero. In quel caso le leve, in ordine di rapidità, sono: rinvio dei dividendi, preammortamento di 12 mesi sul nuovo mutuo, versamento dei soci.
+Nello scenario Avverso la liquidità scende di poco sotto zero nel 2026, in quello Severo resta negativa in tutti gli anni. In quei casi le leve, in ordine di rapidità, sono: rinvio dei dividendi, preammortamento di 12 mesi sul nuovo mutuo, versamento dei soci.
 
 ## 8. Ipotesi da validare per prime
 

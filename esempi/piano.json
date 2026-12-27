@@ -277,12 +277,12 @@
     "importo": 220000,
     "anno": 1,
     "durata": 6,
-    "preammortamento": 0,
     "metodo": "francese",
     "tasso": 0.052,
     "tipo": "ipotesi",
     "fonte": "Offerta indicativa della banca, da confermare",
-    "rata_nell_anno": false
+    "mese": 6,
+    "preammortamento_mesi": 0
    }
   ],
   "altri_oneri_fin": {

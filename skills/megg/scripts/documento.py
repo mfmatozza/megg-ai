@@ -12,7 +12,7 @@ Con piu' file di dati: il primo e' quello di base, gli altri si chiamano per nom
   {{confronto:cassa}}              una riga per ogni piano, stessa grandezza
 Se il motore segnala un piano bloccante o basato su stime, ogni pagina porta BOZZA; --definitivo la toglie.
 I segnaposto irrisolti bloccano la scrittura. Fonti e punti non verificati vengono elencati dopo: il file c'e' ma non e' pronto.
-Le pagine non vengono contate: se c'e' un limite, aprire il documento.
+Avvisa se il testo e' troppo lungo; le pagine esatte si contano aprendo il documento.
 """
 import argparse
 import datetime
@@ -257,6 +257,9 @@ def main():
     crea(md, x.o, Path(x.md).parent, x.modello, not x.senza_intestazione, bozza)
     print("Scritto", x.o, "con dicitura BOZZA in ogni pagina (toglierla con --definitivo dopo la validazione)" if bozza else "")
     a = verifica(md)
+    parole = len(re.sub(r"\{\{.*?\}\}|https?://\S+|[|*#]", " ", md.partition("\n## Fonti")[0]).split())
+    if parole > 2000:
+        a.append(f"testo di {parole} parole più le tabelle: oltre 8 pagine circa. Chi decide ne legge due: tagliare o spostare i dettagli nell'Excel")
     print("DA SISTEMARE PRIMA DELLA CONSEGNA:\n  - " + "\n  - ".join(a) if a else "Fonti: formato completo.")
 
 

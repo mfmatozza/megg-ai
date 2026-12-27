@@ -39,20 +39,65 @@ def test_quadra_anche_in_crisi():
     assert max(abs(x) for x in v["sbilancio"]) < 0.01
 
 
+def mutuo_a_mano(imp, tasso, rate, mese, pre=0, francese=True):
+    """Ammortamento rata per rata: {anno: (capitale, interessi)}. Controllo indipendente dalle formule chiuse del motore."""
+    i, res, o = tasso / 12, imp, {}
+    rata = imp * i / (1 - (1 + i) ** -rate)
+    for k in range(1, pre + rate + 1):
+        a = (mese + k - 1) // 12 + 1
+        inter = res * i
+        quota = 0 if k <= pre else rata - inter if francese else imp / rate
+        res -= quota
+        c, n = o.get(a, (0, 0)); o[a] = (c + quota, n + inter)
+    assert abs(res) < 0.01
+    return o
+
+
+def test_mutuo_mensile():
+    for mese, pre, metodo in ((1, 0, "francese"), (2, 12, "francese"), (12, 0, "francese"), (7, 18, "costante"), (3, 0, "costante")):
+        d = carica()
+        x = d["ipotesi"]["finanziamenti"][1]
+        x.update(mese=mese, preammortamento_mesi=pre, metodo=metodo, durata=3)
+        v, m = piano.valori(d), mutuo_a_mano(220_000, .052, 36, mese, pre, metodo == "francese")
+        for t in range(1, 6):
+            q, i = m.get(t, (0, 0))
+            assert abs(v["mutuo2_quota"][t] - q) < 0.01 and abs(v["mutuo2_interessi"][t] - i) < 0.01, (mese, pre, metodo, t)
+
+
+def test_pareggio_azzera_l_utile():
+    d = startup()
+    d["ipotesi"]["ricavi"][0].update(prezzo=[50] * 5, volume=[9000] * 5)
+    d["ipotesi"]["ires"]["v"] = 0  # il pareggio comprende l'IRAP ma non l'IRES residua (dichiarato nel foglio Indici)
+    bep = piano.valori(d)["bep"][3]
+    d["ipotesi"]["ricavi"][0]["volume"] = [bep / 50] * 5
+    assert abs(piano.valori(d)["utile"][3]) < 0.01
+
+
+def test_capacita_e_iva_indetraibile():
+    d = startup()
+    r = d["ipotesi"]["ricavi"][0]; r.pop("volume"); r.update(capacita=[3000] * 5, saturazione=[.4, .6, .7, .8, .8])
+    x = d["ipotesi"]["investimenti"][0]; x.update(iva=0, iva_indetraibile=.22)
+    d["azienda"]["forma"] = "srl"
+    assert piano.valida(d) == []
+    v = piano.valori(d)
+    assert v["ricavi"][2] == 50 * 1800 and v["ricavi_max"][1] == 150_000
+    assert abs(v["capex"][1] - sum(y["v"][0] * (1 + y.get("iva_indetraibile", 0)) for y in d["ipotesi"]["investimenti"])) < 0.01
+    assert any("ricavi massimi" in t for _, t in piano.allarmi(d, v, [str(2026 + i) for i in range(6)]))
+
+
 def test_conti_a_mano_2026():
     """Primo anno rifatto fuori dal motore."""
     v = piano.valori(carica())
     ric = 1_000_000 * 1.03 + 240_000 * 1.05
     ebitda = ric + 8000 - ric * .345 - (ric * .13 + 125_000 * 1.02) - 48_000 - 15_000 - (6 * 38_000 + 2 * 42_000) * 1.02
     amm = 44_000 + 260_000 / 8
-    q1 = 220_000 * .052 / (1.052 ** 6 - 1)
-    # il nuovo mutuo e' erogato nell'anno 1, prima rata nell'anno 2
-    inter = .045 * (190_000 + 142_000) / 2 + .052 * (220_000 + 220_000) / 2 + 40_000 * .065
+    m = mutuo_a_mano(220_000, .052, 72, 6)
+    inter = .045 * (190_000 + 142_000) / 2 + m[1][1] + 40_000 * .065
     ebt = ebitda - amm - inter
-    imposte = (ebt + 6000) * .24 + (ebitda - amm + 60_000) * .0482
+    imposte = (ebt + 6000) * .24 + (ebitda - amm + 60_000 - 8000) * .0482
     for k, atteso in (("ricavi", ric), ("ebitda", ebitda), ("oneri_fin", inter), ("utile", ebt - imposte)):
         assert abs(v[k][1] - atteso) < 0.01, (k, v[k][1], atteso)
-    assert abs(v["rimborsi"][2] - (48_000 + q1)) < 0.01
+    assert abs(v["rimborsi"][2] - (48_000 + m[2][0])) < 0.01
 
 
 def test_mutuo_si_estingue():
@@ -159,7 +204,11 @@ def test_bilancio_sbagliato_bloccato():
 def excel():
     import openpyxl
     from foglio import scrivi_json
-    for nome, d in (("azienda esistente", carica()), ("nuova impresa", startup())):
+    nuova = startup(); ip = nuova["ipotesi"]
+    ip["ricavi"][0].pop("volume"); ip["ricavi"][0].update(capacita=[18000] * 5, saturazione=[.2, .5, .8, .85, .9])
+    ip["investimenti"][0].update(iva=0, iva_indetraibile=.22); ip["finanziamenti"][0].update(mese=3, preammortamento_mesi=12)
+    ip["personale"][1]["dipendente"] = False
+    for nome, d in (("azienda esistente", carica()), ("nuova impresa", nuova)):
       with tempfile.TemporaryDirectory() as tmp:
         for s in (1, 2, 3):
             W, *_ = piano.calcola(d, Path(tmp) / f"py_{s}.xlsx", s)
@@ -167,7 +216,7 @@ def excel():
         # scenario 1: il file vero, compresi Sintesi, Scenari e Controlli
         d.pop("storico", None); scrivi_json(Path(tmp) / "p.json", d)
         with contextlib.redirect_stdout(io.StringIO()):
-            piano.esegui(Path(tmp) / "p.json", tmp)
+            piano.esegui(Path(tmp) / "p.json", tmp); piano.esegui(Path(tmp) / "p.json", tmp, Path(tmp) / "risultati.json")
         (Path(tmp) / "business-plan.xlsx").replace(Path(tmp) / "py_1.xlsx")
         subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(RADICE / "tests/excel_ricalcolo.ps1"),
                         str(Path(tmp) / "py_1.xlsx"), tmp], check=True, timeout=90)

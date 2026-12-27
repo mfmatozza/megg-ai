@@ -1,7 +1,8 @@
 """Business plan: conto economico, stato patrimoniale e rendiconto collegati, con scenari e stress test.
 
   python piano.py modello [--startup] -o piano.json     schema da compilare, commentato
-  python piano.py calcola piano.json -o cartella/       produce business-plan.xlsx (formule vive), risultati.json, grafici
+  python piano.py calcola piano.json -o cartella/ [--confronta altra/risultati.json]
+                                                        produce business-plan.xlsx (formule vive), risultati.json, grafici
 
 Per confrontare due piani (con e senza progetto, prima e dopo una leva) calcolarli in due cartelle
 e passarli entrambi a documento.py: --dati con/risultati.json senza=senza/risultati.json
@@ -17,7 +18,7 @@ import sys
 from pathlib import Path
 
 from bilancio import DEB_FIN, VOCI, controlla
-from foglio import (NAVY, TEAL, C, Cartella, console_utf8, div, it, leggi_json, massimo, minimo, scegli,
+from foglio import (NAVY, TEAL, C, Cartella, Foglio, console_utf8, div, it, leggi_json, massimo, minimo, scegli,
                     scrivi_json, tabella_md)
 
 TIPI = ("dato", "calcolato", "stimato", "ipotesi")
@@ -107,7 +108,9 @@ def valida(d):
     for r in ip.get("ricavi", []):
         nm = f"ricavi[{r.get('nome', '?')}]"
         if "prezzo" in r:
-            num(nm + ".prezzo", r["prezzo"], n); num(nm + ".volume", r.get("volume"), n)
+            num(nm + ".prezzo", r["prezzo"], n)
+            for k in ("capacita", "saturazione") if "capacita" in r else ("volume",):
+                num(f"{nm}.{k}", r.get(k), n)
         else:
             serie(nm, r)
         fonte(nm, r)
@@ -134,9 +137,11 @@ def valida(d):
         else:
             for k in ("importo", "anno", "durata"):
                 num(f"{nm}.{k}", r.get(k), 1)
-            if not isinstance(r.get("rata_nell_anno"), bool):
-                e.append(nm + ".rata_nell_anno: true se la prima quota capitale cade già nell'anno di erogazione (prudente), false se dall'anno dopo")
-            if r.get("metodo", "costante") not in ("costante", "francese"):
+            if r.get("mese") not in range(1, 13):
+                e.append(nm + ".mese: mese di erogazione, da 1 a 12 (rate mensili, la prima un mese dopo)")
+            if "rata_nell_anno" in r or "preammortamento" in r:
+                e.append(nm + ": 'rata_nell_anno' e 'preammortamento' non esistono più, usare 'mese' e 'preammortamento_mesi'")
+            if r.get("metodo", "francese") not in ("costante", "francese"):
                 e.append(nm + ".metodo: 'costante' o 'francese'")
     if "perdite_pregresse" in ip:
         num("perdite_pregresse", ip["perdite_pregresse"].get("v"), 1); fonte("perdite_pregresse", ip["perdite_pregresse"])
@@ -153,16 +158,31 @@ def valida(d):
     return e
 
 
-def quota_piano(f, k, importo, durata, i):
-    """Quota capitale della rata annua k (1..durata)."""
-    if f.get("metodo", "costante") == "francese" and i.v and i.v > 0:
-        q = 1 + i
-        return div(importo * i * q ** (k - 1), q ** durata - 1)
-    return div(importo, durata)
+def rate_mensili(x, imp, dur, mese, pre, tassi):
+    """Mutuo a rate mensili: restituisce fn(t, residuo di inizio anno + erogazioni) -> (quota capitale, interessi).
+    La prima rata cade un mese dopo l'erogazione, o dopo i mesi di solo interessi."""
+    totale = dur * 12
+    trascorsi = lambda t: massimo(12 * (t - x["anno"] + 1) - mese, 0)
+    pagate = lambda t: minimo(massimo(trascorsi(t) - pre, 0), totale)
+    francese = x.get("metodo", "francese") == "francese"
 
-
-def prima_rata(x):
-    return x["anno"] + x.get("preammortamento", 0) + (0 if x["rata_nell_anno"] else 1)
+    def anno(t, r):
+        k, m, i = pagate(t) - pagate(t - 1), totale - pagate(t - 1), tassi(t) * (1 / 12)
+        soli = minimo(trascorsi(t), pre) - minimo(trascorsi(t - 1), pre)
+        if m.v <= 0:
+            vq = vi = 0
+        elif francese and i.v:
+            vq = r.v * ((1 + i.v) ** k.v - 1) / ((1 + i.v) ** m.v - 1)
+            vi = k.v * r.v * i.v / (1 - (1 + i.v) ** -m.v) - vq + r.v * i.v * soli.v
+        else:
+            vq = r.v * k.v / m.v
+            vi = r.v * i.v * (k.v - k.v * (k.v - 1) / (2 * m.v) + soli.v)
+        R, K, M, I, Z = r.f, k.f, m.f, i.f, soli.f
+        lin = f"{R}*{K}/{M}", f"{R}*{I}*({K}-{K}*({K}-1)/(2*{M})+{Z})"
+        fra = f"{R}*((1+{I})^{K}-1)/((1+{I})^{M}-1)", f"{K}*{R}*{I}/(1-(1+{I})^-{M})-{R}*((1+{I})^{K}-1)/((1+{I})^{M}-1)+{R}*{I}*{Z}"
+        fq, fi = (f"IF({I}=0,{a},{b_})" for a, b_ in zip(lin, fra)) if francese else lin
+        return C(vq, f"IF({M}<=0,0,{fq})"), C(vi, f"IF({M}<=0,0,{fi})")
+    return anno
 
 
 def calcola(d, percorso=None, scenario=1, extra=None):
@@ -194,6 +214,7 @@ def calcola(d, percorso=None, scenario=1, extra=None):
         s.r -= 1; s.col0 = 2
         extra_k = (extra or {}).get(k, 0)
         sh[k] = s.riga(voce, 1, lambda t, r: scegli(sel, riga) + extra_k if extra_k else scegli(sel, riga), f)[0]
+    W.sel = sel
     s.salta()
 
     def serie(voce, x, f, base=None):
@@ -203,14 +224,22 @@ def calcola(d, percorso=None, scenario=1, extra=None):
         return s.riga(voce, n, lambda t, r: base if t == 0 else lista(x["v"], N)[t - 1], f, nota(x), inp=True)
 
     s.testata("RICAVI", et, "natura e fonte")
-    linee = []
+    linee, massimi = [], []
     for x in ip["ricavi"]:
         if "prezzo" in x:
             p = s.riga(x["nome"] + ": prezzo medio", n, lambda t, r: None if t == 0 else lista(x["prezzo"], N)[t - 1], "num", nota(x), inp=True)
-            q = s.riga(x["nome"] + ": quantità", n, lambda t, r: None if t == 0 else lista(x["volume"], N)[t - 1], "num", "", inp=True)
+            if "capacita" in x:
+                mx = s.riga(x["nome"] + ": quantità massima producibile", n, lambda t, r: None if t == 0 else lista(x["capacita"], N)[t - 1], "num", "", inp=True)
+                sat = s.riga(x["nome"] + ": saturazione", n, lambda t, r: None if t == 0 else lista(x["saturazione"], N)[t - 1], "pct", "", inp=True)
+                q = s.riga(x["nome"] + ": quantità", n, lambda t, r: None if t == 0 else mx[t] * sat[t], "num")
+                massimi.append([None] + [p[t] * mx[t] for t in range(1, n)])
+            else:
+                q = s.riga(x["nome"] + ": quantità", n, lambda t, r: None if t == 0 else lista(x["volume"], N)[t - 1], "num", "", inp=True)
             linee.append(s.riga(x["nome"], n, lambda t, r: None if t == 0 else p[t] * q[t]))
         else:
             linee.append(serie(x["nome"], x, "eur"))
+    if len(massimi) == len(linee):
+        reg("ricavi_max", s.riga("Ricavi massimi con questa capacità", n, lambda t, r: None if t == 0 else sum((x[t] for x in massimi), 0), forte=True))
     s.testata("COSTI, CIRCOLANTE, FISCO, FONTI", et, "natura e fonte")
     ric0 = b["ricavi"] or None
     acq0 = b["materie"] + b["servizi"] + b["godimento"]
@@ -229,12 +258,15 @@ def calcola(d, percorso=None, scenario=1, extra=None):
         reg("ip_" + k, P[k], f)
     perd0 = s.riga("Perdite fiscali pregresse", 1, lambda t, r: ip["perdite_pregresse"]["v"], "eur", nota(ip["perdite_pregresse"]), inp=True)[0]
     s.testata("PERSONALE", et, "natura e fonte")
-    pers = []
+    pers, nondip = [], []
     for x in ip.get("personale", []):
         fte = s.riga(x["ruolo"] + ": addetti (FTE)", n, lambda t, r: None if t == 0 else lista(x["fte"], N)[t - 1], "num", nota(x), inp=True)
         g = s.riga(x["ruolo"] + ": variazione costo unitario", n, lambda t, r: None if t == 0 else lista(x.get("crescita", 0), N)[t - 1], "pct", "", inp=True)
         cu = s.riga(x["ruolo"] + ": costo azienda annuo unitario", n, lambda t, r: x["costo"] if t == 0 else r[t - 1] * (1 + g[t]))
         pers.append(s.riga(x["ruolo"] + ": costo totale", n, lambda t, r: None if t == 0 else fte[t] * cu[t]))
+        if not x.get("dipendente", True):
+            nondip.append(pers[-1])
+    fuori_irap = s.riga("Compensi a non dipendenti (senza TFR, indeducibili IRAP)", n, lambda t, r: None if t == 0 else sum((x[t] for x in nondip), 0))
 
     # ------------------------------------------------------------- Investimenti
     s = W["Investimenti"]
@@ -242,11 +274,16 @@ def calcola(d, percorso=None, scenario=1, extra=None):
     s.testata("INVESTIMENTI", et, "natura e fonte")
     cap, amm, ivac = [], [], []
     for x in ip.get("investimenti", []):
-        c = s.riga(x["nome"], n, lambda t, r: None if t == 0 else lista(x["v"], N)[t - 1], "eur", nota(x), inp=True)
+        ind = x.get("iva_indetraibile", 0)
+        c = s.riga(x["nome"] + (": imponibile" if ind else ""), n, lambda t, r: None if t == 0 else lista(x["v"], N)[t - 1], "eur", nota(x), inp=True)
+        if ind:
+            ai = s.riga(x["nome"] + ": IVA indetraibile", 1, lambda t, r: ind, "pct", "entra nel costo", inp=True)[0]
+            netto = c
+            c = s.riga(x["nome"] + ": costo IVA compresa", n, lambda t, r: None if t == 0 else netto[t] * (1 + ai))
         vita = s.riga(x["nome"] + ": vita utile (anni)", 1, lambda t, r: x["vita"], "num", "", inp=True)[0]
         amm.append(s.riga(x["nome"] + ": ammortamento", n, lambda t, r: None if t == 0 else div(sum((c[j] for j in range(1, t + 1) if t - j < x["vita"]), 0), vita)))
         cap.append(c)
-        al = s.riga(x["nome"] + ": aliquota IVA detraibile", 1, lambda t, r: x["iva"], "pct", "0 se IVA indetraibile (allora va nel costo), leasing o esente", inp=True)[0]
+        al = s.riga(x["nome"] + ": aliquota IVA detraibile", 1, lambda t, r: x["iva"], "pct", "0 se non si recupera o non c'è", inp=True)[0]
         ivac.append(s.riga(x["nome"] + ": IVA da anticipare", n, lambda t, r: None if t == 0 else c[t] * al))
     capex = reg("capex", s.riga("Totale investimenti", n, lambda t, r: None if t == 0 else sum((c[t] for c in cap), 0), forte=True))
     ammn = s.riga("Ammortamenti su nuovi investimenti", n, lambda t, r: None if t == 0 else sum((a[t] for a in amm), 0), forte=True)
@@ -265,7 +302,7 @@ def calcola(d, percorso=None, scenario=1, extra=None):
 
     # ------------------------------------------------------------------- Debito
     s = W["Debito"]
-    s.titolo("Piano dei finanziamenti", "Interessi sulla media tra debito iniziale (più erogazioni) e finale: prudente per erogazioni in corso d'anno")
+    s.titolo("Piano dei finanziamenti", "Mutui nuovi a rate mensili, prima rata un mese dopo l'erogazione. Mutui esistenti: interessi sulla media tra inizio e fine anno")
     quote, res, inter, erog, prossime = [], [], [], [], []
     for x in ip.get("finanziamenti", []):
         s.testata(x["nome"], et, nota(x))
@@ -282,18 +319,19 @@ def calcola(d, percorso=None, scenario=1, extra=None):
             er = lambda t: C(0)
         else:
             imp = s.riga("Importo", 1, lambda t, r: x["importo"], inp=True)[0]
-            dur = s.riga("Durata del rimborso (anni)", 1, lambda t, r: x["durata"], "num", inp=True)[0]
-            primo = prima_rata(x)
+            dur = s.riga("Durata del rimborso (anni)", 1, lambda t, r: x["durata"], "int", inp=True)[0]
+            mese = s.riga("Mese di erogazione", 1, lambda t, r: x["mese"], "int", inp=True)[0]
+            pre = s.riga("Mesi di solo interessi (preammortamento)", 1, lambda t, r: x.get("preammortamento_mesi", 0), "int", inp=True)[0]
             ini = C(0)
+            anno = rate_mensili(x, imp, dur, mese, pre, lambda t: ts[min(t, N)] if fisso else ts[min(t, N)] + sh["tassi"])
             er = lambda t: imp * 1 if t == x["anno"] else C(0)
-            qf = lambda t: quota_piano(x, t - primo + 1, imp, dur, ts[min(t, N)]) if primo <= t < primo + x["durata"] else C(0)
         R = s.blocco(n, [
             ("e", "Erogazione", lambda t, R: 0 if t == 0 else er(t), "eur", "", False, False),
-            ("q", "Quota capitale rimborsata", lambda t, R: 0 if t == 0 else minimo(qf(t), R["r"][t - 1] + R["e"][t]), "eur", "", False, False),
+            ("q", "Quota capitale rimborsata", lambda t, R: 0 if t == 0 else minimo(qf(t), R["r"][t - 1] + R["e"][t]) if "residuo" in x else anno(t, R["r"][t - 1] + R["e"][t])[0], "eur", "", False, False),
             ("r", "Debito residuo", lambda t, R: ini * 1 if t == 0 else R["r"][t - 1] + R["e"][t] - R["q"][t], "eur", "", True, False),
-            ("i", "Interessi", lambda t, R: None if t == 0 else
+            ("i", "Interessi", lambda t, R: None if t == 0 else anno(t, R["r"][t - 1] + R["e"][t])[1] if "residuo" not in x else
                 (ts[t] if fisso else ts[t] + sh["tassi"]) * (R["r"][t - 1] + R["e"][t] + R["r"][t]) * 0.5, "eur", "", False, False)])
-        ultima = qf(n) if "quote" not in x else R["q"][N]
+        ultima = anno(n, R["r"][N])[0] if "residuo" not in x else R["q"][N] if "quote" in x else qf(n)
         prossime.append(s.riga("di cui in scadenza entro l'anno dopo", n, lambda t, r: minimo(R["q"][t + 1] if t < N else ultima, R["r"][t])))
         i = len(erog) + 1
         for k, c in (("erogato", R["e"]), ("quota", R["q"]), ("interessi", R["i"]), ("residuo", R["r"])):
@@ -331,6 +369,9 @@ def calcola(d, percorso=None, scenario=1, extra=None):
     q("oneri_fin", "Oneri finanziari netti", lambda t, r: b["oneri_fin"] - b["proventi_fin"] - b["utili_cambi"] - b["rettifiche_fin"] if t == 0 else tint[t] * 1)
     q("ebt", "Risultato ante imposte", lambda t, r: V["ebit"][t] - V["oneri_fin"][t])
 
+    # ponytail: solo il primo scaglione, gli altri tre coprono 240 euro di base; nessun ragguaglio ad anno per chi parte in corso d'anno
+    persone = re.sub(r"[^a-z]", "", str(d.get("azienda", {}).get("forma", "")).lower()) in ("snc", "sas", "ss")
+    scaglione = lambda x: C((13000 if persone else 8000) if x.v <= 180759.91 else 0, f"IF({x.f}<=180759.91,{13000 if persone else 8000},0)")
     z = W["Imposte e PN"]
     z.titolo("Imposte e patrimonio netto", "Perdite fiscali utilizzate entro il limite; nessuna imposta anticipata iscritta (prudenza)")
     z.testata("IMPOSTE", et)
@@ -339,7 +380,8 @@ def calcola(d, percorso=None, scenario=1, extra=None):
         ("usa", "Perdite utilizzate", lambda t, R: None if t == 0 else minimo(R["per"][t - 1], massimo(R["imp"][t], 0) * P["limite_perdite"][t]), "eur", "", False, False),
         ("per", "Perdite riportabili a fine anno", lambda t, R: perd0 * 1 if t == 0 else R["per"][t - 1] - R["usa"][t] + massimo(0 - R["imp"][t], 0), "eur", "", False, False),
         ("ires", "IRES", lambda t, R: None if t == 0 else (massimo(R["imp"][t], 0) - R["usa"][t]) * P["ires"][t], "eur", "", False, False),
-        ("irap", "IRAP", lambda t, R: None if t == 0 else massimo(V["ebit"][t] + P["irap_indeducibili"][t], 0) * P["irap"][t], "eur", "personale a tempo indeterminato dedotto", False, False),
+        ("birap", "Base IRAP prima della deduzione", lambda t, R: None if t == 0 else massimo(V["ebit"][t] + P["irap_indeducibili"][t] + fuori_irap[t], 0), "eur", "personale a tempo indeterminato dedotto", False, False),
+        ("irap", "IRAP", lambda t, R: None if t == 0 else massimo(R["birap"][t] - scaglione(R["birap"][t]), 0) * P["irap"][t], "eur", "deduzione art. 11 c. 4-bis D.Lgs. 446/1997", False, False),
         ("tot", "Imposte di competenza", lambda t, R: b["imposte"] if t == 0 else R["ires"][t] + R["irap"][t], "eur", "", True, False),
         ("acc", "Acconti versati nell'anno (metodo storico)", lambda t, R: None if t == 0 else massimo(R["tot"][t - 1], 0), "eur", "", False, False),
         ("sal", "Saldo anno precedente (negativo = credito usato)", lambda t, R: None if t == 0 else R["deb"][t - 1] * 1, "eur", "", False, False),
@@ -368,7 +410,7 @@ def calcola(d, percorso=None, scenario=1, extra=None):
     q("altri_cred", "Altri crediti", lambda t, r: ac0 if t == 0 else P["altri_crediti"][t] * 1)
     q("altri_deb", "Altri debiti", lambda t, r: ad0 if t == 0 else P["altri_debiti"][t] * 1)
     q("ccn", "Capitale circolante netto operativo", lambda t, r: V["crediti"][t] + V["rimanenze"][t] + V["altri_cred"][t] - V["fornitori"][t] - V["altri_deb"][t], forte=True)
-    q("tfr", "Fondo TFR", lambda t, r: b["tfr"] if t == 0 else massimo(r[t - 1] + V["personale"][t] * P["tfr_pct"][t] - P["tfr_uscite"][t], 0))
+    q("tfr", "Fondo TFR", lambda t, r: b["tfr"] if t == 0 else massimo(r[t - 1] + (V["personale"][t] - fuori_irap[t]) * P["tfr_pct"][t] - P["tfr_uscite"][t], 0))
 
     # -------------------------------------------------------------- Rendiconto
     s = W["Rendiconto"]
@@ -447,7 +489,9 @@ def calcola(d, percorso=None, scenario=1, extra=None):
     corr = lambda t: V["sp_rim"][t] + V["sp_cred"][t] + V["sp_altri"][t] + V["sp_cimp"][t] + V["sp_iva"][t] + V["liquidita"][t]
     q("current", "Current ratio", lambda t, r: div(corr(t), V["sp_mlentro"][t] + V["sp_fidi"][t] + V["scoperto"][t] + V["sp_forn"][t] + V["sp_altrid"][t] + V["sp_dimp"][t]), "x", nt="attivo corrente / passività correnti")
     fissi = lambda t: P["servizi_fissi"][t] * (1 + sh["costi_fissi"]) + V["godimento"][t] + V["oneri"][t] + V["personale"][t] + V["amm"][t] + V["oneri_fin"][t] - V["altri"][t]
-    q("bep", "Ricavi di pareggio", lambda t, r: None if t == 0 else div(fissi(t), 1 - P["materie_pct"][t] - sh["materie"] - P["servizi_var_pct"][t]), nt="costi fissi / margine di contribuzione %")
+    base_p = lambda t: V["oneri_fin"][t] + P["irap_indeducibili"][t] + fuori_irap[t]  # a utile zero la base IRAP e' questa piu' l'IRAP stessa
+    irap_p = lambda t: massimo(base_p(t) - scaglione(base_p(t)), 0) * div(P["irap"][t], 1 - P["irap"][t])
+    q("bep", "Ricavi di pareggio (dopo l'IRAP)", lambda t, r: None if t == 0 else div(fissi(t) + irap_p(t), 1 - P["materie_pct"][t] - sh["materie"] - P["servizi_var_pct"][t]), nt="(costi fissi + IRAP) / margine di contribuzione %; IRES esclusa")
     q("margine_sicurezza", "Margine di sicurezza sui ricavi", lambda t, r: None if t == 0 else div(V["ricavi"][t] - V["bep"][t], V["ricavi"][t]), "pct", nt="calo dei ricavi che azzera l'utile")
     return W, V, F, et
 
@@ -510,7 +554,7 @@ def elenco_ipotesi(d):
         return it(v[0], f) if len(set(v)) == 1 else " · ".join(it(x, f) for x in v)
     ip = d["ipotesi"]
     for r in ip["ricavi"]:
-        t = f"prezzo {testo(r['prezzo'], 'num')}; quantità {testo(r['volume'], 'num')}" if "prezzo" in r else \
+        t = f"prezzo {testo(r['prezzo'], 'num')}; " + (f"massimo {testo(r['capacita'], 'num')}, saturazione {testo(r['saturazione'], 'pct')}" if "capacita" in r else f"quantità {testo(r['volume'], 'num')}") if "prezzo" in r else \
             f"base {it(r['base'])}, var. {testo(r['crescita'], 'pct')}" if "base" in r else testo(r["v"], "eur")
         o.append(("Ricavi: " + r["nome"], t, r))
     for k, (voce, f, _) in SEMPLICI.items():
@@ -522,11 +566,11 @@ def elenco_ipotesi(d):
     for r in ip.get("personale", []):
         o.append(("Personale: " + r["ruolo"], f"FTE {testo(r['fte'], 'num')}; costo {it(r['costo'])}, var. annua {testo(r.get('crescita', 0), 'pct')}", r))
     for r in ip.get("investimenti", []):
-        o.append(("Investimento: " + r["nome"], f"{testo(r['v'], 'eur')}{' + IVA detraibile ' + it(r['iva'], 'pct2') if r['iva'] else ', nessuna IVA da recuperare'}; vita {r['vita']} anni{'; mantenimento' if r.get('mantenimento') else ''}", r))
+        o.append(("Investimento: " + r["nome"], f"{testo(r['v'], 'eur')}{' + IVA detraibile ' + it(r['iva'], 'pct2') if r['iva'] else ' + IVA indetraibile ' + it(r['iva_indetraibile'], 'pct2') if r.get('iva_indetraibile') else ', nessuna IVA'}; vita {r['vita']} anni{'; mantenimento' if r.get('mantenimento') else ''}", r))
     for r in ip.get("contributi", []):
         o.append(("Contributo: " + r["nome"], f"{it(r['importo'])} nell'anno {r['anno']}", r))
     for r in ip.get("finanziamenti", []):
-        o.append(("Finanziamento: " + r["nome"], (f"residuo {it(r['residuo'])}" if "residuo" in r else f"{it(r['importo'])}, {r['durata']} anni, prima quota capitale nel {int(d['anno_base']) + prima_rata(r)}") + f", tasso {testo(r['tasso'], 'pct')}", r))
+        o.append(("Finanziamento: " + r["nome"], (f"residuo {it(r['residuo'])}" if "residuo" in r else f"{it(r['importo'])}, {r['durata']} anni di rate mensili, erogato {r['mese']:02d}/{int(d['anno_base']) + r['anno']}, {r.get('preammortamento_mesi', 0)} mesi di solo interessi") + f", tasso {testo(r['tasso'], 'pct')}", r))
     o.append(("Perdite fiscali pregresse", it(ip["perdite_pregresse"]["v"]), ip["perdite_pregresse"]))
     return o
 
@@ -563,6 +607,8 @@ def allarmi(d, v, et):
             o.append(("PLAUSIBILITÀ", f"{et[t]}: ricavi {v['crescita'][t]:+.0%}. Servono contratti, ordini o capacità produttiva a supporto."))
     if v["ebitda_margin"][0] is not None and v["ebitda_margin"][-1] is not None and v["ebitda_margin"][-1] - v["ebitda_margin"][0] > 0.05:
         o.append(("PLAUSIBILITÀ", f"EBITDA margin da {it(v['ebitda_margin'][0], 'pct')} a {it(v['ebitda_margin'][-1], 'pct')}: spiegare con quali azioni, non solo con la crescita."))
+    if "ricavi_max" in v and v["bep"][-1] is not None and v["bep"][-1] > v["ricavi_max"][-1]:
+        o.append(("BLOCCANTE", f"Pareggio a {it(v['bep'][-1])} € contro ricavi massimi di {it(v['ricavi_max'][-1])} €: con questa capacità il progetto non può andare in utile."))
     b = v["ip_dso"]
     if v["ricavi"][0] and b[0] - min(b[1:]) > 10:
         o.append(("PLAUSIBILITÀ", f"Incassi accelerati di {b[0] - min(b[1:]):.0f} giorni rispetto allo storico: è cassa creata per ipotesi."))
@@ -601,7 +647,7 @@ def grafici(v, et, d):
     plt.close(fig)
 
 
-def esegui(src, cartella):
+def esegui(src, cartella, confronta=None):
     d = leggi_json(src)
     if d.get("storico"):
         st = leggi_json(Path(src).parent / d["storico"])
@@ -656,6 +702,9 @@ def esegui(src, cartella):
     dal2 = " (dal 2° anno)" if avvio(v) else ""
     fisso = valori(d, extra={"tassi": 0.1})["cassa"] == v["cassa"]
     gia = (f"già nel caso base: mancano {it(-min(v['cassa'][1:]))} €", f"già nel caso base: minimo {it(min((x for x in v['dscr'][2 if avvio(v) else 1:] if x is not None), default=None), 'x')}")
+    fresco = " , ".join(f"ABS({V[k][t].f}-({v[k][t]!r}))<1" for k in ("ricavi", "ebitda", "cassa") for t in range(1, n)).replace(" , ", ",")
+    s.riga("Questi valori sono aggiornati?", 1, lambda t, r: C("sì", f'IF({W.sel.f}<>1,"scegliere lo scenario 1",IF(AND({fresco}),"sì","NO, ricalcolare"))'), nota="confronto con il modello vivo")
+    s.salta()
     s.testata("QUANTO PUÒ PEGGIORARE UNA SOLA VARIABILE", ["DSCR sotto 1" + dal2], "cassa sotto zero")
     testo_lim = []
     for k, voce, f, mx in PROVE:
@@ -665,8 +714,14 @@ def esegui(src, cartella):
 
     s = W["Controlli"]
     s.titolo("Controlli e punti da verificare", "Calcolati dal motore, da leggere prima di consegnare il piano")
-    s.testo("Esito", "Descrizione", bold=True)
-    s.testo("OK", "Attivo = passivo in tutti gli anni; liquidità dello stato patrimoniale = rendiconto finanziario")
+    s.testata("CONTROLLI VIVI (si aggiornano con lo scenario)", et[1:])
+    for voce, prova in (("Attivo = passivo", lambda t: (abs(V["sbilancio"][t].v) < 1, f"ABS({V['sbilancio'][t].f})<1")),
+                        ("Liquidità non negativa", lambda t: (V["cassa"][t].v >= 0, f"{V['cassa'][t].f}>=0")),
+                        ("DSCR almeno 1", lambda t: (V["dscr"][t].v is None or V["dscr"][t].v >= 1, f"IF(ISNUMBER({V['dscr'][t].f}),{V['dscr'][t].f}>=1,TRUE)")),
+                        ("Patrimonio netto positivo", lambda t: (V["pn"][t].v > 0, f"{V['pn'][t].f}>0"))):
+        s.riga(voce, n - 1, lambda t, r: (lambda x: C("OK" if x[0] else "NO", f'IF({x[1]},"OK","NO")'))(prova(t + 1)))
+    s.salta()
+    s.testo("Allarmi al momento del calcolo", "Descrizione", bold=True)
     for a, x in al:
         s.testo(a, x, **({"font_color": "#C0392B", "bold": True} if a == "BLOCCANTE" else {}))
     s.salta()
@@ -689,6 +744,15 @@ def esegui(src, cartella):
             ch.set_y_axis({"major_gridlines": {"visible": True, "line": {"color": "#E3E7EF"}}, "num_format": "#,##0"})
             ch.set_size({"width": 560, "height": 270})
             s.ws.insert_chart(s.r + 1, 0 if i == 0 else 3, ch, {"x_offset": 5 if i == 0 else 60})
+    if confronta:
+        altro = leggi_json(confronta)["valori"]
+        s = W.fogli["Confronto"] = Foglio(W, "Confronto")
+        s.titolo("Questo piano e l'alternativa", f"L'alternativa è una fotografia di {Path(confronta).parent.name}/{Path(confronta).name}; questo piano resta vivo.")
+        for k, voce in KS:
+            s.testata(voce.upper(), et[1:])
+            s.riga("Questo piano", n - 1, lambda t, r: C(V[k][t + 1].v, V[k][t + 1].f), F[k])
+            s.riga("Alternativa", n - 1, lambda t, r: C(altro[k].get(et[t + 1].rstrip("P"))), F[k])
+            s.salta()
     W["Sintesi"].ws.activate()
     W.chiudi()
 
@@ -725,15 +789,15 @@ def modello(startup):
     q = lambda v: {"v": v, "tipo": "", "fonte": ""}
     unita = {"eur": "€", "pct": "decimale, 0.05 = 5%", "pct2": "decimale, 0.05 = 5%", "gg": "giorni, su importi netto IVA"}
     ip = {k: {"voce": f"{SEMPLICI[k][0]} ({unita[SEMPLICI[k][1]]})", **q(None)} for k in SEMPLICI if SEMPLICI[k][2]}
-    ip["ricavi"] = [{"nome": "Linea A", "prezzo": [None] * 5, "volume": [None] * 5, "tipo": "", "fonte": ""}] if startup else \
+    ip["ricavi"] = [{"nome": "Linea A", "prezzo": [None] * 5, "capacita": [None] * 5, "saturazione": [None] * 5, "tipo": "", "fonte": ""}] if startup else \
         [{"nome": "Linea A", "base": None, "crescita": [None] * 5, "tipo": "", "fonte": ""}]
-    ip["personale"] = [{"ruolo": "Operai", "fte": [None] * 5, "costo": None, "crescita": 0.02, "tipo": "", "fonte": ""}]
-    ip["investimenti"] = [{"nome": "", "v": [None] * 5, "vita": None, "iva": None, "mantenimento": False, "tipo": "", "fonte": ""}]
+    ip["personale"] = [{"ruolo": "Operai", "fte": [None] * 5, "costo": None, "crescita": 0.02, "dipendente": True, "tipo": "", "fonte": ""}]
+    ip["investimenti"] = [{"nome": "", "v": [None] * 5, "vita": None, "iva": None, "iva_indetraibile": 0, "mantenimento": False, "tipo": "", "fonte": ""}]
     ip["contributi"] = []
     ip["finanziamenti"] = [] if startup else [{"nome": "Mutuo esistente", "residuo": None, "quote": [None] * 5, "tasso": None, "tipo": "", "fonte": ""}]
-    ip["finanziamenti"].append({"nome": "Nuovo mutuo", "importo": None, "anno": 1, "durata": None, "preammortamento": 0, "rata_nell_anno": None, "metodo": "costante", "tasso": None, "tipo": "", "fonte": ""})
+    ip["finanziamenti"].append({"nome": "Nuovo mutuo", "importo": None, "anno": 1, "mese": None, "durata": None, "preammortamento_mesi": 0, "metodo": "francese", "tasso": None, "tipo": "", "fonte": ""})
     ip["perdite_pregresse"] = q(None)
-    d = {"_istruzioni": "tipo = dato | calcolato | stimato | ipotesi. fonte = documento e pagina, statistica con link, o motivazione. Percentuali in decimali (0.05). 'v' = numero unico o un valore per anno. Le ipotesi in euro accettano anche {base, crescita}. Voci che non esistono: v 0 con fonte 'non presente'. 'anno' dei finanziamenti e contributi: 1 = primo anno di piano. base_natura: preconsuntivo se l'anno base non ha ancora un bilancio. Investimenti: v senza IVA, iva = aliquota DETRAIBILE (0.22); se l'attività è esente (sanità, formazione, assicurazioni) l'IVA è un costo: sommarla a v e mettere iva 0; mantenimento true per le sostituzioni ordinarie. rata_nell_anno true = prima quota capitale già nell'anno di erogazione; tasso_fisso true se il tasso è fisso; preammortamento in anni. Scenari, chiavi ammesse: " + "; ".join(f"{k} = {v[0]}" for k, v in SHOCK.items()) + ".",
+    d = {"_istruzioni": "tipo = dato | calcolato | stimato | ipotesi. fonte = documento e pagina, statistica con link, o motivazione. Percentuali in decimali (0.05). 'v' = numero unico o un valore per anno. Le ipotesi in euro accettano anche {base, crescita}. Ricavi: prezzo × capacita (quantità massima producibile dalla risorsa più scarsa) × saturazione, oppure prezzo × volume, oppure {base, crescita}. Voci che non esistono: v 0 con fonte 'non presente'. 'anno' dei finanziamenti e contributi: 1 = primo anno di piano. base_natura: preconsuntivo se l'anno base non ha ancora un bilancio. Investimenti: v senza IVA, iva = aliquota DETRAIBILE (0.22); se l'attività è esente (sanità, formazione, assicurazioni) l'IVA è un costo: iva 0 e iva_indetraibile 0.22, anche affitti e servizi vanno messi IVA compresa; mantenimento true per le sostituzioni ordinarie. Mutui nuovi a rate mensili: mese = mese di erogazione, durata = anni di rimborso dopo i preammortamento_mesi; tasso_fisso true se il tasso è fisso. Personale: dipendente false per amministratori e collaboratori (niente TFR, indeducibili IRAP). Scenari, chiavi ammesse: " + "; ".join(f"{k} = {v[0]}" for k, v in SHOCK.items()) + ".",
          "azienda": {"denominazione": "", "ateco": "", "forma": ""}, "finalita": "", "anno_base": "2025", "base_natura": "consuntivo", "orizzonte": 5,
          "storico": "storico.json", "ipotesi": ip,
          "scenari": {"Avverso": {"ricavi": -0.10, "materie": 0.01, "dso": 15, "tassi": 0.01}, "Severo": {"ricavi": -0.20, "materie": 0.02, "costi_fissi": 0.05, "dso": 30, "tassi": 0.02}}}
@@ -755,11 +819,12 @@ def main():
     s = p.add_subparsers(dest="cmd", required=True)
     m = s.add_parser("modello"); m.add_argument("--startup", action="store_true"); m.add_argument("-o", required=True)
     c = s.add_parser("calcola"); c.add_argument("piano"); c.add_argument("-o", required=True)
+    c.add_argument("--confronta", help="risultati.json di un altro piano: aggiunge il foglio Confronto")
     x = p.parse_args()
     if x.cmd == "modello":
         Path(x.o).write_text(compatto(modello(x.startup)), encoding="utf-8"); print("Scritto", x.o)
     else:
-        esegui(x.piano, x.o)
+        esegui(x.piano, x.o, x.confronta)
 
 
 if __name__ == "__main__":
