@@ -57,3 +57,12 @@ Su richiesta: Gazzetta Ufficiale, Agenzia delle Entrate, INPS, MIMIT, CNDCEC per
 ## Preventivi e lettere d'incarico
 
 Oggetto delimitato, esclusioni, dati che deve dare il cliente e termini, compenso e criteri, durata, recesso, limiti di responsabilità, polizza, privacy, antiriciclaggio, informativa sull'uso di sistemi di AI (testo in `deontologia-dati.md`).
+
+## Agenti e provvigioni a committenti esteri
+
+Schema verificato il 27/12/2026 su un caso agente italiano, preponente UE; riaprire gli articoli con `fonti.py`.
+
+- **IVA**: servizio a soggetto passivo estero, luogo del committente (art. 7-ter DPR 633/1972, dal 2027 art. 17 D.Lgs. 10/2026). Nessuna IVA, dicitura "inversione contabile", controllo VIES. Non usare l'art. 9 n. 7: per l'Agenzia riguarda i committenti stabiliti in Italia (circ. 37/E/2011).
+- **Intrastat servizi**: escluso se nello Stato del committente l'operazione è esente o non imponibile (art. 50 c. 6 DL 331/1993): farselo confermare per iscritto.
+- **Ritenuta** (art. 25-bis DPR 600/1973, dal 2027 art. 39 D.Lgs. 33/2025): il non residente è sostituto solo con stabile organizzazione o base fissa in Italia.
+- **ENASARCO**: conta dove lavora l'agente, non dove sono i clienti. Se opera in Italia l'interpello Min. Lavoro 32/2013 lo ritiene dovuto anche con preponente senza sede qui; legge e regolamento parlano di "sede o dipendenza in Italia". Punto controverso: dirlo.

@@ -446,7 +446,7 @@ def def_xml(pagina, variabile):
     if not m or not m.group(1).strip():
         errore = re.search(r'class="errato"[^>]*>([^<]*)', pagina)
         raise Errore(4, "def.finanze.it: %s" % (
-            errore and errore.group(1).strip() or "documento sconosciuto, diviso in più parti o formato cambiato"))
+            errore and errore.group(1).strip() or "risposta non riconosciuta. In una ricerca: cambiare parole o togliere un filtro. In una lettura: documento diviso in più parti"))
     controllo = {"n": "\n", "r": "\r", "t": "\t"}
     xml = re.sub(r"\\(u[0-9a-fA-F]{4}|.)", lambda x: chr(int(x.group(1)[1:], 16)) if len(x.group(1)) > 1
                  else controllo.get(x.group(1), x.group(1)), m.group(1), flags=re.S)
@@ -459,6 +459,9 @@ def def_xml(pagina, variabile):
 def def_cerca(ambito, o):
     if not (o.parole or o.numero or o.tipo or o.anno):
         raise Errore(2, "indicare parole, --numero, --tipo, --anno oppure --id")
+    if o.parole and not o.frase:  # il motore rifiuta "6-bis" e le ricerche che iniziano con una cifra
+        parole = re.sub(r"(?<=\d)-(?=\w)", " ", o.parole).split()
+        o.parole = " ".join(sorted(parole, key=lambda x: x[0].isdigit()))
     campi = {"js_enabled": "1", "tipoComplessitaRicerca": "avanzata", "tipoRicerca": "RA", "device": "D",
              "ricercaAreaRiservata": "false", "ambitoRicerca": ambito, "parole": o.parole or "",
              "tipoCriterioRicerca": "2" if o.frase else "0", "tipo_ord": "RANK" if o.rilevanza else "DATA",
@@ -502,6 +505,8 @@ def def_leggi(ambito, guid):
     parti = [testo(e.text) for e in p.iter()
              if e.tag in ("oggetto", "sintesi", "intitolazione", "massima", "testo") and e.text]
     pdf = sorted(set(re.findall(r'getContent\.do\?id=\{[0-9A-F-]+\}', "".join(p.itertext()))))
+    if pdf and len(" ".join(parti)) < 1500:
+        raise Errore(4, "%s: qui c'è solo il titolo, il testo è nel PDF, da aprire e leggere: %s" % (" ".join(estremi.split()), " ".join(DEF + x for x in pdf)))
     parti += ["PDF ufficiale (il testo sopra può essere incompleto): " + DEF + x for x in pdf]
     return " ".join(estremi.split()), url, "\n\n".join(x for x in parti if x)
 
@@ -513,7 +518,8 @@ def cmd_def(o):
         return
     totale, voci = def_cerca(o.ambito, o)
     if not voci:
-        raise Errore(3, "nessun documento con questi criteri su def.finanze.it (non prova che non esista altrove)")
+        raise Errore(3, "nessun documento con questi criteri su def.finanze.it (non prova che non esista altrove; il merito tributario "
+                        "arriva in ritardo di mesi: per l'anno in corso usare la banca dati della giustizia tributaria)")
     print("%d documenti, mostrati %d. Testo: ripetere il comando con --id" % (totale, min(o.max, len(voci))))
     for guid, estremi, titolo in voci[:o.max]:
         print("\n- %s\n  %s\n  --id \"%s\"" % (estremi, titolo or "(senza titolo)", guid))
@@ -538,7 +544,7 @@ def primo(v):
 def cassazione(numero, anno, penale=False, con_testo=False):
     archivio = "snpen" if penale else "snciv"
     campi = "id,numdec,anno,datdep,szdec,tipoprov,materia,kind,filename,ocrdis" + (",ocr" if con_testo else "")
-    _, docs = solr('kind:"%s" AND numdec:%d AND anno:%d' % (archivio, numero, anno), 10, campi)
+    _, docs = solr('kind:"%s" AND (numdec:%d OR numdec:%05d) AND anno:%d' % (archivio, numero, numero, anno), 10, campi)
     docs = [d for d in docs if int(primo(d.get("numdec")) or 0) == numero and primo(d.get("anno")) == str(anno)]
     if not docs:
         _, primi = solr('kind:"%s"' % archivio, 1, "datdep", "pd asc")
@@ -668,6 +674,7 @@ def cmd_test(o):
         ("dir. 2013/34 art. 3", lambda: _contiene(leggi_ue("32013L0034", "3", G(2022, 12, 31))[1], "350 000"), ()),
         ("GDPR 33", lambda: _contiene(leggi_ue("32016R0679", "33")[1], "72 ore"), ()),
         ("Cass. civ. 18501/2025", lambda: _contiene(primo(cassazione(18501, 2025)[0]["datdep"]), "20250707"), ()),
+        ("Cass. civ. 9008/2026 (numero sotto 10000)", lambda: _contiene(primo(cassazione(9008, 2026)[0]["anno"]), "2026"), ()),
         ("prassi AdE circ. 9/2026", lambda: _contiene(def_leggi("P", "{40EC7DA1-0000-CE17-8E7C-49247236BB79}")[0],
                                                       "21/10/2026 n. 9"), ()),
     ]

@@ -545,9 +545,9 @@ def allarmi(d, v, et):
     for t in range(1, n):
         x = v["dscr"][t]
         if x is not None and x < 1:
-            o.append(("BLOCCANTE", f"{et[t]}: DSCR {x:.2f}, la gestione non copre il servizio del debito."))
+            o.append(("BLOCCANTE", f"{et[t]}: DSCR {it(x, 'x')}, la gestione non copre il servizio del debito."))
         elif x is not None and x < 1.1:
-            o.append(("ATTENZIONE", f"{et[t]}: DSCR {x:.2f}, margine sottile."))
+            o.append(("ATTENZIONE", f"{et[t]}: DSCR {it(x, 'x')}, margine sottile."))
         oltre = v["capitale"][t] - v["pn"][t] > v["capitale"][t] / 3
         if minimo_cap and oltre and v["pn"][t] < minimo_cap:
             o.append(("BLOCCANTE", f"{et[t]}: patrimonio netto {it(v['pn'][t])} €, sotto il capitale minimo di {it(minimo_cap)} € per perdite: art. {norma} c.c., assemblea senza indugio."))

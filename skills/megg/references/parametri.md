@@ -70,7 +70,7 @@ Approvata dalla Camera il 22/12/2026 (210 sì, 139 no), deve passare al Senato e
 | Cloud | Credito fino al 30% dei canoni 2027-2029, serve DM | 57-60 |
 | Ritenuta sulle fatture tra imprese | 1% 2028, 2% 2029, 2,5% 2030-31, 3% dal 2032 (norma vigente §2.2) | 131 |
 | Compensazioni | Blocco per ruoli scaduti oltre **30.000** (oggi 50.000); dal 1/7/2027 la rateazione salva solo se è pagata la prima rata | 132-133 |
-| Liti pendenti | Definizione al 100%, ridotta a 90% (ricorso pendente in primo grado), 40%, 15% o 5% secondo l'esito; IVA esclusa; domanda entro 16/9/2027 | 35-54 |
+| Liti pendenti | Definizione al 100%, ridotta a 90% (ricorso pendente in primo grado), 40%, 15% o 5% secondo l'esito; escluse le liti solo IVA, miste ammesse pagando tutta l'IVA (cc. 42-43); domanda entro 16/9/2027 | 35-54 |
 | Lavoro | Esoneri assunzioni del DL 62/2026 prorogati al 31/12/2027; maxi-deduzione 40% per madri e under 36 | 168-173 |
 | Bollo c/c società | da 118 a 250 euro annui | 160 |
 

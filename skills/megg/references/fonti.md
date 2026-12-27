@@ -17,7 +17,7 @@ Solo Python 3.9+, nessuna installazione. Lanciare `python scripts/fonti.py -h` p
 | Circolari, risoluzioni, interpelli AdE; Dogane | `prassi "holding" --ente "Agenzia delle Entrate" --anno 2026`, poi `prassi --id "{GUID}"` |
 | Giurisprudenza tributaria con massime | `tributaria "raddoppio dei termini" --frase --merito --anno 2025` |
 | Una decisione di Cassazione | `cassazione 18501/2025 --testo` (`--penale` per il penale) |
-| Cassazione per frase esatta | `cassazione --cerca "raddoppio dei termini" --sezione 5` |
+| Cassazione per frase esatta | `cassazione --cerca "raddoppio dei termini" --sezione 5` (**solo frase esatta**: per parole sparse usare `tributaria`) |
 | Bandi e incentivi aperti | `bandi "digitalizzazione" --regione Lazio` |
 | Le fonti rispondono ancora? | `test` (18 controlli live, circa un minuto) |
 
@@ -146,6 +146,7 @@ Per la skill basta `fonti.py`; un server MCP conviene solo a chi usa Claude senz
 
 ## Da verificare
 
+- **Art. 69-viciesnovies del TU sanzioni** (d.lgs. 173/2024), richiamato dall'art. 360 del TU accertamento: Normattiva restituisce l'art. 69 e lo script lo scarta. Leggerlo dal browser.
 - **Correttivo dei testi unici**: esame preliminare in Consiglio dei ministri il 13/10/2026 secondo [Informazione Fiscale](https://www.informazionefiscale.it/testi-unici-2027-novita-riforma-fiscale) (fonte secondaria). Approvazione definitiva e pubblicazione non trovate: ricontrollare a gennaio 2027.
 - **Legge di bilancio 2027 e nuovo milleproroghe**: effetti sulle decorrenze della sezione 3 non trovati oggi; ricontrollare dopo la pubblicazione in Gazzetta.
 - **Fonti "solo browser"** (merito tributario, Corte costituzionale, giustizia amministrativa, InfoCuria): accertato il blocco o il guscio vuoto a curl, non provata la consultazione dal browser.

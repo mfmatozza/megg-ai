@@ -7,7 +7,7 @@ Uso: 1) §0 per scegliere la numerazione; 2) §1 per termini e scadenza; 3) §2 
 - Lo Statuto (L. 212/2000) resta fuori dai testi unici: stessa numerazione anche dal 2027.
 - I rinvii alle norme abrogate si leggono come rinvii alle nuove (art. 130 c. 3 [TU giustizia](https://www.normattiva.it/eli/id/2024/11/28/24G00193/CONSOLIDATED/20270101)). Negli atti a cavallo citare entrambe: "art. 47 D.Lgs. 546/92, ora art. 96 D.Lgs. 175/2024".
 - Per ogni pratica fissare 4 date: violazione (sanzioni), notifica atto (termini), notifica ricorso (rito), oggi (numerazione).
-- **Definizione liti pendenti, ddl bilancio 2027: NON ancora legge al 26/12/2026.** Nel [testo approvato dalla Camera](https://www.finanzaefisco.com/legge-di-bilancio-2027-la-nuova-definizione-delle-liti-fiscali-pendenti/) (fonte secondaria) rientrano solo liti con AdE/ADM con ricorso di primo grado **notificato entro l'entrata in vigore (1/1/2027)**. Se c'è un ricorso pronto, valutare subito la notifica. Dettagli in §3.
+- **Definizione liti pendenti, ddl bilancio 2027: NON ancora legge al 26/12/2026.** Nel [testo approvato dalla Camera](https://www.finanzaefisco.com/legge-di-bilancio-2027-la-nuova-definizione-delle-liti-fiscali-pendenti/) (fonte secondaria) rientrano solo liti con AdE/ADM con ricorso di primo grado **notificato entro l'entrata in vigore (1/1/2027)**. Notificare prima del 1/1 apre questa possibilità, ma va pesato: costo reale della definizione (§3) e rischio di svelare un vizio che l'Ufficio può ancora sanare (§2.E). Dettagli in §3.
 
 ## 1. Atti, termini, effetti
 "TU acc." = D.Lgs. 141/2026; "TU risc." = D.Lgs. 33/2025; articoli TU validi dal 1/1/2027.
@@ -38,16 +38,18 @@ Uso: 1) §0 per scegliere la numerazione; 2) §1 per termini e scadenza; 3) §2 
 | Feriale ([L. 742/69 art. 1](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-10-07;742~art1)) | 1-31 agosto | Ricorso, costituzione, appello, memorie | Termini non processuali: pagamento della cartella, preavvisi, osservazioni allo schema |
 | Bonari ([DL 193/2016 art. 7-quater c. 17](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2016-10-22;193~art7quater); TU acc. 339) | 1 agosto-4 settembre | Pagamento di esiti 36-bis, 54-bis, 36-ter, tassazione separata | Rate successive: la norma parla solo del termine per pagare l'esito |
 | Stop agli invii ([D.Lgs. 1/2024 art. 10](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-01-08;1~art10); TU acc. 338) | 1-31 agosto e **1-31 dicembre** | AdE non spedisce bonari e lettere di compliance, salvo urgenza | **Non sospende i termini** di atti già ricevuti |
-| Adesione ([art. 6 c. 3](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-06-19;218~art6)) | **90 gg**; solo **30 gg** se l'atto era preceduto da schema | Ricorso e versamento | Seconda istanza dopo quella fatta sullo schema: non ammessa |
+| Adesione ([art. 6 c. 3](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-06-19;218~art6)) | **90 gg** solo per atti a cui il contraddittorio **non si applica** (c. 2); **30 gg** se c'è stato lo schema (c. 2-bis). **Schema dovuto ma omesso**: nessuna delle due ipotesi calza, usare i 60 gg senza sospensione | Ricorso e versamento | Seconda istanza dopo quella fatta sullo schema: non ammessa |
 | Perdite pregresse, istanza IPEA ([art. 42 c. 4](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1973-09-29;600~art42)) | 60 gg | Ricorso | – |
 
 - Adesione e feriale **si cumulano** ([art. 7-quater c. 18](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2016-10-22;193~art7quater)). Sabato e festivi: slitta al primo giorno lavorativo (TU acc. [art. 343](https://www.normattiva.it/eli/id/2026/08/06/26G00160/CONSOLIDATED/20270101)).
 - L'istanza di **autotutela non sospende** il termine di ricorso, nemmeno se l'ufficio sospende l'atto ([circ. AdE 21/E/2024](https://www.finanzaefisco.com/wp-content/uploads/Cir21-24.pdf)).
 
-### Come si calcola (esempi controllati con calendario)
+### Come si calcola
+Usare `python scripts/termini.py ricorso gg/mm/aaaa --schema ricevuto|non-dovuto|omesso [--adesione gg/mm/aaaa]` (e `bonario`): agosto, festivi e adesione sono già gestiti. Esempi controllati con calendario:
+
 Regola: il giorno di notifica non conta; saltare agosto; aggiungere la sospensione da adesione; se l'ultimo giorno è sabato o festivo, spostare.
 
-1. **Accertamento notificato ven 10/7/2026, senza schema, nessuna istanza**: 21 gg a luglio + 30 a settembre + 9 a ottobre = **ven 9/10/2026**.
+1. **Accertamento notificato ven 10/7/2026, schema non dovuto, nessuna istanza**: 21 gg a luglio + 30 a settembre + 9 a ottobre = **ven 9/10/2026**.
 2. **Stesso atto con adesione chiesta nei termini** (60 + 90): 21 + 30 + 31 + 30 + 31 + 7 = **gio 7/1/2027**. Il ricorso è già nel regime del TU giustizia.
 3. **Stesso atto preceduto da schema, adesione chiesta entro 15 gg** (60 + 30): scade dom 8/11, quindi **lun 9/11/2026**. Usare 90 gg qui significa ricorso tardivo.
 4. **Avviso bonario ricevuto 10/7/2026**: 21 gg a luglio, stop fino al 4/9, 39 gg dal 5/9 = **mar 13/10/2026**.
@@ -88,8 +90,10 @@ Esempio: redditi 2020, dichiarazione presentata nel 2021 → 31/12/2026; omessa 
 Norma: [art. 7](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art7). L'atto indica presupposti, **mezzi di prova** e ragioni giuridiche; atto richiamato allegato o riprodotto nell'essenziale, con le ragioni per cui è condiviso; fatti e prove non integrabili dopo, se non con nuovo atto nei termini (c. 1-bis); per la riscossione, calcolo di interessi nel primo atto (c. 1-ter). Confrontare schema, osservazioni e atto finale: manca la risposta a un'osservazione? È un motivo.
 ### E. Contraddittorio ([art. 6-bis](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art6bis))
 - Esclusi dal [DM 24/4/2024](https://www.fiscoetasse.com/files/18299/decreto-24-aprile2024-atti-esclusi-contraddittorio-obbligatorio.pdf): ruoli, cartelle, atti AdER; esiti 36-bis, 54-bis, 36-ter; accertamenti parziali e recuperi crediti fondati **esclusivamente** su incrocio di dati; liquidazioni per omesso o tardivo versamento. Esclusi anche il recupero di crediti **inesistenti** e il pericolo per la riscossione, se motivato.
+- **Prima di segnalare il vizio, guardare la decadenza.** Finché il termine è aperto l'Ufficio può annullare l'atto e rifarlo corretto, anche con pretesa maggiore, salvo giudicato: autotutela sostitutiva, Cass. SS.UU. 30051/2024 (`fonti.py cassazione 30051/2024 --testo`). Se la decadenza è vicina, valutare di notificare ricorso, istanza o autotutela **dopo**, restando nei 60 giorni. Verificare le proroghe (§2.C: concordato, 120 giorni dell'art. 6-bis c. 3).
+- **Difesa tipica dell'Ufficio**: il contraddittorio non vale per gli atti con "specifiche forme di interlocuzione" già previste e per i crediti inesistenti ([DL 39/2024 art. 7-bis](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2024-03-29;39~art7bis)). Controllare inviti, questionari e verbali ricevuti e rispondere nel ricorso.
 - Domanda chiave: l'atto deriva davvero solo da incrocio di dati? Se c'è valutazione (inerenza, antieconomicità, abuso) lo schema serviva.
-- **Prova di resistenza**: per gli atti sotto la vecchia disciplina è richiesta sui tributi armonizzati ([Cass. SS.UU. 21271/2025](https://www.studiocerbone.com/?p=503736), letti il 26/12/2026 massima e principio di diritto su sito non ufficiale: rileggerla per intero prima di citarla; si limita espressamente alla disciplina anteriore all'art. 6-bis). Anche per gli atti nuovi indicare sempre in concreto cosa si sarebbe detto.
+- **Prova di resistenza**: per gli atti sotto la vecchia disciplina è richiesta sui tributi armonizzati (Cass. SS.UU. 21271/2025, che si limita alla disciplina anteriore all'art. 6-bis e ne parla al § 4.1; Cass. 20143/2026 descrive il nuovo obbligo come generalizzato. Leggerle con `fonti.py cassazione N/ANNO --testo` prima di citarle). Anche per gli atti nuovi indicare sempre in concreto cosa si sarebbe detto.
 - **Enti locali**: il contraddittorio vale come principio e l'ente non può dare garanzie inferiori ([art. 1 c. 3-bis e 3-ter](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art1)). Leggere il regolamento comunale.
 ### F. Firma
 L'atto va firmato dal capo ufficio o da un funzionario della carriera direttiva da lui delegato, a pena di nullità ([art. 42](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1973-09-29;600~art42); TU acc. 262). Chiedere la delega con l'accesso agli atti; eccepire nel ricorso introduttivo, non dopo.
@@ -113,7 +117,7 @@ Sono inutilizzabili a favore del contribuente se l'ufficio lo aveva avvertito ne
 | **Conciliazione** ([art. 48-ter](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-12-31;546~art48ter); TU sanz. 69-tricies) | In giudizio, anche in Cassazione | 40% / 50% / 60% del minimo in I / II grado / Cassazione | 20 gg per versare. Rifiutare senza motivo la proposta poi non superata costa: spese +50% |
 
 - Reclamo-mediazione (art. 17-bis D.Lgs. 546/92): **abrogato** per i ricorsi notificati dal 4/1/2024. Non inserirlo mai.
-- **Definizione liti 2027 (ddl, da riverificare in GU)**: si paga una quota dell'imposta senza sanzioni e interessi: 90% ricorso iscritto in I grado; 40% / 15% se l'Agenzia ha perso in I / II grado; 5% in Cassazione se ha perso sempre; 100% negli altri casi. Fuori IVA e aiuti di Stato. Domanda e pagamento entro 16/9/2027. Enti territoriali: solo se aderiscono.
+- **Definizione liti 2027 (ddl, da riverificare in GU)**: si paga una quota dell'imposta senza sanzioni e interessi: 90% ricorso iscritto in I grado; 40% / 15% se l'Agenzia ha perso in I / II grado; 5% in Cassazione se ha perso sempre; 100% negli altri casi. Escluse le liti solo IVA (c. 42) e gli aiuti di Stato. **Liti miste** (es. IRES + IVA): ammesse solo rinunciando all'impugnazione sull'IVA e pagandola per intero con interessi e sanzioni (c. 43): fare il conto, può costare più dell'acquiescenza. Domanda e pagamento entro 16/9/2027. Enti territoriali: solo se aderiscono.
 - Sequenza sullo schema d'atto: giorno 0 protocollo → entro 10 gg accesso al fascicolo → entro 25 gg scelta tra adesione (30 gg), ravvedimento (§5) e osservazioni (60 gg) → osservazioni con indice e allegati numerati.
 
 ## 4. Processo
@@ -198,7 +202,7 @@ Infedele al 70% dopo lo schema: 1/6 = **11,67%** contro 23,33% dell'adesione. Se
 
 **Memoria**: solo ciò che è controverso dopo le controdeduzioni; tabella "argomento dell'ufficio → risposta → documento"; novità normative e giurisprudenza; conclusioni confermate. Niente motivi nuovi.
 
-**Nota strategica al cliente** (max 2 pagine)
+**Nota strategica al cliente** (2 pagine; fino a 4 con due tesi e fonti)
 1. Sintesi e **decisione richiesta, con data**; cosa contesta l'ufficio e quanto costa oggi.
 2. Tesi principale e subordinata, con forza (alta/media/bassa) e punto debole. Prove: disponibili, da recuperare (chi, entro quando).
 3. Rischio: fascia di probabilità motivata, dichiarata come **stima professionale**; effetti penali, bilancio, DURC, cassa.

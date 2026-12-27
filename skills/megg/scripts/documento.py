@@ -11,7 +11,8 @@ Con piu' file di dati: il primo e' quello di base, gli altri si chiamano per nom
   {{senza/v:ebitda:2027}}  {{senza/tabella:indici}}  {{senza/grafico-sintesi.png}}
   {{confronto:cassa}}              una riga per ogni piano, stessa grandezza
 Se il motore segnala un piano bloccante o basato su stime, ogni pagina porta BOZZA; --definitivo la toglie.
-Prima di scrivere controlla fonti, segnaposto e affermazioni non verificate, e stampa cosa resta da sistemare.
+I segnaposto irrisolti bloccano la scrittura. Fonti e punti non verificati vengono elencati dopo: il file c'e' ma non e' pronto.
+Le pagine non vengono contate: se c'e' un limite, aprire il documento.
 """
 import argparse
 import datetime
@@ -130,7 +131,7 @@ def tabella(doc, righe, colore):
     if any(allin):  # tabella numerica: prima colonna larga
         prima = int(larg * (0.62 if nc == 2 else 0.5 if nc == 3 else 0.32)); w = [prima] + [int((larg - prima) / (nc - 1))] * (nc - 1)
     else:           # tabella di testo: larghezze in proporzione al contenuto
-        peso = [min(max(max(len(r[i]) if i < len(r) else 0 for r in dati), 20), 110) for i in range(nc)]
+        peso = [min(max(max(len(r[i]) if i < len(r) else 0 for r in dati), 28), 110) for i in range(nc)]
         w = [int(larg * p / sum(peso)) for p in peso]
     t.autofit = False
     for i, r in enumerate(dati):
@@ -152,7 +153,7 @@ def tabella(doc, righe, colore):
             if i == 0:
                 inline(p, f"**{testo}**" if testo else "", size, RGBColor(255, 255, 255)); ombra(c, colore)
             else:
-                inline(p, f"**{testo}**" if forte and j and testo else testo, size, RGBColor(0xB0, 0x2A, 0x1E) if neg else None)
+                inline(p, f"**{testo.replace('**', '')}**" if forte and j and testo else testo, size, RGBColor(0xB0, 0x2A, 0x1E) if neg else None)
                 if forte:
                     ombra(c, "EEF1F6")
             b = OxmlElement("w:tcBorders"); e = OxmlElement("w:bottom")

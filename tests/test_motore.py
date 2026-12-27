@@ -111,6 +111,19 @@ def test_resistenza_separa_cassa_e_dscr():
     assert piano.limite(d, "ricavi", -.6, piano.dscr_ok) is None and piano.limite(d, "ricavi", -.6, piano.cassa_ok) is not None
 
 
+def test_termini_processuali():
+    import termini as T
+    D = lambda s: T.data(s)
+    for n, schema, ade, atteso in (("10/07/2026", "non-dovuto", None, "09/10/2026"), ("10/07/2026", "non-dovuto", "20/07/2026", "07/01/2027"),
+                                   ("10/07/2026", "ricevuto", "20/07/2026", "09/11/2026"), ("03/12/2026", "omesso", None, "01/02/2027"),
+                                   ("09/12/2026", "ricevuto", "26/12/2026", "08/02/2027"),  # istanza oltre i 15 giorni: niente sospensione
+                                   ("10/08/2026", "non-dovuto", None, "30/10/2026"),         # notifica in agosto: si parte dal 1/9
+                                   ("03/12/2026", "omesso", "10/12/2026", "01/02/2027")):
+        assert T.ricorso(D(n), schema, ade and D(ade))[0] == D(atteso), (n, schema, ade)
+    assert T.bonario(D("10/07/2026")) == D("13/10/2026")
+    assert T.festivo(D("29/03/2027")) and T.festivo(D("05/04/2027")) is False  # Pasquetta 2027
+
+
 def test_segnaposto_e_confronto():
     from documento import risolvi
     p = lambda x: {"tabelle": {}, "valori": {"cassa": {"2027": x}}, "formati": {}, "voci": {"cassa": "Cassa"}}
