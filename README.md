@@ -15,12 +15,17 @@ L'uso dell'AI va comunicato al cliente (L. 132/2025, art. 13). Testi pronti e re
 1. Apri [claude.ai/customize/plugins](https://claude.ai/customize/plugins).
 2. **Add** → **Add marketplace** → incolla il link di questa pagina → installa **megg**.
 3. Verifica che creazione di file ed esecuzione di codice siano attive. Su Team le abilita il titolare: Organization settings → Plugins & skills → Policy.
+4. Su Team la chat raggiunge solo GitHub e i pacchetti software, quindi non le norme. Il titolare apre Organization settings → Capabilities → **Allow network egress** e aggiunge questi domini: `www.normattiva.it`, `api.normattiva.it`, `def.finanze.it`, `www.italgiure.giustizia.it`, `eur-lex.europa.eu`, `publications.europa.eu`, `www.incentivitalia.gov.it`, `esploradati.istat.it`, `ec.europa.eu`.
 
 Da quel momento è disponibile in chat, in Cowork e in Claude Code. Per ricevere gli aggiornamenti attiva **Sync automatically** sul marketplace.
 
 **In Claude Code**: `/plugin marketplace add mfmatozza/megg-ai`, poi `/plugin install megg@megg-advisory`. Oppure, senza installare, scrivi `Usa questa repo: https://github.com/mfmatozza/megg-ai` seguito dalla richiesta.
 
 Con cartelle di documenti e pratiche lunghe usa **Cowork** o **Claude Code**: leggono i file direttamente dal computer.
+
+## Con ChatGPT
+
+La repo è costruita e provata su Claude. In ChatGPT va usata dall'app desktop o da Codex, scrivendo: `Scarica https://github.com/mfmatozza/megg-ai, leggi skills/megg/SKILL.md e seguilo alla lettera, script compresi, per questa richiesta:`. Nella chat web di ChatGPT il codice non può collegarsi a internet: norme e script non sono garantiti.
 
 ## Cosa scrivere
 

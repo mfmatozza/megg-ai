@@ -43,7 +43,7 @@ Leggi solo i file della riga che serve, prima di iniziare. Per spendere poco e b
 | Contratti, verbali, contabilità, paghe, lettere, successioni, recupero crediti | `altri-lavori.md` | |
 | Antiriciclaggio, privacy, uso dell'AI | `deontologia-dati.md` | |
 
-I riferimenti stanno in `references/`, gli script in `scripts/` accanto a questo file. Servono `xlsxwriter` e `python-docx` (`matplotlib` per i grafici): se mancano, `python -m pip install xlsxwriter python-docx matplotlib`. Su Mac il comando è `python3`.
+I riferimenti stanno in `references/`, gli script in `scripts/` accanto a questo file. Servono `xlsxwriter` e `python-docx` (`matplotlib` per i grafici): se mancano, `python -m pip install xlsxwriter python-docx matplotlib`. Su Mac il comando è `python3`. Se `fonti.py` non raggiunge nessun sito, la rete della chat è limitata: apri le stesse pagine ufficiali con la ricerca web, segna "da verificare" ciò che non riesci a leggere e di' in chat che il titolare può abilitare i domini elencati nel README.
 
 ## Metodo
 
