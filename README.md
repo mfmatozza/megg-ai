@@ -13,7 +13,7 @@ L'uso dell'AI va comunicato al cliente (L. 132/2025, art. 13). Testi pronti e re
 ## Installazione (una volta sola, 2 minuti)
 
 1. Apri [claude.ai/customize/plugins](https://claude.ai/customize/plugins).
-2. **Add** → **Add marketplace** → incolla il link di questa pagina → installa **megg**.
+2. **Aggiungi** (*Add*) → **Aggiungi marketplace** (*Add marketplace*) → **Aggiungi da un repository** → incolla `mfmatozza/megg-ai` → installa **megg**. Nell'app la pagina è in **Personalizza** (*Customize*) → **Plugin**.
 3. Verifica che creazione di file ed esecuzione di codice siano attive. Su Team le abilita il titolare: Organization settings → Plugins & skills → Policy.
 4. Abilita i siti delle norme: vedi [qui sotto](#abilitare-i-siti-delle-norme).
 
@@ -39,12 +39,12 @@ ec.europa.eu
 ```
 
 **Claude Team o Enterprise** (lo fa il titolare, [guida](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude))
-1. Apri [claude.ai/admin-settings/capabilities](https://claude.ai/admin-settings/capabilities) (Organization settings → Capabilities).
-2. Controlla che **Code execution and file creation** sia attivo.
-3. Alla voce rete scegli **Allow network egress to package managers and specific domains** e aggiungi i domini uno per uno.
+1. Apri [claude.ai/admin-settings/capabilities](https://claude.ai/admin-settings/capabilities) (**Impostazioni organizzazione → Funzionalità**, in inglese *Organization settings → Capabilities*).
+2. Controlla che **Esecuzione del codice e creazione di file** (*Code execution and file creation*) sia attivo.
+3. Alla voce rete scegli **Consenti uscita di rete ai gestori di pacchetti e a domini specifici** (*Allow network egress to package managers and specific domains*) e aggiungi i domini uno per uno.
 4. Apri una chat nuova.
 
-**ChatGPT, app desktop** ([guida](https://learn.chatgpt.com/codex/permission-modes)): nel menu dei permessi sotto la casella di testo scegli **Ask for approval** e approva i siti dell'elenco quando li chiede. Evita **Full access**: apre internet e tutti i file del computer.
+**ChatGPT, app desktop** ([guida](https://learn.chatgpt.com/codex/permission-modes)): nel menu dei permessi sotto la casella di testo scegli la voce che chiede sempre l'approvazione (*Ask for approval*) e approva i siti dell'elenco quando li chiede. Evita l'accesso completo (*Full access*): apre internet e tutti i file del computer.
 
 **Codex cloud** ([guida](https://learn.chatgpt.com/codex/environments/cloud-environments)): Settings → Codex Cloud → Environments → **…** → Edit → Network access. Lascia spento **Allow unrestricted internet access**, attiva **Allow package manager domains** e incolla i domini in **Additional allowed domains**.
 
