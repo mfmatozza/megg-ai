@@ -1,0 +1,8 @@
+[project]
+name = "megg-estensione"
+version = "1"
+requires-python = ">=3.11,<3.14"
+dependencies = ["certifi", "matplotlib", "python-docx", "xlsxwriter"]
+
+[tool.uv]
+package = false

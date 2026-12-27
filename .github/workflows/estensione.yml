@@ -1,0 +1,21 @@
+name: Estensione su Mac
+on:
+  push:
+    paths: ["estensione/**", "skills/**", ".github/workflows/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prova:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: { enable-cache: false }
+      - run: uv run --no-project --with pillow python estensione/crea.py
+      - run: uv run --no-project python estensione/prova.py "$RUNNER_TEMP/pulito" --rete

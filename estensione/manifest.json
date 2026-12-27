@@ -1,0 +1,22 @@
+{
+  "manifest_version": "0.4",
+  "name": "megg",
+  "display_name": "MEGG, assistente di studio",
+  "version": "0.0.0",
+  "description": "Business plan, bilanci, pareri con fonti ufficiali, ricorsi, bandi e perizie, dentro l'app di Claude.",
+  "author": { "name": "Michele F. Matozza", "url": "https://github.com/mfmatozza" },
+  "repository": { "type": "git", "url": "https://github.com/mfmatozza/megg-ai" },
+  "documentation": "https://github.com/mfmatozza/megg-ai#readme",
+  "icon": "icon.png",
+  "server": { "type": "uv", "entry_point": "server.py",
+    "mcp_config": { "command": "uv", "args": ["run", "--directory", "${__dirname}", "server.py"] } },
+  "tools": [
+    { "name": "megg_inizia", "description": "Metodo e regole di lavoro" },
+    { "name": "megg_guida", "description": "Riferimenti: fisco, business plan, contenzioso, bandi" },
+    { "name": "megg_esegui", "description": "Calcoli, Excel, Word, norme da fonti ufficiali" },
+    { "name": "megg_scrivi", "description": "Scrive i file del lavoro" },
+    { "name": "megg_leggi", "description": "Rilegge i file del lavoro" },
+    { "name": "megg_apri", "description": "Apre la cartella con i risultati" }
+  ],
+  "compatibility": { "platforms": ["darwin", "win32"], "runtimes": { "python": ">=3.11" } }
+}
