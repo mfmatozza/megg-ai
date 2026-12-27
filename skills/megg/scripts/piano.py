@@ -122,6 +122,7 @@ def valida(d):
                 num(f"{nm}.capacita {k}".strip(), y, n)
         else:
             serie(nm, r)
+        num(nm + ".costo_var_pct", r.get("costo_var_pct", 0), n)
         fonte(nm, r)
     for r in ip.get("personale", []):
         nm = f"personale[{r.get('ruolo', '?')}]"
@@ -233,7 +234,7 @@ def calcola(d, percorso=None, scenario=1, extra=None):
         return s.riga(voce, n, lambda t, r: base if t == 0 else lista(x["v"], N)[t - 1], f, nota(x), inp=True)
 
     s.testata("RICAVI", et, "natura e fonte")
-    linee, massimi = [], []
+    linee, massimi, propri = [], [], []
     for x in ip["ricavi"]:
         if "prezzo" in x:
             p = s.riga(x["nome"] + ": prezzo medio", n, lambda t, r: None if t == 0 else lista(x["prezzo"], N)[t - 1], "num", nota(x), inp=True)
@@ -251,6 +252,9 @@ def calcola(d, percorso=None, scenario=1, extra=None):
             linee.append(s.riga(x["nome"], n, lambda t, r: None if t == 0 else p[t] * q[t]))
         else:
             linee.append(serie(x["nome"], x, "eur"))
+        if x.get("costo_var_pct"):
+            cp = s.riga(x["nome"] + ": costo variabile proprio (collaboratori, provvigioni)", n, lambda t, r: None if t == 0 else lista(x["costo_var_pct"], N)[t - 1], "pct", "sui ricavi di questa sola linea", inp=True)
+            propri.append(s.riga(x["nome"] + ": costo variabile", n, lambda t, r: None if t == 0 else linee[-1][t] * cp[t]))
     if len(massimi) == len(linee):
         reg("ricavi_max", s.riga("Ricavi massimi con questa capacità", n, lambda t, r: None if t == 0 else sum((x[t] for x in massimi), 0), forte=True))
     s.testata("COSTI, CIRCOLANTE, FISCO, FONTI", et, "natura e fonte")
@@ -371,7 +375,7 @@ def calcola(d, percorso=None, scenario=1, extra=None):
     q("ricavi", "Ricavi", lambda t, r: b["ricavi"] if t == 0 else tot(linee, t) * (1 + sh["ricavi"]), forte=True)
     q("altri", "Altri ricavi e contributi", lambda t, r: basi["altri_ricavi"] if t == 0 else P["altri_ricavi"][t] + cquo[t])
     q("materie", "Consumo di materie e merci", lambda t, r: con0 if t == 0 else V["ricavi"][t] * (P["materie_pct"][t] + sh["materie"]))
-    q("servizi", "Servizi", lambda t, r: b["servizi"] if t == 0 else V["ricavi"][t] * P["servizi_var_pct"][t] + P["servizi_fissi"][t] * (1 + sh["costi_fissi"]))
+    q("servizi", "Servizi", lambda t, r: b["servizi"] if t == 0 else V["ricavi"][t] * P["servizi_var_pct"][t] + tot(propri, t) * (1 + sh["ricavi"]) + P["servizi_fissi"][t] * (1 + sh["costi_fissi"]))
     q("godimento", "Godimento beni di terzi", lambda t, r: b["godimento"] if t == 0 else P["godimento"][t] * 1)
     q("oneri", "Oneri diversi di gestione", lambda t, r: b["oneri_diversi"] if t == 0 else P["oneri_diversi"][t] * (1 + sh["costi_fissi"]))
     q("va", "Valore aggiunto", lambda t, r: V["ricavi"][t] + V["altri"][t] - V["materie"][t] - V["servizi"][t] - V["godimento"][t] - V["oneri"][t], forte=True)
@@ -504,7 +508,7 @@ def calcola(d, percorso=None, scenario=1, extra=None):
     fissi = lambda t: P["servizi_fissi"][t] * (1 + sh["costi_fissi"]) + V["godimento"][t] + V["oneri"][t] + V["personale"][t] + V["amm"][t] + V["oneri_fin"][t] - V["altri"][t]
     base_p = lambda t: V["oneri_fin"][t] + P["irap_indeducibili"][t] + fuori_irap[t]  # a utile zero la base IRAP e' questa piu' l'IRAP stessa
     irap_p = lambda t: massimo(base_p(t) - scaglione(base_p(t)), 0) * div(P["irap"][t], 1 - P["irap"][t])
-    q("bep", "Ricavi di pareggio (dopo l'IRAP)", lambda t, r: None if t == 0 else div(fissi(t) + irap_p(t), 1 - P["materie_pct"][t] - sh["materie"] - P["servizi_var_pct"][t]), nt="(costi fissi + IRAP) / margine di contribuzione %; IRES esclusa")
+    q("bep", "Ricavi di pareggio (dopo l'IRAP)", lambda t, r: None if t == 0 else div(fissi(t) + irap_p(t), 1 - P["materie_pct"][t] - sh["materie"] - P["servizi_var_pct"][t] - (div(tot(propri, t), tot(linee, t)) if propri else 0)), nt="(costi fissi + IRAP) / margine di contribuzione %; IRES esclusa")
     q("margine_sicurezza", "Margine di sicurezza sui ricavi", lambda t, r: None if t == 0 else div(V["ricavi"][t] - V["bep"][t], V["ricavi"][t]), "pct", nt="calo dei ricavi che azzera l'utile")
     return W, V, F, et
 
@@ -569,6 +573,8 @@ def elenco_ipotesi(d):
     for r in ip["ricavi"]:
         t = f"prezzo {testo(r['prezzo'], 'num')}; " + (f"massimo {' × '.join(k + ' ' + testo(y, 'num') for k, y in r['capacita'].items()) if isinstance(r['capacita'], dict) else testo(r['capacita'], 'num')}, saturazione {testo(r['saturazione'], 'pct')}" if "capacita" in r else f"quantità {testo(r['volume'], 'num')}") if "prezzo" in r else \
             f"base {it(r['base'])}, var. {testo(r['crescita'], 'pct')}" if "base" in r else testo(r["v"], "eur")
+        if r.get("costo_var_pct"):
+            t += f"; costo proprio {testo(r['costo_var_pct'], 'pct')}"
         o.append(("Ricavi: " + r["nome"], t, r))
     for k, (voce, f, _) in SEMPLICI.items():
         if k in ip:
@@ -802,7 +808,7 @@ def modello(startup):
     q = lambda v: {"v": v, "tipo": "", "fonte": ""}
     unita = {"eur": "€", "pct": "decimale, 0.05 = 5%", "pct2": "decimale, 0.05 = 5%", "gg": "giorni, su importi netto IVA"}
     ip = {k: {"voce": f"{SEMPLICI[k][0]} ({unita[SEMPLICI[k][1]]})", **q(None)} for k in SEMPLICI if SEMPLICI[k][2]}
-    ip["ricavi"] = [{"nome": "Linea A", "prezzo": [None] * 5, "capacita": [None] * 5, "saturazione": [None] * 5, "tipo": "", "fonte": ""}] if startup else \
+    ip["ricavi"] = [{"nome": "Linea A", "prezzo": [None] * 5, "capacita": [None] * 5, "saturazione": [None] * 5, "costo_var_pct": 0, "tipo": "", "fonte": ""}] if startup else \
         [{"nome": "Linea A", "base": None, "crescita": [None] * 5, "tipo": "", "fonte": ""}]
     ip["personale"] = [{"ruolo": "Operai", "fte": [None] * 5, "costo": None, "crescita": 0.02, "dipendente": True, "tipo": "", "fonte": ""}]
     ip["investimenti"] = [{"nome": "", "v": [None] * 5, "vita": None, "iva": None, "iva_indetraibile": 0, "mantenimento": False, "tipo": "", "fonte": ""}]
@@ -810,7 +816,7 @@ def modello(startup):
     ip["finanziamenti"] = [] if startup else [{"nome": "Mutuo esistente", "residuo": None, "quote": [None] * 5, "tasso": None, "tipo": "", "fonte": ""}]
     ip["finanziamenti"].append({"nome": "Nuovo mutuo", "importo": None, "anno": 1, "mese": None, "durata": None, "preammortamento_mesi": 0, "metodo": "francese", "tasso": None, "tipo": "", "fonte": ""})
     ip["perdite_pregresse"] = q(None)
-    d = {"_istruzioni": "tipo = dato | calcolato | stimato | ipotesi. fonte = documento e pagina, statistica con link, o motivazione. Percentuali in decimali (0.05). 'v' = numero unico o un valore per anno. Le ipotesi in euro accettano anche {base, crescita}. Ricavi: prezzo × capacita × saturazione, dove capacita è la quantità massima producibile dalla risorsa più scarsa, meglio se per fattori: {\"fisioterapisti\": 2, \"sedute al giorno\": 8, \"giorni\": [172, 230, 230, 230, 230]}; oppure prezzo × volume, oppure {base, crescita}. Voci che non esistono: v 0 con fonte 'non presente'. 'anno' dei finanziamenti e contributi: 1 = primo anno di piano. base_natura: preconsuntivo se l'anno base non ha ancora un bilancio. Investimenti: v senza IVA, iva = aliquota DETRAIBILE (0.22); se l'attività è esente (sanità, formazione, assicurazioni) l'IVA è un costo: iva 0 e iva_indetraibile 0.22, anche affitti e servizi vanno messi IVA compresa; vita 0 se non si ammortizza (cauzioni, terreni); mantenimento true per le sostituzioni ordinarie. Mutui nuovi a rate mensili: mese = mese di erogazione, durata = anni di rimborso dopo i preammortamento_mesi; tasso_fisso true se il tasso è fisso. Personale: dipendente false per amministratori e collaboratori (niente TFR, indeducibili IRAP). Scenari, chiavi ammesse: " + "; ".join(f"{k} = {v[0]}" for k, v in SHOCK.items()) + ".",
+    d = {"_istruzioni": "tipo = dato | calcolato | stimato | ipotesi. fonte = documento e pagina, statistica con link, o motivazione. Percentuali in decimali (0.05). 'v' = numero unico o un valore per anno. Le ipotesi in euro accettano anche {base, crescita}. Ricavi: prezzo × capacita × saturazione, dove capacita è la quantità massima producibile dalla risorsa più scarsa, meglio se per fattori: {\"fisioterapisti\": 2, \"sedute al giorno\": 8, \"giorni\": [172, 230, 230, 230, 230]}; oppure prezzo × volume, oppure {base, crescita}. costo_var_pct = costo che segue solo quella linea (collaboratori a percentuale, provvigioni): non metterlo in servizi_var_pct, che vale su tutti i ricavi. Voci che non esistono: v 0 con fonte 'non presente'. 'anno' dei finanziamenti e contributi: 1 = primo anno di piano. base_natura: preconsuntivo se l'anno base non ha ancora un bilancio. Investimenti: v senza IVA, iva = aliquota DETRAIBILE (0.22); se l'attività è esente (sanità, formazione, assicurazioni) l'IVA è un costo: iva 0 e iva_indetraibile 0.22, anche affitti e servizi vanno messi IVA compresa; vita 0 se non si ammortizza (cauzioni, terreni); mantenimento true per le sostituzioni ordinarie. Mutui nuovi a rate mensili: mese = mese di erogazione, durata = anni di rimborso dopo i preammortamento_mesi; tasso_fisso true se il tasso è fisso. Personale: dipendente false per amministratori e collaboratori (niente TFR, indeducibili IRAP). Scenari, chiavi ammesse: " + "; ".join(f"{k} = {v[0]}" for k, v in SHOCK.items()) + ".",
          "azienda": {"denominazione": "", "ateco": "", "forma": ""}, "finalita": "", "anno_base": "2025", "base_natura": "consuntivo", "orizzonte": 5,
          "storico": "storico.json", "ipotesi": ip,
          "scenari": {"Avverso": {"ricavi": -0.10, "materie": 0.01, "dso": 15, "tassi": 0.01}, "Severo": {"ricavi": -0.20, "materie": 0.02, "costi_fissi": 0.05, "dso": 30, "tassi": 0.02}}}

@@ -73,6 +73,25 @@ def test_pareggio_azzera_l_utile():
     assert abs(piano.valori(d)["utile"][3]) < 0.01
 
 
+def test_costo_legato_alla_linea():
+    """Collaboratori al 45% della loro linea: se la linea si azzera sparisce anche il costo."""
+    d = startup(); ip = d["ipotesi"]
+    senza = piano.valori(d)["ebitda"][3]
+    ip["ricavi"].append({"nome": "Collaboratori", "prezzo": [40] * 5, "volume": [1000] * 5, "costo_var_pct": .45, "tipo": "ipotesi", "fonte": "prova"})
+    assert piano.valida(d) == []
+    v = piano.valori(d)
+    extra = 40_000 * (1 - .45 - ip["materie_pct"]["v"][2] - ip["servizi_var_pct"]["v"][2]) if isinstance(ip["materie_pct"]["v"], list) else None
+    if extra is not None:
+        assert abs(v["ebitda"][3] - senza - extra) < 0.01
+    ip["ricavi"][1]["volume"] = [0] * 5
+    assert abs(piano.valori(d)["ebitda"][3] - senza) < 0.01
+    ip["ires"]["v"] = 0; ip["ricavi"][1]["volume"] = [1000] * 5
+    f = (b := piano.valori(d))["bep"][3] / b["ricavi"][3]
+    for r in ip["ricavi"]:
+        r["volume"] = [y * f for y in r["volume"]]
+    assert abs(piano.valori(d)["utile"][3]) < 0.01
+
+
 def test_capacita_e_iva_indetraibile():
     d = startup()
     r = d["ipotesi"]["ricavi"][0]; r.pop("volume"); r.update(capacita=[3000] * 5, saturazione=[.4, .6, .7, .8, .8])
@@ -214,6 +233,7 @@ def excel():
     ip["ricavi"][0].pop("volume"); ip["ricavi"][0].update(capacita={"addetti": 5, "pezzi al giorno": [18] * 5, "giorni": 200}, saturazione=[.2, .5, .8, .85, .9])
     ip["investimenti"][0].update(iva=0, iva_indetraibile=.22); ip["finanziamenti"][0].update(mese=3, preammortamento_mesi=12)
     ip["personale"][1]["dipendente"] = False
+    ip["ricavi"].append({"nome": "Collaboratori", "prezzo": [40] * 5, "volume": [0, 900, 1000, 1000, 1000], "costo_var_pct": .45, "tipo": "ipotesi", "fonte": "prova"})
     ip["investimenti"].append({"nome": "Cauzione", "v": [4500, 0, 0, 0, 0], "vita": 0, "iva": 0, "tipo": "dato", "fonte": "contratto"})
     for nome, d in (("azienda esistente", carica()), ("nuova impresa", nuova)):
       with tempfile.TemporaryDirectory() as tmp:
