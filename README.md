@@ -15,13 +15,40 @@ L'uso dell'AI va comunicato al cliente (L. 132/2025, art. 13). Testi pronti e re
 1. Apri [claude.ai/customize/plugins](https://claude.ai/customize/plugins).
 2. **Add** → **Add marketplace** → incolla il link di questa pagina → installa **megg**.
 3. Verifica che creazione di file ed esecuzione di codice siano attive. Su Team le abilita il titolare: Organization settings → Plugins & skills → Policy.
-4. Su Team la chat raggiunge solo GitHub e i pacchetti software, quindi non le norme. Il titolare apre Organization settings → Capabilities → **Allow network egress** e aggiunge questi domini: `www.normattiva.it`, `api.normattiva.it`, `def.finanze.it`, `www.italgiure.giustizia.it`, `eur-lex.europa.eu`, `publications.europa.eu`, `www.incentivitalia.gov.it`, `esploradati.istat.it`, `ec.europa.eu`.
+4. Abilita i siti delle norme: vedi [qui sotto](#abilitare-i-siti-delle-norme).
 
 Da quel momento è disponibile in chat, in Cowork e in Claude Code. Per ricevere gli aggiornamenti attiva **Sync automatically** sul marketplace.
 
 **In Claude Code**: `/plugin marketplace add mfmatozza/megg-ai`, poi `/plugin install megg@megg-advisory`. Oppure, senza installare, scrivi `Usa questa repo: https://github.com/mfmatozza/megg-ai` seguito dalla richiesta.
 
 Con cartelle di documenti e pratiche lunghe usa **Cowork** o **Claude Code**: leggono i file direttamente dal computer.
+
+## Abilitare i siti delle norme
+
+```
+www.normattiva.it
+api.normattiva.it
+def.finanze.it
+www.italgiure.giustizia.it
+titrust.crt.sectigo.com
+eur-lex.europa.eu
+publications.europa.eu
+www.incentivitalia.gov.it
+esploradati.istat.it
+ec.europa.eu
+```
+
+**Claude Team o Enterprise** (lo fa il titolare, [guida](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude))
+1. Apri [claude.ai/admin-settings/capabilities](https://claude.ai/admin-settings/capabilities) (Organization settings → Capabilities).
+2. Controlla che **Code execution and file creation** sia attivo.
+3. Alla voce rete scegli **Allow network egress to package managers and specific domains** e aggiungi i domini uno per uno.
+4. Apri una chat nuova.
+
+**ChatGPT, app desktop** ([guida](https://learn.chatgpt.com/codex/permission-modes)): nel menu dei permessi sotto la casella di testo scegli **Ask for approval** e approva i siti dell'elenco quando li chiede. Evita **Full access**: apre internet e tutti i file del computer.
+
+**Codex cloud** ([guida](https://learn.chatgpt.com/codex/environments/cloud-environments)): Settings → Codex Cloud → Environments → **…** → Edit → Network access. Lascia spento **Allow unrestricted internet access**, attiva **Allow package manager domains** e incolla i domini in **Additional allowed domains**.
+
+**ChatGPT nel browser**: non si può, il codice lì [non accede a internet](https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt).
 
 ## Con ChatGPT
 
