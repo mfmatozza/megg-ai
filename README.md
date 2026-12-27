@@ -18,7 +18,7 @@ L'uso dell'AI va comunicato al cliente (L. 132/2025, art. 13). Testi pronti e re
 
 Da quel momento è disponibile in chat, in Cowork e in Claude Code. Per ricevere gli aggiornamenti attiva **Sync automatically** sul marketplace.
 
-**Alternativa senza installare**, solo in Claude Code: scrivi `Usa questa repo: <link>` seguito dalla richiesta.
+**In Claude Code**: `/plugin marketplace add mfmatozza/megg-ai`, poi `/plugin install megg@megg-advisory`. Oppure, senza installare, scrivi `Usa questa repo: https://github.com/mfmatozza/megg-ai` seguito dalla richiesta.
 
 Con cartelle di documenti e pratiche lunghe usa **Cowork** o **Claude Code**: leggono i file direttamente dal computer.
 
@@ -77,6 +77,13 @@ Il file del business plan resta vivo: cambi una cella gialla e si ricalcola. Per
 - **La cassa negativa si vede.** Compare come fabbisogno non coperto, non viene nascosta.
 - **Quanto può andare male**: il piano dice di quanto possono calare i ricavi prima di non pagare più le rate.
 - **Le norme si aprono e si leggono al momento**, dalle fonti ufficiali. Quello che non si riesce a verificare viene marcato.
+
+## Come è stato provato (dicembre 2026)
+
+- **Calcoli**: circa 6.200 celle confrontate con Excel, nessuna differenza, su un'azienda esistente e una nuova impresa.
+- **Norme**: 12 quesiti con risposta controllata sui testi ufficiali, 12 giuste su 12 in due prove. Lo stesso Claude senza MEGG ne ha date 11. Sono pochi quesiti: è un'indicazione, non una garanzia.
+- **Business plan**: due revisori alla cieca hanno dato 8,3 ai piani con MEGG e 8,2 a quelli senza. Il vantaggio è su norme e fonti (9,1 contro 7,3 sulle norme); chi lavora senza MEGG ha scritto documenti più scorrevoli.
+- **Consumo**: un business plan completo usa circa il 30% di token in più rispetto a Claude da solo.
 
 ## Limiti, da sapere
 
