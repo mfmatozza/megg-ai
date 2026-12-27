@@ -16,7 +16,7 @@ Non servono Python, Git né il terminale.
 
 1. Installa l'[app di Claude](https://claude.com/download) ed entra con il tuo account.
 2. Scarica **[megg.mcpb](https://github.com/mfmatozza/megg-ai/releases/latest/download/megg.mcpb)**.
-3. Fai doppio clic sul file scaricato, poi **Installa**. Se il doppio clic non funziona, trascina il file dentro la finestra di Claude.
+3. Nell'app di Claude apri **Impostazioni → App desktop**, premi **Gestisci** accanto a **Estensioni**, trascina lì il file e premi **Installa**. Se non si trascina: **Impostazioni avanzate → Installa estensione…** e scegli il file. Su alcuni computer basta il doppio clic sul file.
 4. Apri una chat nuova e scrivi cosa ti serve.
 
 La prima volta aspetta un minuto: Claude prepara da solo quello che manca, serve internet. Quando chiede il permesso di usare MEGG, scegli di consentirlo sempre. Su Mac può chiedere anche l'accesso alla cartella Documenti: rispondi **Consenti**.
