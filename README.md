@@ -10,20 +10,35 @@ Claude Team parte da 2 utenti, 20 $ al mese a testa con pagamento annuale o 25 $
 
 L'uso dell'AI va comunicato al cliente (L. 132/2025, art. 13). Testi pronti e regole su cosa non caricare: [dati e deontologia](skills/megg/references/deontologia-dati.md).
 
-## Installazione (una volta sola, 2 minuti)
+## Installazione su Mac o Windows
+
+Non servono Python, Git né il terminale.
+
+1. Installa l'[app di Claude](https://claude.com/download) ed entra con il tuo account.
+2. Scarica **[megg.mcpb](https://github.com/mfmatozza/megg-ai/releases/latest/download/megg.mcpb)**.
+3. Fai doppio clic sul file scaricato, poi **Installa**. Se il doppio clic non funziona, trascina il file dentro la finestra di Claude.
+4. Apri una chat nuova e scrivi cosa ti serve.
+
+La prima volta aspetta un minuto: Claude prepara da solo quello che manca, serve internet. Quando chiede il permesso di usare MEGG, scegli di consentirlo sempre. Su Mac può chiedere anche l'accesso alla cartella Documenti: rispondi **Consenti**.
+
+I risultati finiscono in **Documenti → MEGG**, e la cartella si apre da sola alla fine. Le norme si leggono dal tuo computer: non c'è nessun sito da abilitare.
+
+**Aggiornamenti**: quando esce una versione nuova Claude lo dice; si scarica il file e si ripete il passo 3.
+
+## Altri modi di installarlo
+
+Per chi usa Claude nel browser, Claude Team o Claude Code.
 
 1. Apri [claude.ai/customize/plugins](https://claude.ai/customize/plugins).
-2. **Aggiungi** (*Add*) → **Aggiungi marketplace** (*Add marketplace*) → **Aggiungi da un repository** → incolla `mfmatozza/megg-ai` → installa **megg**. Nell'app la pagina è in **Personalizza** (*Customize*) → **Plugin**.
+2. **Aggiungi** (*Add*) → **Aggiungi marketplace** (*Add marketplace*) → **Aggiungi da un repository** → incolla `mfmatozza/megg-ai` → installa **megg**.
 3. Verifica che creazione di file ed esecuzione di codice siano attive. Su Team le abilita il titolare: Organization settings → Plugins & skills → Policy.
 4. Abilita i siti delle norme: vedi [qui sotto](#abilitare-i-siti-delle-norme).
 
-Da quel momento è disponibile in chat, in Cowork e in Claude Code. Per ricevere gli aggiornamenti attiva **Sync automatically** sul marketplace.
-
 **In Claude Code**: `/plugin marketplace add mfmatozza/megg-ai`, poi `/plugin install megg@megg-advisory`. Oppure, senza installare, scrivi `Usa questa repo: https://github.com/mfmatozza/megg-ai` seguito dalla richiesta.
 
-Con cartelle di documenti e pratiche lunghe usa **Cowork** o **Claude Code**: leggono i file direttamente dal computer.
-
 ## Abilitare i siti delle norme
+
+Serve solo a chi **non** usa l'estensione dell'app.
 
 ```
 www.normattiva.it

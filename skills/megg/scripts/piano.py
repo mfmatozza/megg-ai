@@ -654,7 +654,7 @@ def allarmi(d, v, et):
         elif x is not None and x < 1.1:
             o.append(("ATTENZIONE", f"{et[t]}: DSCR {it(x, 'x')}, margine sottile."))
         if x is not None and x >= 1 and v["dscr_eba"][t] is not None and v["dscr_eba"][t] < 1:
-            o.append(("ATTENZIONE", f"{et[t]}: DSCR {it(x, 'x')} ma l'EBITDA copre solo il {it(v['dscr_eba'][t], 'pct')} delle rate. La differenza viene da voci non ancora pagate: TFR {it(v['rf_tfr'][t])} €, circolante {it(v['rf_ccn'][t])} €, imposte {it(v['rf_imp'][t])} €. Dirlo così nella relazione."))
+            o.append(("ATTENZIONE", f"{et[t]}: DSCR {it(x, 'x')} ma l'EBITDA {'è negativo' if v['ebitda'][t] <= 0 else 'copre solo il ' + it(v['dscr_eba'][t], 'pct') + ' delle rate'}. La differenza viene da voci non ancora pagate: TFR {it(v['rf_tfr'][t])} €, circolante {it(v['rf_ccn'][t])} €, imposte {it(v['rf_imp'][t])} €. Dirlo così nella relazione."))
         oltre = v["capitale"][t] - v["pn"][t] > v["capitale"][t] / 3
         if minimo_cap and oltre and v["pn"][t] < minimo_cap:
             o.append(("BLOCCANTE", f"{et[t]}: patrimonio netto {it(v['pn'][t])} €, sotto il capitale minimo di {it(minimo_cap)} € per perdite: art. {norma} c.c., assemblea senza indugio."))
