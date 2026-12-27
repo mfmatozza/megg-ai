@@ -149,7 +149,30 @@ def startup():
     ip["ricavi"] = [{"nome": "Vendite", "prezzo": [50] * 5, "volume": [4000, 9000, 14000, 16000, 17000], "tipo": "ipotesi", "fonte": "prova"}]
     ip["aumenti_capitale"]["v"] = [100_000, 0, 0, 0, 0]
     ip["fidi"]["v"] = 0
+    ip.pop("iva_recupero"); ip["iva_correnti"] = {"vendite": .10, "materie": .10, "servizi": .22, "affitti": .22, "tipo": "ipotesi", "fonte": "prova"}
+    d["avvio"] = "2026-01"
     return d
+
+
+def test_iva_e_mese_di_apertura():
+    """Trovati sul piano di una pizzeria: IVA recuperata troppo presto e apertura impossibile."""
+    d = startup(); ip = d["ipotesi"]
+    v = piano.valori(d)
+    netta = v["ricavi"][1] * .1 - (v["materie"][1] + v["rimanenze"][1] - v["rimanenze"][0]) * .1 - (v["servizi"][1] + v["godimento"][1]) * .22
+    assert abs(v["iva_cred"][1] - max(v["iva_inv"][1] - netta, 0)) < 0.01 and v["iva_cred"][1] > 0
+    assert max(abs(x) for x in v["sbilancio"]) < 0.01
+    ip["iva_recupero"] = {"v": 1, "tipo": "ipotesi", "fonte": "prova"}
+    assert any("iva_recupero" in x for x in piano.valida(d))
+    ip.pop("iva_correnti")
+    assert any("iva_correnti" in x for x in piano.valida(d))
+    d = startup(); r = d["ipotesi"]["ricavi"][0]; r.pop("volume"); r.update(capacita={"posti": 60, "giorni": [310] * 5}, saturazione=[.5] * 5)
+    assert piano.valida(d) == []
+    d["avvio"] = "2026-07"
+    assert any("ridurre i giorni" in x for x in piano.valida(d))
+    r["capacita"]["giorni"] = [155, 310, 310, 310, 310]
+    assert piano.valida(d) == []
+    d.pop("avvio")
+    assert any(x.startswith("avvio") for x in piano.valida(d))
 
 
 def test_startup():

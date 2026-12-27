@@ -15,12 +15,14 @@ import copy
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 from bilancio import DEB_FIN, VOCI, controlla
 from foglio import (NAVY, TEAL, C, Cartella, Foglio, console_utf8, div, it, leggi_json, massimo, minimo, scegli,
                     scrivi_json, tabella_md)
 
+IVA = {"vendite": "vendite", "materie": "materie", "servizi": "servizi", "affitti": "affitti e noleggi"}
 TIPI = ("dato", "calcolato", "stimato", "ipotesi")
 SHOCK = {"ricavi": ("Ricavi: variazione %", "pct"), "materie": ("Incidenza materie: punti %", "pct"),
          "costi_fissi": ("Servizi fissi e oneri: variazione %", "pct"), "dso": ("Giorni incasso: aggiunta", "gg"),
@@ -102,14 +104,36 @@ def valida(d):
             num(nome, x.get("v"), n)
 
     for k in ip:
-        if k not in SEMPLICI and k not in ("ricavi", "personale", "investimenti", "finanziamenti", "contributi", "perdite_pregresse"):
+        if k not in SEMPLICI and k not in ("ricavi", "personale", "investimenti", "finanziamenti", "contributi", "perdite_pregresse", "iva_correnti"):
             e.append(f"ipotesi.{k}: chiave sconosciuta")
     for k, (_, _, obbl) in SEMPLICI.items():
         if k not in ip:
-            if obbl:
+            if obbl and not (k == "iva_recupero" and "iva_correnti" in ip):
                 e.append(f"{k}: ipotesi mancante")
             continue
         serie(k, ip[k]); fonte(k, ip[k])
+    nuova = "base" not in d and "storico" not in d
+    if "iva_correnti" in ip:
+        for k in IVA:
+            num(f"iva_correnti.{k}", ip["iva_correnti"].get(k), 1)
+        fonte("iva_correnti", ip["iva_correnti"])
+        if "iva_recupero" in ip:
+            e.append("iva_recupero: toglierla, con 'iva_correnti' il recupero lo calcola il motore")
+    elif nuova and any(r.get("iva") for r in ip.get("investimenti", [])):
+        e.append("iva_correnti: per una nuova impresa servono le aliquote su vendite, materie, servizi, affitti (0 dove non c'è IVA), al posto di 'iva_recupero'")
+    if nuova:
+        m = re.fullmatch(r"(\d{4})-(0[1-9]|1[0-2])", str(d.get("avvio", "")))
+        if not m or int(m[1]) != int(d["anno_base"]) + 1:
+            e.append(f"avvio: mese di apertura al pubblico, AAAA-MM, nel primo anno di piano ({int(d['anno_base']) + 1}). Contare lavori, autorizzazioni e delibera del mutuo")
+        else:
+            quota = (13 - int(m[2])) / 12
+            for r in ip.get("ricavi", []):
+                try:
+                    q = [prodotto(lista(y, n)[t] for y in (r["capacita"].values() if isinstance(r["capacita"], dict) else [r["capacita"]])) for t in (0, 1)]
+                except (KeyError, IndexError, TypeError):
+                    continue
+                if quota < 1 and q[0] > q[1] * quota * 1.15:
+                    e.append(f"ricavi[{r.get('nome', '?')}].capacita: apertura {d['avvio']}, il primo anno vale {quota:.0%} di un anno intero ma la capacità è {q[0] / q[1]:.0%} del secondo: ridurre i giorni")
     if not ip.get("ricavi"):
         e.append("ricavi: serve almeno una linea di ricavo")
     for r in ip.get("ricavi", []):
@@ -271,8 +295,11 @@ def calcola(d, percorso=None, scenario=1, extra=None):
     ip.setdefault("altri_debiti", {"v": b["debiti_trib_prev"] + b["debiti_altri"], "tipo": "ipotesi", "fonte": "costanti al valore dell'anno base (assunzione automatica)"})
     P = {}
     for k, (voce, f, _) in SEMPLICI.items():
-        P[k] = serie(voce, ip[k], f, basi.get(k))
-        reg("ip_" + k, P[k], f)
+        if k in ip:
+            P[k] = serie(voce, ip[k], f, basi.get(k))
+            reg("ip_" + k, P[k], f)
+    if "iva_correnti" in ip:
+        aliq = {k: s.riga(f"Aliquota IVA media: {voce}", 1, lambda t, r: ip["iva_correnti"][k], "pct", nota(ip["iva_correnti"]), inp=True)[0] for k, voce in IVA.items()}
     perd0 = s.riga("Perdite fiscali pregresse", 1, lambda t, r: ip["perdite_pregresse"]["v"], "eur", nota(ip["perdite_pregresse"]), inp=True)[0]
     s.testata("PERSONALE", et, "natura e fonte")
     pers, nondip = [], []
@@ -305,7 +332,6 @@ def calcola(d, percorso=None, scenario=1, extra=None):
     capex = reg("capex", s.riga("Totale investimenti", n, lambda t, r: None if t == 0 else sum((c[t] for c in cap), 0), forte=True))
     ammn = s.riga("Ammortamenti su nuovi investimenti", n, lambda t, r: None if t == 0 else sum((a[t] for a in amm), 0), forte=True)
     reg("iva_inv", s.riga("IVA anticipata sugli investimenti", n, lambda t, r: None if t == 0 else sum((c[t] for c in ivac), 0)))
-    civa = s.riga("Credito IVA da recuperare a fine anno", n, lambda t, r: 0 if t == 0 else V["iva_inv"][t] * (1 - P["iva_recupero"][t]), nota="recupero completo entro l'anno successivo", forte=True)
     s.salta()
     s.testata("CONTRIBUTI IN CONTO IMPIANTI", et, "metodo indiretto: risconto passivo")
     ci, cq = [], []
@@ -423,6 +449,9 @@ def calcola(d, percorso=None, scenario=1, extra=None):
     q("rimanenze", "Rimanenze", lambda t, r: b["rimanenze"] if t == 0 else V["materie"][t] * P["dio"][t] * (1 / 365))
     q("acquisti", "Acquisti di beni e servizi", lambda t, r: acq0 if t == 0 else V["materie"][t] + V["rimanenze"][t] - V["rimanenze"][t - 1] + V["servizi"][t] + V["godimento"][t])
     q("fornitori", "Debiti verso fornitori", lambda t, r: b["fornitori"] if t == 0 else massimo(V["acquisti"][t], 0) * P["dpo"][t] * (1 / 365))
+    if "iva_correnti" in ip:
+        ivag = s.riga("IVA a debito della gestione corrente", n, lambda t, r: None if t == 0 else V["ricavi"][t] * aliq["vendite"] - (V["materie"][t] + V["rimanenze"][t] - V["rimanenze"][t - 1]) * aliq["materie"] - V["servizi"][t] * aliq["servizi"] - V["godimento"][t] * aliq["affitti"], nota="vendite meno acquisti: assorbe il credito sugli investimenti")
+    civa = reg("iva_cred", s.riga("Credito IVA da recuperare a fine anno", n, lambda t, r: 0 if t == 0 else massimo(V["iva_inv"][t] - ivag[t], 0) if "iva_correnti" in ip else V["iva_inv"][t] * (1 - P["iva_recupero"][t]), nota="il resto l'anno dopo, con compensazione o rimborso", forte=True))
     ac0, ad0 = b["crediti_altri"] + b["crediti_soci"], b["debiti_trib_prev"] + b["debiti_altri"]
     q("altri_cred", "Altri crediti", lambda t, r: ac0 if t == 0 else P["altri_crediti"][t] * 1)
     q("altri_deb", "Altri debiti", lambda t, r: ad0 if t == 0 else P["altri_debiti"][t] * 1)
@@ -580,6 +609,8 @@ def elenco_ipotesi(d):
         if k in ip:
             x = ip[k]
             o.append((voce, f"base {it(x['base'], f)}, var. {testo(x['crescita'], 'pct')}" if "base" in x else testo(x["v"], f), x))
+        elif k == "iva_recupero":
+            o.append(("Aliquote IVA medie", ", ".join(f"{voce_} {it(ip['iva_correnti'][j], 'pct2')}" for j, voce_ in IVA.items()), ip["iva_correnti"]))
         else:
             o.append((voce, "costante al dato base", {"tipo": "ipotesi", "fonte": "assunzione automatica del modello"}))
     for r in ip.get("personale", []):
@@ -603,7 +634,16 @@ def allarmi(d, v, et):
         o.append(("QUALITÀ DATI", f"L'anno base {et[0]} è un preconsuntivo stimato, non un bilancio approvato: sostituirlo appena disponibile."))
     iva = sum(v["iva_inv"][1:])
     if iva:
-        o.append(("ATTENZIONE", f"IVA sugli investimenti da anticipare: {it(iva)} €. Il picco dentro l'anno si vede solo nella tesoreria mensile."))
+        o.append(("ATTENZIONE", f"IVA sugli investimenti da anticipare: {it(iva)} €. Il picco dentro l'anno si vede solo nella tesoreria mensile." + (f" A fine {et[1]} restano da recuperare {it(v['iva_cred'][1])} €." if v["iva_cred"][1] else "")))
+    if "avvio" in d:
+        a, m = map(int, d["avvio"].split("-"))
+        oggi = date.today()
+        if (a - oggi.year) * 12 + m - oggi.month < 4:
+            o.append(("PLAUSIBILITÀ", f"Apertura {m:02d}/{a} a meno di quattro mesi da oggi: spiegare perché locale, lavori, autorizzazioni e mutuo sono già pronti, oppure spostarla."))
+        if any(f.get("anno") == 1 and f.get("mese", 0) > m for f in d["ipotesi"].get("finanziamenti", [])):
+            o.append(("ATTENZIONE", f"Un finanziamento arriva dopo l'apertura ({m:02d}/{a}): chi paga i lavori nel frattempo?"))
+        if m > 1 and any("capacita" not in r for r in d["ipotesi"]["ricavi"]):
+            o.append(("ATTENZIONE", f"Apertura {m:02d}/{a}: controllare che ricavi e costi di {et[1]} coprano solo {13 - m} mesi."))
     fm = re.sub(r"[^a-z]", "", str(d.get("azienda", {}).get("forma", "")).lower())
     # minimo legale: art. 2327 c.c. per spa e sapa, art. 2463 per srl (chi parte sotto 10.000, srls comprese, ha minimo 1 euro)
     minimo_cap, norma = (50000, "2447") if fm in ("spa", "sapa") else (10000 if v["capitale"][0] >= 10000 or not v["ricavi"][0] and fm != "srls" else 1, "2482-ter") if fm[:3] == "srl" else (None, "")
@@ -613,6 +653,8 @@ def allarmi(d, v, et):
             o.append(("BLOCCANTE", f"{et[t]}: DSCR {it(x, 'x')}, la gestione non copre il servizio del debito."))
         elif x is not None and x < 1.1:
             o.append(("ATTENZIONE", f"{et[t]}: DSCR {it(x, 'x')}, margine sottile."))
+        if x is not None and x >= 1 and v["dscr_eba"][t] is not None and v["dscr_eba"][t] < 1:
+            o.append(("ATTENZIONE", f"{et[t]}: DSCR {it(x, 'x')} ma l'EBITDA copre solo il {it(v['dscr_eba'][t], 'pct')} delle rate. La differenza viene da voci non ancora pagate: TFR {it(v['rf_tfr'][t])} €, circolante {it(v['rf_ccn'][t])} €, imposte {it(v['rf_imp'][t])} €. Dirlo così nella relazione."))
         oltre = v["capitale"][t] - v["pn"][t] > v["capitale"][t] / 3
         if minimo_cap and oltre and v["pn"][t] < minimo_cap:
             o.append(("BLOCCANTE", f"{et[t]}: patrimonio netto {it(v['pn'][t])} €, sotto il capitale minimo di {it(minimo_cap)} € per perdite: art. {norma} c.c., assemblea senza indugio."))
@@ -821,7 +863,9 @@ def modello(startup):
          "storico": "storico.json", "ipotesi": ip,
          "scenari": {"Avverso": {"ricavi": -0.10, "materie": 0.01, "dso": 15, "tassi": 0.01}, "Severo": {"ricavi": -0.20, "materie": 0.02, "costi_fissi": 0.05, "dso": 30, "tassi": 0.02}}}
     if startup:
-        d.pop("storico")
+        d.pop("storico"); ip.pop("iva_recupero")
+        ip["iva_correnti"] = {"voce": "aliquote IVA medie, 0.10 = 10%; 0 dove non c'è IVA", **dict.fromkeys(IVA), "tipo": "", "fonte": ""}
+        d = {"avvio": "AAAA-MM, mese di apertura al pubblico: dopo lavori, autorizzazioni e delibera del mutuo. I giorni, gli addetti e i canoni del primo anno vanno ridotti ai mesi effettivi", **d}
     return d
 
 
