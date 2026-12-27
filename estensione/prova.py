@@ -54,6 +54,7 @@ try:
     usa("megg_scrivi", percorso="relazione.md", contenuto=(RADICE / "esempi/relazione.md").read_text(encoding="utf-8"), cartella=L)
     usa("megg_esegui", script="documento", argomenti=["relazione.md", "--dati", "richiesta/risultati.json", "-o", "Relazione.docx"], cartella=L)
     assert "08/02/2027" in usa("megg_esegui", script="termini", argomenti=["ricorso", "09/12/2026", "--schema", "ricevuto"], cartella=L)
+    assert (casa / "Documents/megg-risultati" / L / "Relazione.docx").exists()
     f = usa("megg_leggi", cartella=L)
     assert "Relazione.docx" in f and "business-plan.xlsx" in f and "grafico-sintesi.png" in f, f
     # fuori dalla cartella MEGG non si va

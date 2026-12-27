@@ -28,22 +28,22 @@ Alla fine chiama sempre `megg_apri` e di' in una riga quali file aprire. Chi usa
 
 
 def radice():
-    for p in (Path.home() / "Documents" / "MEGG", Path.home() / "MEGG"):
+    for p in (Path.home() / "Documents" / "megg-risultati", Path.home() / "megg-risultati"):
         try:
             p.mkdir(parents=True, exist_ok=True)
             (p / ".prova").write_text("ok"); (p / ".prova").unlink()
             return p
         except OSError:  # macOS: accesso a Documenti negato
             continue
-    raise ValueError("non riesco a creare la cartella MEGG: controllare i permessi del disco")
+    raise ValueError("non riesco a creare la cartella megg-risultati: controllare i permessi del disco")
 
 
 def dentro(cartella, percorso="."):
-    """Unico punto da cui passano i percorsi: mai fuori dalla cartella MEGG."""
+    """Unico punto da cui passano i percorsi: mai fuori dalla cartella megg-risultati."""
     base = radice().resolve()
     p = (base / (cartella or "lavoro") / percorso).resolve()
     if p != base and base not in p.parents:
-        raise ValueError(f"percorso fuori dalla cartella MEGG: {percorso}")
+        raise ValueError(f"percorso fuori dalla cartella megg-risultati: {percorso}")
     return p
 
 

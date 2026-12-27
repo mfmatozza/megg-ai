@@ -21,7 +21,7 @@ Non servono Python, Git né il terminale.
 
 La prima volta aspetta un minuto: Claude prepara da solo quello che manca, serve internet. Quando chiede il permesso di usare MEGG, scegli di consentirlo sempre. Su Mac può chiedere anche l'accesso alla cartella Documenti: rispondi **Consenti**.
 
-I risultati finiscono in **Documenti → MEGG**, e la cartella si apre da sola alla fine. Le norme si leggono dal tuo computer: non c'è nessun sito da abilitare.
+I risultati finiscono in **Documenti → megg-risultati**, e la cartella si apre da sola alla fine. Le norme si leggono dal tuo computer: non c'è nessun sito da abilitare.
 
 **Aggiornamenti**: quando esce una versione nuova Claude lo dice; si scarica il file e si ripete il passo 3.
 
