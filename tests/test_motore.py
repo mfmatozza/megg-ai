@@ -83,6 +83,12 @@ def test_capacita_e_iva_indetraibile():
     assert v["ricavi"][2] == 50 * 1800 and v["ricavi_max"][1] == 150_000
     assert abs(v["capex"][1] - sum(y["v"][0] * (1 + y.get("iva_indetraibile", 0)) for y in d["ipotesi"]["investimenti"])) < 0.01
     assert any("ricavi massimi" in t for _, t in piano.allarmi(d, v, [str(2026 + i) for i in range(6)]))
+    r["capacita"] = {"persone": 2, "al giorno": 7.5, "giorni": [200] * 5}
+    amm = v["amm"][1]
+    d["ipotesi"]["investimenti"].append({"nome": "Cauzione", "v": [4500, 0, 0, 0, 0], "vita": 0, "iva": 0, "tipo": "dato", "fonte": "contratto"})
+    assert piano.valida(d) == []
+    w = piano.valori(d)
+    assert w["ricavi"][2] == v["ricavi"][2] and w["amm"][1] == amm and max(abs(y) for y in w["sbilancio"]) < 0.01
 
 
 def test_conti_a_mano_2026():
@@ -205,9 +211,10 @@ def excel():
     import openpyxl
     from foglio import scrivi_json
     nuova = startup(); ip = nuova["ipotesi"]
-    ip["ricavi"][0].pop("volume"); ip["ricavi"][0].update(capacita=[18000] * 5, saturazione=[.2, .5, .8, .85, .9])
+    ip["ricavi"][0].pop("volume"); ip["ricavi"][0].update(capacita={"addetti": 5, "pezzi al giorno": [18] * 5, "giorni": 200}, saturazione=[.2, .5, .8, .85, .9])
     ip["investimenti"][0].update(iva=0, iva_indetraibile=.22); ip["finanziamenti"][0].update(mese=3, preammortamento_mesi=12)
     ip["personale"][1]["dipendente"] = False
+    ip["investimenti"].append({"nome": "Cauzione", "v": [4500, 0, 0, 0, 0], "vita": 0, "iva": 0, "tipo": "dato", "fonte": "contratto"})
     for nome, d in (("azienda esistente", carica()), ("nuova impresa", nuova)):
       with tempfile.TemporaryDirectory() as tmp:
         for s in (1, 2, 3):
