@@ -24,11 +24,13 @@ Leggi solo i file della riga che serve, prima di iniziare. Per spendere poco e b
 
 - **Quesito secco su norme** (soglie, termini, aliquote): cerca la parola chiave con Grep in `references/`, leggi solo quelle righe, poi apri gli articoli con `fonti.py`, più comandi nello stesso turno. Non leggere file interi.
 - **`parametri.md` e `fonti.md` si consultano, non si leggono**: Grep sull'argomento, poi la sola sezione.
+- **Il codice in `scripts/` non si legge**: bastano `--help`, i moduli creati da `modello` (ogni voce ha nome e unità) e i messaggi degli script, che elencano ciò che manca e i segnaposto disponibili. Aprilo solo se uno script dà un errore che non si spiega.
+- **Output lunghi**: se un comando viene troncato chiedi la parte mancante, non rilanciarlo da capo.
 - **Lavoro completo** (piano, ricorso, perizia, relazione): il riferimento principale della riga va letto intero, una volta.
 
 | Richiesta | Riferimenti | Script |
 |---|---|---|
-| Business plan, budget, PEF, richiesta a banca o investitore | `business-plan.md`, `parametri.md`, `benchmark.md` se mancano dati | `bilancio.py`, `piano.py`, `documento.py`, `benchmark.py <ATECO 2007>` |
+| Business plan, budget, PEF, richiesta a banca o investitore | `business-plan.md`; di `parametri.md` solo aliquote, IVA e regione; `benchmark.md` se mancano dati | `bilancio.py`, `piano.py`, `documento.py`, `benchmark.py <ATECO 2007>` |
 | Analisi di bilancio, indici, rating | `business-plan.md` (indici e soglie) | `bilancio.py` |
 | Adeguati assetti, crisi, continuità, DSCR | `adeguati-assetti.md` | `bilancio.py`, `tesoreria.py` |
 | Bandi, contributi, progetto tecnico | `bandi.md`, `business-plan.md` | `piano.py` (chiave `contributi`) |

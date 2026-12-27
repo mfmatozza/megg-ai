@@ -11,6 +11,7 @@ Se la cassa va sotto zero lo mostra come fabbisogno non coperto, non lo nasconde
 """
 import argparse
 import copy
+import json
 import re
 import sys
 from pathlib import Path
@@ -710,7 +711,9 @@ def esegui(src, cartella):
     grafici(v, et, out)
     scrivi_json(out / "risultati.json", {"valori": {k: {e.rstrip("P"): x[i] for i, e in enumerate(et)} for k, x in v.items()}, "formati": F, "voci": W.voci, "tabelle": T,
                                          "allarmi": al, "limiti": lim, "scenari": {k: {kk: x[kk] for kk, _ in KS} for k, x in scen.items()}})
-    print(f"Modello quadrato in tutti gli anni. Scritti {out / 'business-plan.xlsx'}, risultati.json\n\n{T['sintesi']}\n\n{T['resistenza']}\n\n{T['sensibilita']}\n")
+    print(f"Modello quadrato in tutti gli anni. Scritti {out / 'business-plan.xlsx'}, risultati.json\n\n{T['sintesi']}\n\n{T['resistenza']}\n\n{T['sensibilita']}\n\n"
+          f"Segnaposto per la relazione. {{{{tabella:X}}}}: {', '.join(T)}\n{{{{v:X:anno}}}} e {{{{confronto:X}}}}: "
+          + ", ".join(k for k in F if not k.startswith(("ip_", "sp_", "rf_"))) + "\n")
     for a, x in al:
         print(f"[{a}] {x}")
 
@@ -720,7 +723,8 @@ def a_nome(d): return d.get("azienda", {}).get("denominazione", "") or "senza no
 
 def modello(startup):
     q = lambda v: {"v": v, "tipo": "", "fonte": ""}
-    ip = {k: q(None) for k in SEMPLICI if SEMPLICI[k][2]}
+    unita = {"eur": "€", "pct": "decimale, 0.05 = 5%", "pct2": "decimale, 0.05 = 5%", "gg": "giorni, su importi netto IVA"}
+    ip = {k: {"voce": f"{SEMPLICI[k][0]} ({unita[SEMPLICI[k][1]]})", **q(None)} for k in SEMPLICI if SEMPLICI[k][2]}
     ip["ricavi"] = [{"nome": "Linea A", "prezzo": [None] * 5, "volume": [None] * 5, "tipo": "", "fonte": ""}] if startup else \
         [{"nome": "Linea A", "base": None, "crescita": [None] * 5, "tipo": "", "fonte": ""}]
     ip["personale"] = [{"ruolo": "Operai", "fte": [None] * 5, "costo": None, "crescita": 0.02, "tipo": "", "fonte": ""}]
@@ -729,13 +733,20 @@ def modello(startup):
     ip["finanziamenti"] = [] if startup else [{"nome": "Mutuo esistente", "residuo": None, "quote": [None] * 5, "tasso": None, "tipo": "", "fonte": ""}]
     ip["finanziamenti"].append({"nome": "Nuovo mutuo", "importo": None, "anno": 1, "durata": None, "preammortamento": 0, "rata_nell_anno": None, "metodo": "costante", "tasso": None, "tipo": "", "fonte": ""})
     ip["perdite_pregresse"] = q(None)
-    d = {"_istruzioni": "tipo = dato | calcolato | stimato | ipotesi. fonte = documento e pagina, statistica con link, o motivazione. Percentuali in decimali (0.05). 'v' = numero unico o un valore per anno. Le ipotesi in euro accettano anche {base, crescita}. Voci che non esistono: v 0 con fonte 'non presente'. 'anno' dei finanziamenti e contributi: 1 = primo anno di piano. base_natura: preconsuntivo se l'anno base non ha ancora un bilancio. Investimenti: v senza IVA, iva = aliquota DETRAIBILE (0.22); se l'attività è esente (sanità, formazione, assicurazioni) l'IVA è un costo: sommarla a v e mettere iva 0; mantenimento true per le sostituzioni ordinarie. rata_nell_anno true = prima quota capitale già nell'anno di erogazione.",
+    d = {"_istruzioni": "tipo = dato | calcolato | stimato | ipotesi. fonte = documento e pagina, statistica con link, o motivazione. Percentuali in decimali (0.05). 'v' = numero unico o un valore per anno. Le ipotesi in euro accettano anche {base, crescita}. Voci che non esistono: v 0 con fonte 'non presente'. 'anno' dei finanziamenti e contributi: 1 = primo anno di piano. base_natura: preconsuntivo se l'anno base non ha ancora un bilancio. Investimenti: v senza IVA, iva = aliquota DETRAIBILE (0.22); se l'attività è esente (sanità, formazione, assicurazioni) l'IVA è un costo: sommarla a v e mettere iva 0; mantenimento true per le sostituzioni ordinarie. rata_nell_anno true = prima quota capitale già nell'anno di erogazione; tasso_fisso true se il tasso è fisso; preammortamento in anni. Scenari, chiavi ammesse: " + "; ".join(f"{k} = {v[0]}" for k, v in SHOCK.items()) + ".",
          "azienda": {"denominazione": "", "ateco": "", "forma": ""}, "finalita": "", "anno_base": "2025", "base_natura": "consuntivo", "orizzonte": 5,
          "storico": "storico.json", "ipotesi": ip,
          "scenari": {"Avverso": {"ricavi": -0.10, "materie": 0.01, "dso": 15, "tassi": 0.01}, "Severo": {"ricavi": -0.20, "materie": 0.02, "costi_fissi": 0.05, "dso": 30, "tassi": 0.02}}}
     if startup:
         d.pop("storico")
     return d
+
+
+def compatto(d):
+    """Una voce per riga: il modulo si legge e si compila senza aprire il codice."""
+    j = lambda x: json.dumps(x, ensure_ascii=False)
+    righe = [f' {j(k)}: ' + ("{\n" + ",\n".join(f"  {j(a)}: {j(b)}" for a, b in v.items()) + "\n }" if k in ("ipotesi", "scenari") else j(v)) for k, v in d.items()]
+    return "{\n" + ",\n".join(righe) + "\n}\n"
 
 
 def main():
@@ -746,7 +757,7 @@ def main():
     c = s.add_parser("calcola"); c.add_argument("piano"); c.add_argument("-o", required=True)
     x = p.parse_args()
     if x.cmd == "modello":
-        scrivi_json(x.o, modello(x.startup)); print("Scritto", x.o)
+        Path(x.o).write_text(compatto(modello(x.startup)), encoding="utf-8"); print("Scritto", x.o)
     else:
         esegui(x.piano, x.o)
 
