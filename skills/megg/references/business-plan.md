@@ -67,6 +67,16 @@ Fonte: [Disposizioni Operative, testo 2023](https://www.fondidigaranzia.it/wp-co
 - **Necessari per un piano solido:** scadenzario clienti e fornitori per fasce; primi 10 clienti e fornitori; portafoglio ordini; ricavi mensili 24 mesi; costo del personale per addetto; magazzino con giacenze lente; cespiti e manutenzioni; affitti e contratti chiave; contenzioso; rapporti con soci e parti correlate; prelievi del titolare; polizze.
 - **Riconciliazioni da fare subito:** debiti banche contabili = Centrale Rischi; debiti tributari = cassetto/AdER; contributi = certificazione INPS/INAIL; ricavi = dichiarazione IVA. Una differenza non spiegata blocca il piano.
 
+### 4.1 Tre controlli prima dei numeri, soprattutto per le nuove imprese
+Nei collaudi sono questi a cambiare l'esito del piano, più di qualsiasi margine.
+1. **L'IVA si recupera?** Le attività esenti (prestazioni sanitarie, formazione riconosciuta, assicurazioni, finanza, locazioni abitative) non detraggono l'IVA sugli acquisti: investimento, affitto e servizi vanno messi **IVA inclusa**. Norme: [art. 10](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1972-10-26;633~art10) (n. 18 per la sanità) e [art. 19 c. 2](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1972-10-26;633~art19) DPR 633/1972; dal 1/1/2027 artt. 37 e 56 D.Lgs. 10/2026. Attività miste: pro rata.
+2. **Quanto si può produrre davvero?** Ricavo massimo = risorsa più scarsa (persone, non solo postazioni o macchine) × ore × giorni × prezzo. Scrivere il massimo nel piano e tenere il caso base sotto. Se il pareggio supera il massimo, il progetto non regge con nessuna ipotesi commerciale: dirlo in prima riga.
+3. **Si può aprire a quella data?** Autorizzazioni, SCIA, requisiti dei locali e della forma giuridica. Sanità: autorizzazione per gli ambulatori, compresi quelli riabilitativi ([art. 8-ter D.Lgs. 502/1992](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-12-30;502~art8ter)), con regole regionali; nel Lazio la DGR 669/2026 distingue studi e strutture autorizzate, ed è ancora discussa: far rispondere per iscritto Regione o ASL prima di firmare affitto e ordini. Inserire nel piano i mesi di affitto senza ricavi.
+
+**Compenso di chi lavora nell'impresa:** se i soci lavorano a tempo pieno va previsto un compenso realistico, oppure va scritto che non lo prendono e per quanto. Mai lasciarlo a zero in silenzio.
+
+**Se il caso richiesto non regge:** consegnare due piani, la richiesta così com'è e una struttura proposta (più mezzi propri, durata, preammortamento), confrontati con `{{confronto:cassa}}`. Dire quale dei due è in ogni file.
+
 ## 5. Formule operative
 Le grandezze non hanno una definizione unica di legge: **scrivere la formula usata nel piano** e mantenerla in tutti gli anni.
 | Grandezza | Formula |

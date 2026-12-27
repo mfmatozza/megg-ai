@@ -75,6 +75,9 @@ def main(argv):
     codici = [re.sub(r"\D", "", a)[:4] for a in argv]
     if not codici or any(len(c) < 2 for c in codici):
         sys.exit(__doc__)
+    for a, c in zip(argv, codici):
+        if len(re.sub(r"\D", "", a)) > 4:
+            print(f"ATTENZIONE: {a} non ha dati propri, sotto ci sono quelli del gruppo {c}, piu' ampio: dichiararlo nella fonte.")
     try:
         dati = istat(codici)
     except (OSError, KeyError) as e:   # HTTPError e timeout sono OSError; 404 = codice inesistente

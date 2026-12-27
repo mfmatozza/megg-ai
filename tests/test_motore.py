@@ -1,5 +1,7 @@
 """Controlli del motore. python tests/test_motore.py [--excel]   (--excel richiede Microsoft Excel su Windows)"""
+import contextlib
 import copy
+import io
 import subprocess
 import sys
 import tempfile
@@ -68,7 +70,7 @@ def test_mutuo_si_estingue():
     assert v["sp_mloltre"][-1] < 0.01 and max(abs(x) for x in v["sbilancio"]) < 0.01
 
 
-def test_startup():
+def startup():
     d = carica()
     for k in ("base", "storico"):
         d.pop(k)
@@ -77,9 +79,15 @@ def test_startup():
     ip["ricavi"] = [{"nome": "Vendite", "prezzo": [50] * 5, "volume": [4000, 9000, 14000, 16000, 17000], "tipo": "ipotesi", "fonte": "prova"}]
     ip["aumenti_capitale"]["v"] = [100_000, 0, 0, 0, 0]
     ip["fidi"]["v"] = 0
+    return d
+
+
+def test_startup():
+    d = startup()
     assert piano.valida(d) == []
     v = piano.valori(d)
     assert max(abs(x) for x in v["sbilancio"]) < 0.01 and v["ricavi"][1] == 200_000
+    assert v["sp_mlentro"][0] == v["sp_mloltre"][0] == 0  # il mutuo del primo anno non esiste ancora nell'anno base
 
 
 def test_iva_investimenti_fuori_dal_dscr():
@@ -150,11 +158,17 @@ def test_bilancio_sbagliato_bloccato():
 
 def excel():
     import openpyxl
-    d = carica()
-    with tempfile.TemporaryDirectory() as tmp:
+    from foglio import scrivi_json
+    for nome, d in (("azienda esistente", carica()), ("nuova impresa", startup())):
+      with tempfile.TemporaryDirectory() as tmp:
         for s in (1, 2, 3):
             W, *_ = piano.calcola(d, Path(tmp) / f"py_{s}.xlsx", s)
             W.chiudi()
+        # scenario 1: il file vero, compresi Sintesi, Scenari e Controlli
+        d.pop("storico", None); scrivi_json(Path(tmp) / "p.json", d)
+        with contextlib.redirect_stdout(io.StringIO()):
+            piano.esegui(Path(tmp) / "p.json", tmp)
+        (Path(tmp) / "business-plan.xlsx").replace(Path(tmp) / "py_1.xlsx")
         subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(RADICE / "tests/excel_ricalcolo.ps1"),
                         str(Path(tmp) / "py_1.xlsx"), tmp], check=True, timeout=90)
         tot = 0
@@ -165,13 +179,14 @@ def excel():
                 for riga in ws.iter_rows():
                     for c in riga:
                         z = b[ws.title][c.coordinate].value
+                        assert not str(z).startswith("#"), (nome, s, ws.title, c.coordinate, z)
                         if isinstance(c.value, (int, float)):
                             tot += 1
                             assert isinstance(z, (int, float)) and abs(c.value - z) < 0.01, (s, ws.title, c.coordinate, c.value, z)
                         elif c.value == "n.d.":
                             assert z == "n.d.", (s, ws.title, c.coordinate, z)
             a.close(); b.close()
-        print(f"ok excel: {tot} celle identiche tra Excel e motore, 3 scenari")
+        print(f"ok excel, {nome}: {tot} celle identiche tra Excel e motore, 3 scenari")
 
 
 if __name__ == "__main__":

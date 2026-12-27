@@ -3,7 +3,8 @@
   python tesoreria.py modello -o tesoreria.json
   python tesoreria.py calcola tesoreria.json -o cartella/
 
-gruppo di ogni voce: entrata | uscita | debito.
+gruppo di ogni voce: entrata | uscita | debito | finanza.
+'finanza' = capitale versato e nuovi mutui o prestiti soci: entrano nella liquidita', mai nel DSCR.
 'debito' = sole QUOTE CAPITALE verso banche e altri finanziatori; gli interessi vanno in 'uscita' (CNDCEC, approccio 1).
 Importi IVA inclusa, nel mese in cui si muove il denaro. Lo scaduto va in una voce a parte, nei mesi di pagamento concordati.
 """
@@ -31,7 +32,7 @@ def calcola(src, cartella):
     if not isinstance(d.get("cassa_iniziale"), (int, float)):
         err.append("cassa_iniziale: saldo dei conti alla data di partenza")
     for x in d["voci"]:
-        if x.get("gruppo") not in ("entrata", "uscita", "debito"):
+        if x.get("gruppo") not in ("entrata", "uscita", "debito", "finanza"):
             err.append(f"{x['nome']}: gruppo non valido")
         if len(x.get("valori", [])) != 12 or not all(isinstance(y, (int, float)) and y >= 0 for y in x["valori"]):
             err.append(f"{x['nome']}: servono 12 importi positivi (il segno lo dà il gruppo)")
@@ -48,13 +49,15 @@ def calcola(src, cartella):
     cassa0 = s.riga("Liquidità iniziale", 1, lambda t, r: d["cassa_iniziale"], inp=True)[0]
     fido = s.riga("Fido accordato e disponibile", 1, lambda t, r: d.get("fido_accordato", 0), inp=True)[0]
     s.salta()
-    T = {}
-    for g, tit in (("entrata", "ENTRATE"), ("uscita", "USCITE OPERATIVE"), ("debito", "RIMBORSI DI CAPITALE")):
+    T, nuova = {}, any(x["gruppo"] == "finanza" for x in d["voci"])
+    for g, tit in (("entrata", "ENTRATE"), ("uscita", "USCITE OPERATIVE"), ("debito", "RIMBORSI DI CAPITALE"), ("finanza", "NUOVA FINANZA (FUORI DAL DSCR)")):
+        if g == "finanza" and not nuova:
+            T[g] = [0] * 12; continue
         s.testata(tit, col, "natura e fonte")
         rr = [s.riga(x["nome"], 12, lambda t, r: x["valori"][t], "eur", f"{x['tipo']}: {x['fonte']}", inp=True) for x in d["voci"] if x["gruppo"] == g]
         T[g] = s.riga("Totale " + tit.lower(), 12, lambda t, r: sum((q[t] for q in rr), 0), forte=True)
     s.testata("LIQUIDITÀ", col)
-    net = s.riga("Flusso del mese", 12, lambda t, r: T["entrata"][t] - T["uscita"][t] - T["debito"][t])
+    net = s.riga("Flusso del mese", 12, lambda t, r: T["entrata"][t] - T["uscita"][t] - T["debito"][t] + T["finanza"][t])
     fin = s.riga("Liquidità a fine mese", 12, lambda t, r: (r[t - 1] if t else cassa0) + net[t], forte=True)
     marg = s.riga("Margine compreso il fido", 12, lambda t, r: fin[t] + fido)
     s.salta(); s.testata("DSCR PROSPETTICO", ["6 mesi", "12 mesi"], "(cassa iniziale + entrate - uscite) / quote capitale")
@@ -71,11 +74,12 @@ def calcola(src, cartella):
         al.append(("ATTENZIONE", f"Liquidità negativa coperta dal fido in {', '.join(neg)}: verificare che il fido sia confermato e non a revoca."))
     for n, x in zip((6, 12), ds):
         if x.v is not None and x.v < 1:
-            al.append(("BLOCCANTE", f"DSCR a {n} mesi {x.v:.2f}: flussi insufficienti a servire il debito."))
+            al.append(("ATTENZIONE", f"DSCR a {n} mesi {it(x.v, 'x')} senza contare la nuova finanza: in avvio o durante un investimento conta la liquidità mese per mese.") if nuova else
+                      ("BLOCCANTE", f"DSCR a {n} mesi {it(x.v, 'x')}: flussi insufficienti a servire il debito."))
     for n, x, y in zip((6, 12), ds, dn):
         if x.v is not None and x.v >= 1 > y.v:
             al.append(("ATTENZIONE", f"DSCR a {n} mesi sopra 1 solo grazie alla cassa iniziale ({y.v:.2f} senza): la gestione non copre i rimborsi."))
-    tab = tabella_md(["€"] + col, [(k, [c.v for c in x], "eur") for k, x in (("Entrate", T["entrata"]), ("Uscite operative", T["uscita"]), ("Rimborsi di capitale", T["debito"]), ("**Liquidità a fine mese**", fin))])
+    tab = tabella_md(["€"] + col, [(k, [c.v for c in x], "eur") for k, x in (("Entrate", T["entrata"]), ("Uscite operative", T["uscita"]), ("Rimborsi di capitale", T["debito"]), *([("Nuova finanza", T["finanza"])] if nuova else []), ("**Liquidità a fine mese**", fin))])
     ris = {"valori": {"cassa": {col[i]: c.v for i, c in enumerate(fin)}, "dscr": {"6m": ds[0].v, "12m": ds[1].v}, "dscr_senza_cassa": {"6m": dn[0].v, "12m": dn[1].v}}, "formati": {"dscr": "x", "dscr_senza_cassa": "x"},
            "tabelle": {"tesoreria": tab}, "allarmi": al}
     scrivi_json(out / "tesoreria.json", ris)

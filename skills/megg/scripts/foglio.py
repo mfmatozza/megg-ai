@@ -44,7 +44,7 @@ def div(a, b):
     """Divisione che dichiara 'n.d.' invece di inventare un numero se il denominatore e' <= 0."""
     a, b = _c(a), _c(b)
     v = None if a.v is None or b.v is None or b.v <= 0 else a.v / b.v
-    return C(v, f'IF({b.f}>0,{a.f}/{b.f},"n.d.")')
+    return C(v, f'IFERROR(IF({b.f}>0,{a.f}/{b.f},"n.d."),"n.d.")')  # IFERROR: a o b possono essere gia' "n.d."
 
 
 def _multi(nome, fn, xs):

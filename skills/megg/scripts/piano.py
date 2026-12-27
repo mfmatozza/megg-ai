@@ -293,7 +293,7 @@ def calcola(d, percorso=None, scenario=1, extra=None):
             ("i", "Interessi", lambda t, R: None if t == 0 else
                 (ts[t] if fisso else ts[t] + sh["tassi"]) * (R["r"][t - 1] + R["e"][t] + R["r"][t]) * 0.5, "eur", "", False, False)])
         ultima = qf(n) if "quote" not in x else R["q"][N]
-        prossime.append(s.riga("di cui in scadenza entro l'anno dopo", n, lambda t, r: R["q"][t + 1] * 1 if t < N else minimo(ultima, R["r"][t])))
+        prossime.append(s.riga("di cui in scadenza entro l'anno dopo", n, lambda t, r: minimo(R["q"][t + 1] if t < N else ultima, R["r"][t])))
         i = len(erog) + 1
         for k, c in (("erogato", R["e"]), ("quota", R["q"]), ("interessi", R["i"]), ("residuo", R["r"])):
             reg(f"mutuo{i}_{k}", c)
@@ -447,7 +447,7 @@ def calcola(d, percorso=None, scenario=1, extra=None):
     q("current", "Current ratio", lambda t, r: div(corr(t), V["sp_mlentro"][t] + V["sp_fidi"][t] + V["scoperto"][t] + V["sp_forn"][t] + V["sp_altrid"][t] + V["sp_dimp"][t]), "x", nt="attivo corrente / passività correnti")
     fissi = lambda t: P["servizi_fissi"][t] * (1 + sh["costi_fissi"]) + V["godimento"][t] + V["oneri"][t] + V["personale"][t] + V["amm"][t] + V["oneri_fin"][t] - V["altri"][t]
     q("bep", "Ricavi di pareggio", lambda t, r: None if t == 0 else div(fissi(t), 1 - P["materie_pct"][t] - sh["materie"] - P["servizi_var_pct"][t]), nt="costi fissi / margine di contribuzione %")
-    q("margine_sicurezza", "Margine di sicurezza sui ricavi", lambda t, r: None if t == 0 or V["bep"][t].v is None else div(V["ricavi"][t] - V["bep"][t], V["ricavi"][t]), "pct", nt="calo dei ricavi che azzera l'utile")
+    q("margine_sicurezza", "Margine di sicurezza sui ricavi", lambda t, r: None if t == 0 else div(V["ricavi"][t] - V["bep"][t], V["ricavi"][t]), "pct", nt="calo dei ricavi che azzera l'utile")
     return W, V, F, et
 
 
@@ -457,7 +457,8 @@ def valori(d, scenario=1, extra=None):
 
 
 def cassa_ok(v): return min(v["cassa"][1:]) >= 0
-def dscr_ok(v): return min((x for x in v["dscr"][1:] if x is not None), default=1) >= 1
+def avvio(v): return not v["ricavi"][0]  # nuova impresa: nel primo anno il DSCR non dice nulla sulla tenuta
+def dscr_ok(v): return min((x for x in v["dscr"][2 if avvio(v) else 1:] if x is not None), default=1) >= 1
 
 
 def limite(d, chiave, massimo_shock, tenuta):
@@ -518,9 +519,9 @@ def elenco_ipotesi(d):
         else:
             o.append((voce, "costante al dato base", {"tipo": "ipotesi", "fonte": "assunzione automatica del modello"}))
     for r in ip.get("personale", []):
-        o.append(("Personale: " + r["ruolo"], f"FTE {testo(r['fte'], 'num')}; costo {it(r['costo'])}", r))
+        o.append(("Personale: " + r["ruolo"], f"FTE {testo(r['fte'], 'num')}; costo {it(r['costo'])}, var. annua {testo(r.get('crescita', 0), 'pct')}", r))
     for r in ip.get("investimenti", []):
-        o.append(("Investimento: " + r["nome"], f"{testo(r['v'], 'eur')} + IVA {it(r['iva'], 'pct2')}; vita {r['vita']} anni{'; mantenimento' if r.get('mantenimento') else ''}", r))
+        o.append(("Investimento: " + r["nome"], f"{testo(r['v'], 'eur')}{' + IVA detraibile ' + it(r['iva'], 'pct2') if r['iva'] else ', nessuna IVA da recuperare'}; vita {r['vita']} anni{'; mantenimento' if r.get('mantenimento') else ''}", r))
     for r in ip.get("contributi", []):
         o.append(("Contributo: " + r["nome"], f"{it(r['importo'])} nell'anno {r['anno']}", r))
     for r in ip.get("finanziamenti", []):
@@ -651,10 +652,14 @@ def esegui(src, cartella):
             s.riga(voce, n, lambda t, r: celle[t], F[k])
             righe_sc.append((f"{nome}: {voce}", [x[k][t] for t in range(1, n)], F[k]))
         s.salta()
-    s.testata("QUANTO PUÒ PEGGIORARE UNA SOLA VARIABILE", ["DSCR sotto 1"], "cassa sotto zero")
+    dal2 = " (dal 2° anno)" if avvio(v) else ""
+    fisso = valori(d, extra={"tassi": 0.1})["cassa"] == v["cassa"]
+    gia = (f"già nel caso base: mancano {it(-min(v['cassa'][1:]))} €", f"già nel caso base: minimo {it(min((x for x in v['dscr'][2 if avvio(v) else 1:] if x is not None), default=None), 'x')}")
+    s.testata("QUANTO PUÒ PEGGIORARE UNA SOLA VARIABILE", ["DSCR sotto 1" + dal2], "cassa sotto zero")
     testo_lim = []
     for k, voce, f, mx in PROVE:
-        a, b = ("già nel caso base" if x is None else ("oltre " if x == mx else "") + it(x, f) for x in (lim[k]["cassa"], lim[k]["dscr"]))
+        a, b = (g if x is None else "nessun effetto: tassi fissi" if k == "tassi" and fisso else ("oltre " if x == mx else "") + it(x, f)
+                for x, g in zip((lim[k]["cassa"], lim[k]["dscr"]), gia))
         s.testo(voce, a, b); testo_lim.append(f"| {voce} | {a} | {b} |")
 
     s = W["Controlli"]
@@ -672,7 +677,7 @@ def esegui(src, cartella):
     s.titolo(f"Business plan {a_nome(d)}", f"{et[1][:-1]}-{et[-1][:-1]} · {d.get('finalita', '')} · bozza di lavoro da validare")
     s.testata("€", et)
     for k, voce in KS[:1] + [("ebitda", "EBITDA"), ("ebitda_margin", "EBITDA margin"), ("utile", "Utile (perdita)"), ("fco", "Flusso operativo"), ("cassa", "Liquidità finale"), ("pfn", "PFN (positiva = debito)"), ("pn", "Patrimonio netto"), ("dscr", "DSCR")]:
-        s.riga(voce, n, lambda t, r, k=k: None if t == 0 and k in ("fco", "dscr") else V[k][t] * 1, F[k])
+        s.riga(voce, n, lambda t, r, k=k: None if t == 0 and k in ("fco", "dscr") else C(V[k][t].v, V[k][t].f), F[k])
     if s.ws:
         for i, (nome, righe, tipo) in enumerate((("Ricavi ed EBITDA", (3, 4), "column"), ("Liquidità finale", (8,), "column"))):
             ch = W.wb.add_chart({"type": tipo})
@@ -697,7 +702,7 @@ def esegui(src, cartella):
         "debito": tabella_md(["€"] + et, [(f"{x['nome']}: {voce}", v[f"mutuo{i}_{k}"], "eur") for i, x in enumerate(d["ipotesi"].get("finanziamenti", []), 1)
                                          for k, voce in (("erogato", "erogazione"), ("quota", "quota capitale"), ("interessi", "interessi"), ("residuo", "**debito residuo**"))]),
         "scenari": tabella_md(["Scenario"] + et[1:], righe_sc),
-        "resistenza": "| Variabile (una alla volta) | Cassa sotto zero da | DSCR sotto 1 da |\n|---|---:|---:|\n" + "\n".join(testo_lim),
+        "resistenza": "| Variabile (una alla volta) | Cassa sotto zero da | DSCR sotto 1 da" + dal2 + " |\n|---|---:|---:|\n" + "\n".join(testo_lim),
         "ipotesi": "| Ipotesi | Valore | Natura | Fonte o motivazione |\n|---|---|---|---|\n" + "\n".join(f"| {a} | {b_} | {x['tipo']} | {x['fonte'].replace('|', '/')} |" for a, b_, x in el),
         "sensibilita": "| Se peggiora del 10% | Liquidità finale, € | EBITDA ultimo anno, € |\n|---|---:|---:|\n" + "\n".join(f"| {a} | {it(x)} | {it(y)} |" for a, x, y in sens[:10]),
         "controlli": "\n".join(f"- **{a}**: {x}" for a, x in al) or "- Nessun allarme.",
@@ -724,7 +729,7 @@ def modello(startup):
     ip["finanziamenti"] = [] if startup else [{"nome": "Mutuo esistente", "residuo": None, "quote": [None] * 5, "tasso": None, "tipo": "", "fonte": ""}]
     ip["finanziamenti"].append({"nome": "Nuovo mutuo", "importo": None, "anno": 1, "durata": None, "preammortamento": 0, "rata_nell_anno": None, "metodo": "costante", "tasso": None, "tipo": "", "fonte": ""})
     ip["perdite_pregresse"] = q(None)
-    d = {"_istruzioni": "tipo = dato | calcolato | stimato | ipotesi. fonte = documento e pagina, statistica con link, o motivazione. Percentuali in decimali (0.05). 'v' = numero unico o un valore per anno. Le ipotesi in euro accettano anche {base, crescita}. Voci che non esistono: v 0 con fonte 'non presente'. 'anno' dei finanziamenti e contributi: 1 = primo anno di piano. base_natura: preconsuntivo se l'anno base non ha ancora un bilancio. Investimenti: v senza IVA, iva = aliquota detraibile (0.22) oppure 0; mantenimento true per le sostituzioni ordinarie. rata_nell_anno true = prima quota capitale già nell'anno di erogazione.",
+    d = {"_istruzioni": "tipo = dato | calcolato | stimato | ipotesi. fonte = documento e pagina, statistica con link, o motivazione. Percentuali in decimali (0.05). 'v' = numero unico o un valore per anno. Le ipotesi in euro accettano anche {base, crescita}. Voci che non esistono: v 0 con fonte 'non presente'. 'anno' dei finanziamenti e contributi: 1 = primo anno di piano. base_natura: preconsuntivo se l'anno base non ha ancora un bilancio. Investimenti: v senza IVA, iva = aliquota DETRAIBILE (0.22); se l'attività è esente (sanità, formazione, assicurazioni) l'IVA è un costo: sommarla a v e mettere iva 0; mantenimento true per le sostituzioni ordinarie. rata_nell_anno true = prima quota capitale già nell'anno di erogazione.",
          "azienda": {"denominazione": "", "ateco": "", "forma": ""}, "finalita": "", "anno_base": "2025", "base_natura": "consuntivo", "orizzonte": 5,
          "storico": "storico.json", "ipotesi": ip,
          "scenari": {"Avverso": {"ricavi": -0.10, "materie": 0.01, "dso": 15, "tassi": 0.01}, "Severo": {"ricavi": -0.20, "materie": 0.02, "costi_fissi": 0.05, "dso": 30, "tassi": 0.02}}}

@@ -48,7 +48,7 @@ def risolvi(md, piani, cartelle):
         if tipo == "confronto" and resto and resto[0] in dati["valori"]:
             k = resto[0]
             anni = [a for a in dati["valori"][k] if any(p["valori"].get(k, {}).get(a) is not None for p in piani.values())]
-            return tabella_md([dati.get("voci", {}).get(k, k)] + anni, [(n or "Piano proposto", [p["valori"].get(k, {}).get(a) for a in anni], dati["formati"].get(k, "eur")) for n, p in piani.items()])
+            return tabella_md([dati.get("voci", {}).get(k, {"pn": "Patrimonio netto", "capitale": "Capitale sociale", "dividendi": "Dividendi"}.get(k, k))] + anni, [(n or "Piano proposto", [p["valori"].get(k, {}).get(a) for a in anni], dati["formati"].get(k, "eur")) for n, p in piani.items()])
         if tipo == "tabella" and resto and resto[0] in dati["tabelle"]:
             return dati["tabelle"][resto[0]]
         if tipo == "v" and len(resto) == 2 and resto[1] in dati["valori"].get(resto[0], {}):
